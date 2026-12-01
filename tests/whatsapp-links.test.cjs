@@ -21,6 +21,7 @@ test('every page has the single "Cotar no WhatsApp" action, with one origin code
 });
 
 test('no form or quiz is left on the site', () => {
+  assert.ok(!fs.existsSync('quote-quiz.js'));
   for (const route of routes) {
     const html = fs.readFileSync(fileOf(route), 'utf8');
     assert.ok(!/<form\b|contactForm|data-start-quiz|quote-quiz|#cotacao/.test(html), route + ': leftover form');

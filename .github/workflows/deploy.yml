@@ -24,7 +24,6 @@ jobs:
           node --check script.js
           node --check analytics.js
           node --check site.js
-          node --check quote-quiz.js
           node scripts/validate-site.cjs
           node scripts/check-seo.cjs
           node --test tests/contact.test.cjs tests/campaign-reference.test.cjs
