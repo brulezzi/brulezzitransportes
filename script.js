@@ -5,7 +5,8 @@ document.addEventListener("DOMContentLoaded", function () {
     brz_indaiatuba: "BRZ-INDAIATUBA",
     brz_santos: "BRZ-SANTOS",
     brz_valinhos: "BRZ-VALINHOS", brz_vinhedo: "BRZ-VINHEDO",
-    brz_hortolandia: "BRZ-HORTOLANDIA", brz_sumare: "BRZ-SUMARE", brz_paulinia: "BRZ-PAULINIA"
+    brz_hortolandia: "BRZ-HORTOLANDIA", brz_sumare: "BRZ-SUMARE", brz_paulinia: "BRZ-PAULINIA",
+    brz_jundiai: "BRZ-JUNDIAI", brz_saopaulo: "BRZ-SAOPAULO"
   };
   var params = window.location ? new URLSearchParams(window.location.search) : { get: function () { return null; } };
   var campaignLabel = params.get("utm_source") === "google" && params.get("utm_medium") === "cpc"
