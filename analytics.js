@@ -34,7 +34,7 @@
     var campaign = null;
     if (!campaign && typeof URLSearchParams !== "undefined") {
       var query = new URLSearchParams(location.search);
-      var allowed = ["brz_campinas","brz_indaiatuba","brz_santos","brz_valinhos","brz_vinhedo","brz_hortolandia","brz_sumare","brz_paulinia"];
+      var allowed = ["brz_campinas","brz_indaiatuba","brz_santos","brz_valinhos","brz_vinhedo","brz_hortolandia","brz_sumare","brz_paulinia","brz_jundiai","brz_saopaulo"];
       if (query.get("utm_source") === "google" && query.get("utm_medium") === "cpc" && allowed.includes(query.get("utm_campaign"))) {
         campaign = { name: query.get("utm_campaign") };
       }
