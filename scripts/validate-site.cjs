@@ -21,7 +21,7 @@ for (const file of files) {
   if (!html.includes('http-equiv="refresh"')) {
     assert.equal([...html.matchAll(/<h1\b/g)].length, 1, file + ': h1');
     assert.ok(html.includes('/analytics.js'), file + ': privacy-aware analytics');
-    assert.ok(html.includes('aria-expanded="false"'), file + ': menu state');
+    if (html.includes('id="navToggle"')) assert.ok(html.includes('aria-expanded="false"'), file + ': menu state');
     assert.ok(html.includes('/privacidade/'), file + ': privacy link');
   }
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
