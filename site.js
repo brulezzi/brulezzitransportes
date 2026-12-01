@@ -1,4 +1,4 @@
-/* Brulezzi Transportes: comportamento comum (entrada ao rolar, contadores, barra do celular, pausa de movimento). Nenhum dado pessoal. */
+/* Brulezzi Transportes: comportamento comum (entrada ao rolar, contadores, pausa de movimento). Nenhum dado pessoal. */
 (function () {
   "use strict";
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -34,12 +34,6 @@
     }, { threshold: 0.6 });
     counters.forEach(function (c) { co.observe(c); });
   } else counters.forEach(run);
-
-  // A barra fixa some enquanto o formulario esta na tela
-  var bar = document.getElementById("mobileBar"), quote = document.getElementById("cotacao") || document.getElementById("contactForm");
-  if (bar && quote && hasIO) {
-    new IntersectionObserver(function (items) { bar.classList.toggle("bar-hide", items[0].isIntersecting); }, { threshold: 0.15 }).observe(quote);
-  }
 
   // Pausar movimentos
   var toggle = document.getElementById("motionToggle");

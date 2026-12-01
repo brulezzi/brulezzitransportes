@@ -3,67 +3,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-function setup(valid = true) {
-  const events = [], listeners = {}, opened = [];
-  const fields = {};
-  for (const name of ['nome','whatsapp','empresa','servico','carga','peso','dimensoes','especial','coleta_cep','coleta_logradouro','coleta_numero','coleta_complemento','coleta_bairro','coleta_cidade','coleta_uf','entrega_cep','entrega_logradouro','entrega_numero','entrega_complemento','entrega_bairro','entrega_cidade','entrega_uf','paradas','urgencia','horario','frequencia','retorno','ajudante']) {
-    fields[name] = { value: 'Teste & ' + name };
-  }
-  const fieldset = { disabled: true };
-  const form = { elements: fields, reportValidity: () => valid,
-    addEventListener: (name, fn) => { listeners[name] = fn; }, querySelector: () => fieldset };
-  const fallback = { hidden: true }, status = {};
-  const document = {
-    getElementById: id => ({ contactForm: form, whatsappFallback: fallback, formStatus: status }[id] || null),
-    addEventListener: (name, fn) => { if (name === 'DOMContentLoaded') fn(); else listeners[name]=fn; }
-  };
-  const window = { trackContact: (...args) => events.push(args), open: (...args) => opened.push(args) };
-  vm.runInNewContext(fs.readFileSync('script.js', 'utf8'), { document, window });
-  return { events, listeners, opened, fieldset, fallback, status };
-}
-test('validated quote opens encoded WhatsApp message and sends no form values to tracking', () => {
-  const env = setup();
-  assert.equal(env.fieldset.disabled, false);
-  let prevented = false;
-  env.listeners.submit({ preventDefault: () => { prevented = true; } });
-  assert.ok(prevented);
-  assert.equal(env.opened.length, 1);
-  const url = new URL(env.opened[0][0]);
-  assert.equal(url.origin, 'https://wa.me');
-  assert.equal(url.pathname, '/5519992445953');
-  const text = url.searchParams.get('text');
-  assert.ok(text.includes('Empresa: Teste & empresa'));
-  assert.match(text, /quote_ref: BRZ-[0-9]{6}-[A-Z0-9]{4}/);
-  assert.ok(text.includes('*COLETA*\nTeste & coleta_logradouro, Teste & coleta_numero (Teste & coleta_complemento) - Teste & coleta_bairro\nTeste & coleta_cidade/TESTE & COLETA_UF · CEP Teste & coleta_cep'));
-  assert.ok(text.includes('Peso aproximado: Teste & peso kg'));
-  assert.ok(text.includes('*ATENÇÃO*\nCarga especial'));
-  assert.ok(text.includes('\n\n*EMPRESA*\n'), 'blocks are separated by blank lines');
-  assert.ok(text.includes('Ajudante: Teste & ajudante'), 'helper is listed for vehicles above a motorcycle');
-  assert.deepEqual(env.events, [['contato_whatsapp', 'formulario', 'formulario_cotacao', 'cotacao_enviar'], ['cotacao_enviada', 'formulario', 'formulario_cotacao', 'cotacao_enviar']]);
-  assert.equal(env.opened[0][2], 'noopener,noreferrer');
-  assert.equal(env.fallback.href, "https://wa.me/5519992445953");
-  assert.ok(!env.fallback.href.includes("Teste"));
-  let retryPrevented = false;
-  env.listeners.click({target:{closest:()=>({id:"whatsappFallback"})},preventDefault(){retryPrevented=true;}});
-  assert.ok(retryPrevented);
-  assert.equal(env.opened.length, 2);
-  assert.equal(env.opened[1][0], env.opened[0][0]);
-  assert.equal(env.events.length, 2);
-  assert.equal(env.fallback.hidden, false);
-});
-test('invalid quote neither opens WhatsApp nor records a contact', () => {
-  const env = setup(false);
-  env.listeners.submit({ preventDefault() {} });
-  assert.equal(env.opened.length, 0);
-  assert.equal(env.events.length, 0);
-});
-test('form cannot submit personal data without JavaScript', () => {
-  const html = fs.readFileSync('index.html','utf8');
-  assert.match(html, /<fieldset disabled>/);
-  assert.match(html, /id="contactForm" method="post"/);
-  assert.match(html, /<noscript>[\s\S]*?https:\/\/wa.me\/5519992445953/);
-});
-
 test('Analytics tracks by default (opt-out), omits URL query data, and stops after refusal', () => {
   const nodes = new Map(), scripts = [];
   function element() {
@@ -148,4 +87,20 @@ test('analytics preserves approved ad identifiers but strips personal query and 
   }
   const sent=JSON.stringify(window.dataLayer);
   for(const forbidden of ['private-person','private@example.com','arbitrary','secret','invalid@email','/search']) assert.ok(!sent.includes(forbidden));
+});
+
+test('landing WhatsApp buttons report their stable ID and where they sit, never the message text', () => {
+  const clicks = {}, events = [];
+  const document = { getElementById: () => null, addEventListener: (name, fn) => { if (name === 'DOMContentLoaded') fn(); else clicks[name] = fn; } };
+  vm.runInNewContext(fs.readFileSync('script.js', 'utf8'), { document, window: { trackContact: (...args) => events.push(args) } });
+  const button = (id, ...areas) => { const link = { id: '', href: 'https://wa.me/5519992445953?text=Ol%C3%A1%20%5Bsite-utilitario%5D', getAttribute: n => n === 'data-track-id' ? id : null, closest: sel => areas.includes(sel) ? link : null }; return { closest: sel => sel === 'a' ? link : null }; };
+  clicks.click({ target: button('topo_whatsapp', '.page-hero') });
+  clicks.click({ target: button('final_whatsapp', '.final') });
+  clicks.click({ target: button('barra_celular_whatsapp', '.mobile-bar') });
+  assert.deepEqual(events, [
+    ['contato_whatsapp', 'link', 'topo', 'topo_whatsapp'],
+    ['contato_whatsapp', 'link', 'chamada_final', 'final_whatsapp'],
+    ['contato_whatsapp', 'link', 'barra_celular', 'barra_celular_whatsapp']
+  ]);
+  assert.ok(!JSON.stringify(events).includes('site-utilitario'));
 });

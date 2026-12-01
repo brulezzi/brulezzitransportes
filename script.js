@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", function () {
       link.href = contactUrl.toString();
     });
   }
-  // The fixed quote bar stays hidden on the opening screen, so visitors read before they ask.
+  // The fixed WhatsApp bar appears once the opening screen (which has its own button) scrolls away.
   var bar = document.getElementById("mobileBar");
   if (bar) {
     var toggleBar = function () { bar.classList.toggle("is-visible", window.scrollY > Math.max(window.innerHeight * 0.9, 480)); };
@@ -74,78 +74,14 @@ document.addEventListener("DOMContentLoaded", function () {
     else window.trackContact(name, origin);
   }
   // Where on the page a contact click happened (added to GA4 as local_contato; origem_contato stays "link").
-  var places = [[".site-header", "cabecalho"], [".whatsapp-float", "botao_flutuante"], [".mobile-bar", "barra_celular"], [".site-footer", "rodape"], [".contact-section", "secao_contato"], [".quick-quote", "cartao_cotacao"], [".article-cta", "chamada_final"], [".dispatch-hero", "topo"], [".city-hero", "topo"], [".hero", "topo"]];
+  var places = [[".site-header", "cabecalho"], [".whatsapp-float", "botao_flutuante"], [".mobile-bar", "barra_celular"], [".site-footer", "rodape"], [".contact-section", "secao_contato"], [".quick-quote", "cartao_cotacao"], [".article-cta", "chamada_final"], [".final", "chamada_final"], [".page-hero", "topo"], [".dispatch-hero", "topo"], [".city-hero", "topo"], [".hero", "topo"]];
   function placeOf(link) {
     for (var i = 0; i < places.length; i++) if (link.closest(places[i][0])) return places[i][1];
     return "conteudo";
   }
-  // Reference the visitor can quote later; random, carries no personal data.
-  function newQuoteRef() {
-    var d = new Date(), alphabet = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ", code = "";
-    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
-    for (var i = 0; i < 4; i++) code += alphabet.charAt(Math.floor(Math.random() * alphabet.length));
-    return "BRZ-" + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + code;
-  }
-  var preparedWhatsAppUrl = null;
-  var form = document.getElementById("contactForm");
-  if (form) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      if (!form.reportValidity()) return;
-      var fields = form.elements;
-      var ref = newQuoteRef();
-      function val(name) { return fields[name] ? fields[name].value.trim() : ""; }
-      // Endereco em duas linhas: rua, numero e bairro; depois cidade, UF e CEP.
-      function address(prefix) {
-        var street = val(prefix + "_logradouro") + ", " + val(prefix + "_numero") + (val(prefix + "_complemento") ? " (" + val(prefix + "_complemento") + ")" : "");
-        return street + " - " + val(prefix + "_bairro") + "\n" + val(prefix + "_cidade") + "/" + val(prefix + "_uf").toUpperCase() + " · CEP " + val(prefix + "_cep");
-      }
-      function line(label, value) { return label + ": " + value; }
-      var origin = window.location && window.location.pathname ? window.location.pathname : "/";
-      var isMoto = val("servico") === "Motoboy";
-      var special = val("especial") && val("especial") !== "Carga comum";
-      var cargo = [line("Serviço", val("servico")), line("Carga", val("carga")), line("Peso aproximado", val("peso") + " kg")];
-      if (val("dimensoes")) cargo.push(line("Volumes e dimensões", val("dimensoes")));
-      cargo.push(line("Tipo de carga", val("especial")));
-      var when = [line("Urgência", val("urgencia")), line("Data e horário", val("horario")), line("Frequência", val("frequencia")), line("Retorno ao ponto de coleta", val("retorno"))];
-      if (!isMoto) when.push(line("Ajudante", val("ajudante")));
-      var blocks = [
-        "Olá! Vim pelo site e gostaria de cotar um transporte.",
-        "*PEDIDO*\nquote_ref: " + ref + "\nPágina de origem: " + origin,
-        "*EMPRESA*\n" + [line("Empresa", val("empresa")), line("Contato", val("nome")), line("WhatsApp", val("whatsapp"))].join("\n"),
-        "*CARGA*\n" + cargo.join("\n"),
-        "*COLETA*\n" + address("coleta"),
-        "*ENTREGA*\n" + address("entrega") + (val("paradas") ? "\nOutras paradas: " + val("paradas") : ""),
-        "*QUANDO*\n" + when.join("\n")
-      ];
-      if (window.brulezziQuote && window.brulezziQuote.estimateText) blocks.push("*ESTIMATIVA DO SITE*\n" + window.brulezziQuote.estimateText);
-      if (special) blocks.push("*ATENÇÃO*\nCarga especial. Encaminhar à operação antes de falar de valor ou prazo.");
-      var message = blocks.join("\n\n");
-      var fallback = document.getElementById("whatsappFallback");
-      var url = "https://wa.me/5519992445953?text=" + encodeURIComponent(labelMessage(message, true));
-      // Keep personal quote details out of the DOM link URL and automatic click events.
-      preparedWhatsAppUrl = url;
-      fallback.href = "https://wa.me/5519992445953";
-      fallback.hidden = false;
-      document.getElementById("formStatus").textContent = "Sua cotação está pronta. Envie a mensagem no WhatsApp para iniciar o atendimento. Se ele não abriu, use o link abaixo.";
-      track("contato_whatsapp", "formulario", "formulario_cotacao", "cotacao_enviar");
-      // Quote completed in the quiz (no form values, no quote_ref): the conversion to optimise on.
-      track("cotacao_enviada", "formulario", "formulario_cotacao", "cotacao_enviar");
-      window.open(url, "_blank", "noopener,noreferrer");
-    });
-    // Enable fields only after installing the submit handler.
-    form.querySelector("fieldset").disabled = false;
-  }
   document.addEventListener("click", function (event) {
     var link = event.target.closest("a");
     if (!link) return;
-    if (link.id === "whatsappFallback") {
-      if (preparedWhatsAppUrl) {
-        event.preventDefault();
-        window.open(preparedWhatsAppUrl, "_blank", "noopener,noreferrer");
-      }
-      return; // This retries the already recorded request, not a new contact.
-    }
     var buttonId = link.getAttribute ? link.getAttribute("data-track-id") : null;
     if (link.href.startsWith("https://wa.me/")) track("contato_whatsapp", "link", placeOf(link), buttonId);
     if (link.href.startsWith("tel:")) track("contato_telefone", "link", placeOf(link), buttonId);

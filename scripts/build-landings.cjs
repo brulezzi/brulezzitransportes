@@ -1,0 +1,235 @@
+// Gera as landings (home, serviços e cidades) e troca cabeçalho, chamada final, rodapé e barra do celular
+// das páginas de conteúdo. Uso: node scripts/build-landings.cjs  (textos em scripts/landings-data.cjs)
+const fs = require('node:fs'), path = require('node:path');
+const { home, services, cities, content } = require('./landings-data.cjs');
+
+const root = path.join(__dirname, '..');
+const SITE = 'https://motoboycampinas24h.com';
+const V = '20261130-landings';
+const PHONE = '5519992445953';
+const ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+const wa = p => `https://wa.me/${PHONE}?text=${encodeURIComponent(p.waText + ' [' + p.code + ']')}`;
+const btn = (p, cls, id, label = 'Cotar no WhatsApp') => `<a class="btn ${cls}" href="${wa(p)}" rel="noopener" data-track-id="${id}">${label}${ARROW}</a>`;
+
+const SERVICE_LINKS = [['/motoboy-24h/', 'Motoboy urgente'], ['/veiculo-utilitario/', 'Utilitário'], ['/transporte-cargas-medicas/', 'Laboratório e clínica'], ['/malote-cartorio/', 'Malote e cartório'], ['/despacho-aeroportos/', 'Despacho em aeroportos'], ['/motoboy-para-empresas/', 'Contrato mensal']];
+const CITY_LINKS = [['/motoboy-24h/', 'Campinas'], ...cities.map(c => [c.path, c.h1.replace('Motoboy para empresas em ', '')])];
+const LOGOS = [['kazulo.png', 'Kazulo', 222, 74], ['Ecoboxes.png', 'Ecoboxes', 350, 67], ['inbone.jpg', 'Inbone', 150, 150], ['airpro.png', 'Airpro', 260, 54], ['altecs.png', 'Altecs', 222, 74], ['bravo-montagens.png', 'Bravo Montagens', 260, 87], ['greycom.png', 'Greycom', 282, 89], ['indelbrom.png', 'Indelbrom', 299, 270], ['ineck.png', 'Ineck', 222, 78], ['lato.jpg', 'Lato', 150, 150], ['mayara-bozzato.avif', 'Mayara Bozzato', 410, 44], ['qualytec.png', 'Qualytec', 545, 159], ['techtools.png', 'Techtools', 350, 150], ['traumaserv.avif', 'Traumaserv', 290, 55], ['traumec.png', 'Traumec', 268, 62]];
+const AREAS = ['Campinas', 'Americana', 'Rio Claro', 'Jundiaí', 'São Paulo', 'Guarulhos', 'Sumaré', 'Hortolândia', 'Paulínia', 'Valinhos', 'Vinhedo', 'Indaiatuba', 'Jaguariúna', 'Limeira', 'Itupeva', 'Louveira', 'Piracicaba', 'São Carlos', 'Santos', 'Cajamar', 'Monte Mor', 'Nova Odessa'];
+const BUSINESS = { '@type': 'LocalBusiness', '@id': SITE + '/#empresa', name: 'Brulezzi Transportes', image: SITE + '/assets/logo.jpg', address: { '@type': 'PostalAddress', streetAddress: 'Avenida Andrade Neves, 365 - Centro', addressLocality: 'Campinas', addressRegion: 'SP', addressCountry: 'BR' }, telephone: '+5519992445953', email: 'brulezzitransportes00@gmail.com', url: SITE + '/', priceRange: '$$', areaServed: AREAS, openingHours: 'Mo-Su 00:00-23:59' };
+
+function header(p) {
+  return `<header class="site-header" id="siteHeader">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Brulezzi Transportes, página inicial"><span class="brand-mark">B|T</span><span class="brand-text"><b>Brulezzi</b><small>Transportes · desde 2018</small></span></a>
+    <a class="btn btn-gold header-cta" href="${wa(p)}" rel="noopener" data-track-id="cabecalho_whatsapp">Cotar no WhatsApp</a>
+  </div>
+</header>`;
+}
+
+function finalCta(p, title = 'Tem uma coleta para hoje?') {
+  return `<section class="final" id="contato">
+  <div class="wrap final-inner">
+    <div><h2>${title}</h2><p>Chame no WhatsApp a qualquer hora. A equipe confere a rota e envia o valor antes de a coleta sair.</p></div>
+    ${btn(p, 'btn-dark', 'final_whatsapp')}
+  </div>
+</section>`;
+}
+
+function footer() {
+  const links = list => list.map(([href, label]) => `<a href="${href}">${label}</a>`).join('');
+  return `<footer class="site-footer">
+  <div class="wrap footer-grid footer-grid-lp">
+    <div>
+      <a class="brand" href="/" aria-label="Brulezzi Transportes"><span class="brand-mark">B|T</span><span class="brand-text"><b>Brulezzi</b><small>Transportes · desde 2018</small></span></a>
+      <p class="foot-lead">Motoboy, utilitário e caminhão para empresas de Campinas, Santos, São Paulo e todo o estado, desde 2018. Atendimento 24h, todos os dias.</p>
+      <p class="muted" style="font-size:.9rem;margin-top:1rem">CNPJ 40.767.846/0001-76<br>Avenida Andrade Neves, 365, Centro, Campinas-SP<br><a href="mailto:brulezzitransportes00@gmail.com">brulezzitransportes00@gmail.com</a></p>
+    </div>
+    <div><h4>Serviços</h4>${links(SERVICE_LINKS)}</div>
+    <div><h4>Cidades</h4>${links(CITY_LINKS)}</div>
+    <div><h4>Conteúdo</h4>${links([['/sobre/', 'Sobre'], ['/blog/', 'Blog'], ['/centro-de-conhecimento/', 'Conhecimento'], ['/perguntas-frequentes/', 'Perguntas frequentes']])}</div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; 2026 Brulezzi Transportes. Todos os direitos reservados.</span>
+    <div class="privacy-links"><a href="/privacidade/">Política de privacidade</a><button type="button" id="privacySettings">Preferências de privacidade</button><button type="button" id="motionToggle" aria-pressed="false">Pausar movimentos</button></div>
+  </div>
+</footer>`;
+}
+
+const mobileBar = p => `<div class="mobile-bar" id="mobileBar"><a href="${wa(p)}" class="mobile-bar-btn" rel="noopener" data-track-id="barra_celular_whatsapp">Cotar no WhatsApp</a></div>`;
+const scripts = `<script src="/script.js?v=${V}"></script>
+<script src="/site.js?v=${V}" defer></script>`;
+
+const STATS = `<div class="stats"><div class="stat"><strong>24h</strong><span>pedidos todos os dias, inclusive à noite e em feriados</span></div><div class="stat"><strong>+500</strong><span>empresas atendidas desde 2018</span></div><div class="stat"><strong>Comprovante</strong><span>nome, documento e setor de quem recebeu, com nota fiscal</span></div></div>`;
+
+function how(p) {
+  return `<section class="section section-paper" id="como-funciona">
+    <div class="wrap how">
+      <div class="how-head reveal">
+        <span class="eyebrow">COMO FUNCIONA</span>
+        <h2>Do WhatsApp à coleta em 3 passos</h2>
+        <p class="section-lead">Sem formulário e sem cadastro. Você conversa, recebe o valor e decide.</p>
+        <span class="dash-line"></span>
+        <div style="margin-top:2rem">${btn(p, 'btn-gold', 'passos_whatsapp')}</div>
+      </div>
+      <ol class="how-list reveal"><li><span class="how-n">01</span><div><h3>Chame no WhatsApp</h3><p>O botão abre a conversa já com o serviço desta página. Atendemos a qualquer hora.</p></div></li><li><span class="how-n">02</span><div><h3>Responda o que o assistente pergunta</h3><p>Um assistente automático pede carga, peso, endereços com número e horário, em poucos minutos.</p></div></li><li><span class="how-n">03</span><div><h3>Receba o valor antes da coleta</h3><p>A equipe confere a rota e envia o valor. Você aprova, o motoboy sai e, na entrega, fica o registro de quem recebeu.</p></div></li></ol>
+    </div>
+  </section>`;
+}
+
+function cases(p) {
+  const items = p.cases.map((c, i) => `<article class="case case-plain reveal"><span class="case-n">${String(i + 1).padStart(2, '0')}</span><div><h3>${c.h}</h3><p>${c.p}</p></div></article>`).join('');
+  return `<section class="section" id="o-que-levamos">
+    <div class="wrap">
+      <span class="eyebrow">O QUE LEVAMOS</span>
+      <h2>${p.casesTitle}</h2>
+      <div class="cases">${items}</div>
+    </div>
+  </section>`;
+}
+
+function proof() {
+  const logo = (l, hidden) => `<div class="logo"${hidden ? ' aria-hidden="true"' : ''}><img src="/assets/clientes/${l[0]}" alt="${l[1]}" loading="lazy" width="${l[2]}" height="${l[3]}" decoding="async"></div>`;
+  return `<section class="section section-paper2" id="prova">
+    <div class="wrap">
+      <span class="eyebrow">QUEM CONFIA NA BRULEZZI</span>
+      <h2>Empresas que já entregam com a Brulezzi</h2>
+      <div class="numbers"><div class="number"><strong>2018</strong><span>em operação desde 2018</span></div><div class="number"><strong data-count="500" data-prefix="+" data-suffix="">+500</strong><span>empresas atendidas</span></div><div class="number"><strong>24h</strong><span>todos os dias, no estado de São Paulo inteiro</span></div></div>
+      <div class="logo-marquee" role="group" aria-label="Clientes atendidos"><div class="logo-track">${LOGOS.map(l => logo(l)).join('')}${LOGOS.map(l => logo(l, true)).join('')}</div></div>
+      <p class="logos-cap">Algumas das empresas atendidas pela Brulezzi Transportes.</p>
+      <ul class="checks"><li>Valor confirmado com você antes de a coleta sair.</li><li>Comprovante com nome, documento e setor de quem recebeu.</li><li>Nota fiscal emitida para a sua empresa.</li><li>CNPJ e endereço publicados: 40.767.846/0001-76, Av. Andrade Neves, 365, Centro, Campinas-SP.</li></ul>
+    </div>
+  </section>`;
+}
+
+function faq(p) {
+  return `<section class="section section-paper" id="faq">
+    <div class="wrap">
+      <span class="eyebrow">PERGUNTAS FREQUENTES</span>
+      <h2>Dúvidas antes de pedir</h2>
+      <div class="faq-list">${p.faqs.map(f => `<details class="reveal"><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')}</div>
+    </div>
+  </section>`;
+}
+
+function homeExtras() {
+  const desc = { '/motoboy-24h/': 'Documentos, peças e malotes que precisam sair agora.', '/veiculo-utilitario/': 'Caixas e equipamentos que não cabem na moto, com ou sem ajudante.', '/transporte-cargas-medicas/': 'Material de clínicas e laboratórios, com avaliação de cada carga.', '/malote-cartorio/': 'Documentos com horário-limite e registro de quem recebeu.', '/despacho-aeroportos/': 'Carga e documentos para Viracopos, Congonhas e Guarulhos.', '/motoboy-para-empresas/': 'Rota fixa ou sob demanda, uma nota fiscal por mês.' };
+  return `<section class="section section-card" id="servicos">
+    <div class="wrap">
+      <span class="eyebrow">SERVIÇOS</span>
+      <h2>Do envio avulso à rota recorrente</h2>
+      <div class="services">${SERVICE_LINKS.map(([href, label], i) => `<a class="service reveal" href="${href}"><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${label}</h3><p>${desc[href]}</p><span class="go">Ver ${label.toLowerCase()} →</span></a>`).join('')}</div>
+    </div>
+  </section>
+  <section class="section" id="cobertura">
+    <div class="wrap">
+      <span class="eyebrow">COBERTURA</span>
+      <h2>Onde a Brulezzi coleta</h2>
+      <p class="section-lead">Atendemos o estado de São Paulo inteiro. Estas cidades têm página própria:</p>
+      <div class="cities">${CITY_LINKS.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}<span>Estado de SP inteiro</span></div>
+    </div>
+  </section>`;
+}
+
+function jsonLd(p) {
+  const url = SITE + p.path;
+  const graph = [];
+  if (p.home) graph.push(BUSINESS);
+  else graph.push({ '@type': 'Service', serviceType: p.serviceType, provider: { '@id': SITE + '/#empresa', '@type': 'LocalBusiness', name: 'Brulezzi Transportes', telephone: '+5519992445953', address: BUSINESS.address }, areaServed: p.areaServed, url });
+  graph.push({ '@type': 'FAQPage', mainEntity: p.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+  if (!p.home) graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Início', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: p.crumb, item: url }] });
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
+}
+
+function heroSection(p) {
+  const cta = `<div class="lp-cta">${btn(p, 'btn-gold btn-lg', 'topo_whatsapp')}<span class="lp-cta-note">A conversa abre com o serviço desta página. Valor confirmado antes da coleta.</span></div>`;
+  if (p.home) return `<section class="hero" id="home">
+    <img class="hero-img" src="/assets/hero-noite.webp" alt="Motoboy com baú em avenida ao anoitecer, com prédios iluminados ao fundo" width="1344" height="752" decoding="async" fetchpriority="high">
+    <div class="wrap hero-body">
+      <h1>${p.h1}</h1>
+      <p class="hero-lead">${p.lead}</p>
+      ${cta}
+      ${STATS}
+      <p class="fine">Atendimento exclusivo para empresas. Valor e previsão confirmados com você antes de a coleta sair.</p>
+    </div>
+  </section>`;
+  return `<section class="page-hero">
+    <div class="wrap hero-split hero-split-photo">
+      <div>
+        <p class="crumbs"><a href="/">Início</a> / <span>${p.crumb}</span></p>
+        <span class="eyebrow" style="display:block;margin-top:1.4rem">${p.eyebrow}</span>
+        <h1>${p.h1}</h1>
+        <p class="page-lead">${p.lead}</p>
+        ${cta}
+      </div>
+      <figure class="page-photo"><img src="/assets/paginas/${p.img[0]}" alt="${p.img[1]}" width="1100" height="733" decoding="async" fetchpriority="high"></figure>
+    </div>
+    <div class="wrap">${STATS}</div>
+  </section>`;
+}
+
+function landing(p) {
+  const url = SITE + p.path;
+  const ogDesc = p.description;
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${p.title}</title>
+<meta name="description" content="${p.description}">
+<link rel="canonical" href="${url}">
+<link rel="icon" href="/assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta property="og:title" content="${p.title}">
+<meta property="og:description" content="${ogDesc}">
+<meta property="og:image" content="${SITE}/assets/og-capa.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${url}">
+<script type="application/ld+json">
+${jsonLd(p)}
+</script>
+<script defer src="/analytics.js?v=${V}"></script>
+<link rel="stylesheet" href="/site.css?v=${V}">
+</head>
+<body>
+${header(p)}
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<main id="conteudo">
+  ${heroSection(p)}
+  ${how(p)}
+  ${cases(p)}
+  ${proof()}
+  ${p.home ? homeExtras() : `<section class="prose-sec" id="detalhes"><div class="wrap"><div class="prose">${p.local}</div></div></section>`}
+  ${faq(p)}
+  ${finalCta(p, p.finalTitle)}
+</main>
+${footer()}
+${mobileBar(p)}
+${scripts}
+</body>
+</html>
+`;
+}
+
+const fileOf = route => path.join(root, route === '/' ? 'index.html' : route.slice(1) + 'index.html');
+for (const p of [home, ...services, ...cities]) fs.writeFileSync(fileOf(p.path), landing(p));
+
+function replaceOnce(html, re, value, file, what) {
+  if (!re.test(html)) throw new Error(file + ': não achei ' + what);
+  return html.replace(re, () => value);
+}
+for (const c of content) {
+  const file = path.join(root, c.file);
+  let html = fs.readFileSync(file, 'utf8');
+  html = replaceOnce(html, /<header class="site-header"[\s\S]*?<\/header>/, header(c), c.file, 'cabeçalho');
+  html = replaceOnce(html, /<section class="final"[\s\S]*?<\/section>/, finalCta(c), c.file, 'chamada final');
+  html = replaceOnce(html, /<footer class="site-footer">[\s\S]*?<\/footer>/, footer(), c.file, 'rodapé');
+  html = replaceOnce(html, /<div class="mobile-bar"[\s\S]*?<\/div>/, mobileBar(c), c.file, 'barra do celular');
+  html = html.replace(/<script src="\/quote-quiz\.js[^"]*"[^>]*><\/script>\n?/, '');
+  html = html.replace(/\/(analytics\.js|site\.css|script\.js|site\.js)\?v=[\w-]+/g, (_, f) => `/${f}?v=${V}`);
+  fs.writeFileSync(file, html);
+}
+console.log(`${1 + services.length + cities.length} landings geradas; ${content.length} páginas de conteúdo atualizadas.`);
