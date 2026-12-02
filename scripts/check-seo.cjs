@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const root=path.join(__dirname,'..'),files=[];function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){if(e.name.startsWith('.'))continue;const p=path.join(dir,e.name);if(e.isDirectory()&&!['assets','tests','scripts','auditoria-competitiva','node_modules'].includes(e.name))walk(p);else if(e.name.endsWith('.html'))files.push(p)}}walk(root);
+const root=path.join(__dirname,'..'),files=[];function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){if(e.name.startsWith('.'))continue;const p=path.join(dir,e.name);if(e.isDirectory()&&!['assets','tests','scripts','auditoria-competitiva','node_modules'].includes(e.name))walk(p);else if(e.name.endsWith('.html')&&!/^google[0-9a-f]+.html$/.test(e.name))files.push(p)}}walk(root);
 const titles=new Set(),urls=new Set(),sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');let faqs=0;
 const norm=s=>s.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
 for(const file of files){const h=fs.readFileSync(file,'utf8');if(h.includes('http-equiv="refresh"'))continue;

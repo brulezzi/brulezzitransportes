@@ -8,7 +8,7 @@ function walk(dir) {
     if (entry.name.startsWith('.') || ['node_modules', 'auditoria-competitiva'].includes(entry.name)) continue;
     const p = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(p);
-    else if (p.endsWith('.html')) files.push(p);
+    else if (p.endsWith('.html') && !/^google[0-9a-f]+.html$/.test(entry.name)) files.push(p);
   }
 }
 walk(root);
