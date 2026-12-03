@@ -84,7 +84,8 @@ document.addEventListener("DOMContentLoaded", function () {
     var link = event.target.closest("a");
     if (!link) return;
     var buttonId = link.getAttribute ? link.getAttribute("data-track-id") : null;
-    if (link.href.startsWith("https://wa.me/")) track("contato_whatsapp", "link", placeOf(link), buttonId);
+    var isWhatsapp = link.href.startsWith("https://wa.me/") || /_whatsapp$/.test(buttonId || "") || link.href.indexOf("https://whatsia.estudiodadebbypiercing.com.br/api/v1/anuncios/") === 0;
+    if (isWhatsapp) track("contato_whatsapp", "link", placeOf(link), buttonId);
     if (link.href.startsWith("tel:")) track("contato_telefone", "link", placeOf(link), buttonId);
   });
 });
