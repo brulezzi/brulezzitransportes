@@ -14,17 +14,23 @@ function pages(dir = root, out = []) {
   return out;
 }
 
-test('no page loads the Deskcomm origin tracking script on its own', () => {
-  for (const f of pages()) assert.ok(!fs.readFileSync(f, 'utf8').includes('/rastreio/v1.js'), f + ': static tag');
+test('every page with analytics carries the Deskcomm origin tracking tag, always on', () => {
+  const tag = 'src="https://whatsia.estudiodadebbypiercing.com.br/rastreio/v1.js"';
+  let n = 0;
+  for (const f of pages()) {
+    const s = fs.readFileSync(f, 'utf8');
+    if (!s.includes('analytics.js') ) continue;
+    n++;
+    assert.ok(s.includes(tag), f + ': tag missing');
+    assert.ok(s.includes('data-org="brulezzi-transportes"') && s.includes('data-google-whatsapp="5519992445953"') && s.includes('referrerpolicy="no-referrer"'), f + ': attributes');
+    assert.equal(s.split('/rastreio/v1.js').length - 1, 1, f + ': once');
+  }
+  assert.ok(n >= 25, 'pages covered: ' + n);
 });
 
-test('the origin tracking script is injected only after an explicit acceptance', () => {
-  const js = fs.readFileSync(path.join(root, 'analytics.js'), 'utf8').replace(/\r\n/g, '\n');
-  assert.equal(js.split('rastreio/v1.js').length - 1, 1, 'one reference');
-  assert.ok(js.includes('data-org') && js.includes('brulezzi-transportes') && js.includes('5519992445953'), 'attributes');
-  assert.ok(js.includes('if (value === "accepted") { enable(); loadOriginTracking(); }'), 'loads when the visitor accepts');
-  assert.ok(js.includes('if (choice === "accepted") loadOriginTracking();'), 'loads on return visits only if accepted');
-  assert.ok(!/rejected[^\n]*loadOriginTracking/.test(js), 'never on rejection');
+test('analytics.js does not gate or inject the tracking script', () => {
+  const js = fs.readFileSync(path.join(root, 'analytics.js'), 'utf8');
+  assert.ok(!js.includes('rastreio/v1.js'));
 });
 
 test('GA4 contact click still counts after the tracking script rewrites a WhatsApp link', () => {

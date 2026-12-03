@@ -200,6 +200,7 @@ function landing(p) {
 ${jsonLd(p)}
 </script>
 <script defer src="/analytics.js?v=${V}"></script>
+<script async src="https://whatsia.estudiodadebbypiercing.com.br/rastreio/v1.js" data-org="brulezzi-transportes" data-google-whatsapp="5519992445953" referrerpolicy="no-referrer"></script>
 <link rel="stylesheet" href="/site.css?v=${V}">
 </head>
 <body>

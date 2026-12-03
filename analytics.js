@@ -62,20 +62,6 @@
     script.src = "https://www.googletagmanager.com/gtag/js?id=G-CENYXB4MYP";
     document.head.appendChild(script);
   }
-  var tracked = false;
-  // Deskcomm origin tracking (Google Ads sale conversion). Loaded only after the visitor accepts.
-  function loadOriginTracking() {
-    if (tracked) return;
-    tracked = true;
-    var tag = document.createElement("script");
-    tag.src = "https://whatsia.estudiodadebbypiercing.com.br/rastreio/v1.js";
-    tag.async = true;
-    tag.setAttribute("data-org", "brulezzi-transportes");
-    tag.setAttribute("data-google-whatsapp", "5519992445953");
-    tag.setAttribute("referrerpolicy", "no-referrer");
-    tag.referrerPolicy = "no-referrer";
-    document.head.appendChild(tag);
-  }
   window.trackContact = function (name, origin, place, buttonId) {
     if (!enabled || typeof window.gtag !== "function") return;
     var params = {
@@ -91,7 +77,7 @@
   };
   function choose(value) {
     try { localStorage.setItem(key, value); } catch (_) { /* Current visit only. */ }
-    if (value === "accepted") { enable(); loadOriginTracking(); }
+    if (value === "accepted") enable();
     else {
       enabled = false;
       window["ga-disable-G-CENYXB4MYP"] = true;
@@ -114,7 +100,7 @@
     panel.className = "privacy-choice";
     panel.setAttribute("aria-label", "Preferências de privacidade");
     var text = document.createElement("p");
-    text.textContent = "Usamos o Google Analytics para entender as visitas e os cliques de contato. Ao aceitar em Entendi, também identificamos qual anúncio levou ao seu contato. Você pode mudar isso a qualquer momento.";
+    text.textContent = "Usamos o Google Analytics para entender as visitas e os cliques de contato. Você pode recusar a qualquer momento.";
     panel.appendChild(text);
     [["Entendi", "accepted"], ["Recusar", "rejected"]].forEach(function (item) {
       var button = document.createElement("button");
@@ -139,7 +125,5 @@
     panel.hidden = choice === "accepted" || choice === "rejected";
     // Track by default (opt-out model) — only stop if the visitor explicitly declines.
     if (choice !== "rejected") enable();
-    // The origin tracking script (Deskcomm) is stricter: only after an explicit acceptance.
-    if (choice === "accepted") loadOriginTracking();
   });
 })();
