@@ -202,7 +202,7 @@ ${header(p)}
   ${how(p)}
   ${cases(p)}
   ${proof()}
-  ${p.home ? homeExtras() : `<section class="prose-sec" id="detalhes"><div class="wrap"><div class="prose">${p.local}</div></div></section>`}
+  ${p.home ? (p.local ? `<section class="prose-sec" id="detalhes"><div class="wrap"><div class="prose">${p.local}</div></div></section>` : '') + homeExtras() : `<section class="prose-sec" id="detalhes"><div class="wrap"><div class="prose">${p.local}</div></div></section>`}
   ${faq(p)}
   ${finalCta(p, p.finalTitle)}
 </main>
