@@ -65,12 +65,17 @@ const scripts = `<script src="/script.js?v=${V}"></script>
 
 const STATS = `<div class="stats"><div class="stat"><strong>24h</strong><span>pedidos todos os dias, inclusive à noite e em feriados</span></div><div class="stat"><strong>+500</strong><span>empresas atendidas desde 2018</span></div><div class="stat"><strong>Comprovante</strong><span>nome, documento e setor de quem recebeu, com nota fiscal</span></div></div>`;
 
+function answerSection(p) {
+  if (!p.answer) return '';
+  return `<section class="section answer-sec" id="resposta"><div class="wrap"><h2>${p.answer.q}</h2><p class="answer">${p.answer.a}</p></div></section>`;
+}
+
 function how(p) {
   return `<section class="section section-paper" id="como-funciona">
     <div class="wrap how">
       <div class="how-head reveal">
         <span class="eyebrow">COMO FUNCIONA</span>
-        <h2>Do WhatsApp à coleta em 3 passos</h2>
+        <h2>${p.howTitle || 'Como pedir pelo WhatsApp?'}</h2>
         <p class="section-lead">Sem formulário e sem cadastro. Você conversa, recebe o valor e decide.</p>
         <span class="dash-line"></span>
         <div style="margin-top:2rem">${btn(p, 'btn-gold', 'passos_whatsapp')}</div>
@@ -96,7 +101,7 @@ function proof() {
   return `<section class="section section-paper2" id="prova">
     <div class="wrap">
       <span class="eyebrow">QUEM CONFIA NA BRULEZZI</span>
-      <h2>Empresas que já entregam com a Brulezzi</h2>
+      <h2>Quais empresas já entregam com a Brulezzi?</h2>
       <div class="numbers"><div class="number"><strong>2018</strong><span>em operação desde 2018</span></div><div class="number"><strong data-count="500" data-prefix="+" data-suffix="">+500</strong><span>empresas atendidas</span></div><div class="number"><strong>24h</strong><span>todos os dias, no estado de São Paulo inteiro</span></div></div>
       <div class="logo-marquee" role="group" aria-label="Clientes atendidos"><div class="logo-track">${LOGOS.map(l => logo(l)).join('')}${LOGOS.map(l => logo(l, true)).join('')}</div></div>
       <p class="logos-cap">Algumas das empresas atendidas pela Brulezzi Transportes.</p>
@@ -109,7 +114,7 @@ function faq(p) {
   return `<section class="section section-paper" id="faq">
     <div class="wrap">
       <span class="eyebrow">PERGUNTAS FREQUENTES</span>
-      <h2>Dúvidas antes de pedir</h2>
+      <h2>${p.faqTitle || 'Quais as dúvidas mais comuns antes de pedir?'}</h2>
       <div class="faq-list">${p.faqs.map(f => `<details class="reveal"><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')}</div>
     </div>
   </section>`;
@@ -120,14 +125,14 @@ function homeExtras() {
   return `<section class="section section-card" id="servicos">
     <div class="wrap">
       <span class="eyebrow">SERVIÇOS</span>
-      <h2>Do envio avulso à rota recorrente</h2>
+      <h2>Quais serviços a Brulezzi oferece, do envio avulso à rota recorrente?</h2>
       <div class="services">${SERVICE_LINKS.map(([href, label], i) => `<a class="service reveal" href="${href}"><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${label}</h3><p>${desc[href]}</p><span class="go">Ver ${label.toLowerCase()} →</span></a>`).join('')}</div>
     </div>
   </section>
   <section class="section" id="cobertura">
     <div class="wrap">
       <span class="eyebrow">COBERTURA</span>
-      <h2>Onde a Brulezzi coleta</h2>
+      <h2>Em quais cidades a Brulezzi coleta?</h2>
       <p class="section-lead">Atendemos o estado de São Paulo inteiro. Estas cidades têm página própria:</p>
       <div class="cities">${CITY_LINKS.map(([href, label]) => `<a href="${href}">${label}</a>`).join('')}<span>Estado de SP inteiro</span></div>
     </div>
@@ -202,6 +207,7 @@ ${header(p)}
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <main id="conteudo">
   ${heroSection(p)}
+  ${answerSection(p)}
   ${how(p)}
   ${cases(p)}
   ${proof()}
