@@ -13,7 +13,7 @@ const wa = p => `https://wa.me/${PHONE}?text=${encodeURIComponent(p.waText + ' [
 const btn = (p, cls, id, label = 'Cotar no WhatsApp') => `<a class="btn ${cls}" href="${wa(p)}" rel="noopener" data-track-id="${id}">${label}${ARROW}</a>`;
 
 const SERVICE_LINKS = [['/motoboy-24h/', 'Motoboy urgente'], ['/veiculo-utilitario/', 'Utilitário'], ['/transporte-cargas-medicas/', 'Laboratório e clínica'], ['/malote-cartorio/', 'Malote e cartório'], ['/despacho-aeroportos/', 'Despacho em aeroportos'], ['/motoboy-para-empresas/', 'Contrato mensal']];
-const CITY_LINKS = [['/motoboy-24h/', 'Campinas'], ...cities.map(c => [c.path, c.h1.replace('Motoboy para empresas em ', '')])];
+const CITY_LINKS = [['/motoboy-24h/', 'Campinas'], ...cities.map(c => [c.path, c.areaServed[0]])];
 const LOGOS = [['kazulo.png', 'Kazulo', 222, 74], ['Ecoboxes.png', 'Ecoboxes', 350, 67], ['inbone.jpg', 'Inbone', 150, 150], ['airpro.png', 'Airpro', 260, 54], ['altecs.png', 'Altecs', 222, 74], ['bravo-montagens.png', 'Bravo Montagens', 260, 87], ['greycom.png', 'Greycom', 282, 89], ['indelbrom.png', 'Indelbrom', 299, 270], ['ineck.png', 'Ineck', 222, 78], ['lato.jpg', 'Lato', 150, 150], ['mayara-bozzato.avif', 'Mayara Bozzato', 410, 44], ['qualytec.png', 'Qualytec', 545, 159], ['techtools.png', 'Techtools', 350, 150], ['traumaserv.avif', 'Traumaserv', 290, 55], ['traumec.png', 'Traumec', 268, 62]];
 const AREAS = ['Campinas', 'Americana', 'Rio Claro', 'Jundiaí', 'São Paulo', 'Guarulhos', 'Sumaré', 'Hortolândia', 'Paulínia', 'Valinhos', 'Vinhedo', 'Indaiatuba', 'Jaguariúna', 'Limeira', 'Itupeva', 'Louveira', 'Piracicaba', 'São Carlos', 'Santos', 'Cajamar', 'Monte Mor', 'Nova Odessa'];
 const BUSINESS = { '@type': 'LocalBusiness', '@id': SITE + '/#empresa', name: 'Brulezzi Transportes', image: SITE + '/assets/logo.jpg', address: { '@type': 'PostalAddress', streetAddress: 'Avenida Andrade Neves, 365 - Centro', addressLocality: 'Campinas', addressRegion: 'SP', addressCountry: 'BR' }, telephone: '+5519992445953', email: 'brulezzitransportes00@gmail.com', url: SITE + '/', priceRange: '$$', areaServed: AREAS, openingHours: 'Mo-Su 00:00-23:59' };
@@ -134,7 +134,7 @@ function homeExtras() {
 function jsonLd(p) {
   const url = SITE + p.path;
   const graph = [];
-  if (p.home) graph.push(BUSINESS);
+  if (p.home) graph.push(BUSINESS, { '@type': 'WebSite', '@id': SITE + '/#site', name: 'Brulezzi Transportes', alternateName: 'Brulezzi', url: SITE + '/' });
   else graph.push({ '@type': 'Service', serviceType: p.serviceType, provider: { '@id': SITE + '/#empresa', '@type': 'LocalBusiness', name: 'Brulezzi Transportes', telephone: '+5519992445953', address: BUSINESS.address }, areaServed: p.areaServed, url });
   graph.push({ '@type': 'FAQPage', mainEntity: p.faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
   if (!p.home) graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Início', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: p.crumb, item: url }] });
