@@ -214,11 +214,11 @@ const services = [
       { h: 'Transferência entre unidades', p: 'Mercadoria e material entre filiais, depósitos e fornecedores.' },
       { h: 'Coleta programada', p: 'Rota recorrente com dia e horário combinados para a rotina da empresa.' }
     ],
-    local: '<h2>Moto, utilitário ou caminhão</h2><p>Documento e volume pequeno vão de moto. Lote ou volume médio, caixas e carga que precisa ficar protegida da chuva vão de utilitário. Volume grande, carga fracionada e transferência de estoque pedem caminhão. Peso e medidas definem o veículo, e a equipe indica a opção que cabe na sua carga.</p><p>Guia completo: <a href="/blog/motoboy-utilitario-ou-caminhao/">motoboy, utilitário ou caminhão, qual escolher</a>. Se a empresa carrega toda semana, veja o <a href="/motoboy-para-empresas/">contrato mensal</a>. Em Indaiatuba, o pedido segue o mesmo fluxo: <a href="/motoboy-indaiatuba/">frete e motoboy em Indaiatuba</a>.</p>',
+    local: '<h2>Moto, pickup, van, HR ou Iveco</h2><p>Documento e volume pequeno vão de moto. Lote ou volume médio, caixas e carga que precisa ficar protegida da chuva vão de pickup, van ou HR. Volume maior, carga fracionada e transferência de estoque pedem Iveco. Carga ainda maior é sob consulta. Peso e medidas definem o veículo, e a equipe indica a opção que cabe na sua carga.</p><p>Guia completo: <a href="/blog/motoboy-utilitario-ou-caminhao/">motoboy, utilitário ou caminhão, qual escolher</a>. Se a empresa carrega toda semana, veja o <a href="/motoboy-para-empresas/">contrato mensal</a>. Em Indaiatuba, o pedido segue o mesmo fluxo: <a href="/motoboy-indaiatuba/">frete e motoboy em Indaiatuba</a>.</p>',
     faqs: [
       { q: 'Que tipo de carga cabe no utilitário?', a: 'Caixas, lotes de encomendas corporativas, materiais que não cabem numa moto e cargas que precisam ficar protegidas da chuva.' },
       { q: 'O frete com utilitário tem ajudante para carregar?', a: 'Pode ter. Diga na conversa se precisa de ajudante, e a equipe confirma a disponibilidade junto com o valor.' },
-      { q: 'Como saber se minha carga vai de moto ou de utilitário?', a: 'Pelo peso e pelas medidas. Informe os dois no WhatsApp e a equipe indica o veículo. Volume grande ou transferência de estoque pode pedir caminhão.' },
+      { q: 'Como saber se minha carga vai de moto ou de utilitário?', a: 'Pelo peso e pelas medidas. Informe os dois no WhatsApp e a equipe indica o veículo. Volume grande ou transferência de estoque pede HR ou Iveco.' },
       { q: 'Fazem transferência entre filiais e depósitos?', a: 'Sim. Levamos mercadoria e material entre filiais, depósitos e fornecedores, em entrega avulsa ou rota programada.' },
       { q: 'Vocês emitem nota fiscal?', a: 'Sim. A Brulezzi Transportes emite nota fiscal para a empresa contratante (CNPJ 40.767.846/0001-76). Os dados da empresa são pedidos na conversa.' }
     ],
@@ -339,9 +339,9 @@ const home = {
   path: '/', code: 'site-home', home: true,
   waText: 'Olá! Vim pelo site da Brulezzi e quero cotar um transporte para minha empresa.',
   title: 'Motoboy e Utilitário para Empresas em Campinas e São Paulo',
-  description: 'Motoboy, utilitário e caminhão para empresas em Campinas e todo o estado de SP. Pedidos 24 horas, todos os dias. Valor e previsão antes da coleta.',
+  description: 'Motoboy, pickup, van, HR e Iveco para empresas em Campinas e todo o estado de SP. Pedidos 24 horas, todos os dias. Valor e previsão antes da coleta.',
   h1: 'Motoboy em Campinas para empresas,<br><span class="text-gold">a qualquer hora.</span>',
-  lead: 'Motoboy, utilitário e caminhão para empresas em Campinas e em todo o estado de São Paulo. Chame no WhatsApp e receba o valor antes de a coleta sair.',
+  lead: 'Motoboy, pickup, van, HR e Iveco para empresas em Campinas e em todo o estado de São Paulo. Chame no WhatsApp e receba o valor antes de a coleta sair.',
   casesTitle: 'O que chega de uma hora para outra',
   cases: [
     { h: 'Peça parada na operação', p: 'Componente, ferramenta ou material que precisa chegar hoje para a produção não parar.' },
@@ -349,12 +349,13 @@ const home = {
     { h: 'Material de laboratório ou clínica', p: 'Carga especial, refrigerada ou biológica passa por avaliação específica antes de qualquer valor ou prazo.' },
     { h: 'Volume maior que uma moto', p: 'Caixas, equipamentos ou pedidos maiores pedem utilitário, com ou sem ajudante.' }
   ],
-  local: '<h2>Empresa de motoboy em Campinas desde 2018</h2><p>A Brulezzi Transportes atende empresas em Campinas desde 2018 e já passou de 500 empresas atendidas. Documento, peça, malote e caixa saem de moto, utilitário ou caminhão, conforme o peso e as medidas da carga. Para coleta que não espera, veja o <a href="/motoboy-24h/">motoboy urgente</a>. Para caixas e lotes, o <a href="/veiculo-utilitario/">utilitário</a>.</p><p>Quem entrega toda semana pode fechar o <a href="/motoboy-para-empresas/">contrato mensal</a>, com uma nota fiscal por mês. Fora de Campinas, atendemos Indaiatuba, Jundiaí, Hortolândia, Paulínia, Rio Claro e São Paulo. Quer entender como o valor é formado? Leia <a href="/blog/quanto-custa-motoboy-campinas/">quanto custa um motoboy em Campinas</a>.</p>',
+  local: '<h2>Empresa de motoboy em Campinas desde 2018</h2><p>A Brulezzi Transportes atende empresas em Campinas desde 2018 e já passou de 500 empresas atendidas. Documento, peça, malote e caixa saem de moto, pickup, van, HR ou Iveco, conforme o peso e as medidas da carga. Por trás de cada pedido há uma rede de mais de 5.000 profissionais parceiros cadastrados e espalhados pelo Brasil inteiro. Em Campinas e região a coleta é mais ágil; fora dela, o prazo é combinado caso a caso. Para coleta que não espera, veja o <a href="/motoboy-24h/">motoboy urgente</a>. Para caixas e lotes, o <a href="/veiculo-utilitario/">utilitário</a>.</p><p>Quem entrega toda semana pode fechar o <a href="/motoboy-para-empresas/">contrato mensal</a>, com uma nota fiscal por mês. Fora de Campinas, atendemos Indaiatuba, Jundiaí, Hortolândia, Paulínia, Rio Claro e São Paulo. Quer entender como o valor é formado? Leia <a href="/blog/quanto-custa-motoboy-campinas/">quanto custa um motoboy em Campinas</a>.</p>',
   faqs: [
     { q: 'Vocês têm motoboy em Campinas 24 horas?', a: 'Sim. Recebemos pedidos 24 horas, todos os dias, inclusive de madrugada e em feriados. O assistente automático do WhatsApp responde a qualquer hora, e a equipe confirma valor e coleta com você antes de ela sair.' },
     { q: 'Como contratar uma empresa de motoboy em Campinas?', a: 'Clique em Cotar no WhatsApp. O assistente pergunta carga, peso, endereços e horário, e a equipe confere a rota e envia o valor antes da coleta. Pedido avulso não exige contrato.' },
     { q: 'Como é calculado o valor da entrega?', a: 'O valor depende de distância, veículo, paradas, espera, retorno, pedágio e horário. A equipe confere a rota e envia o valor pelo WhatsApp antes da coleta.' },
-    { q: 'Quando preciso de utilitário ou caminhão em vez de moto?', a: 'Peso e medidas definem o veículo. Documento e volume pequeno vão de moto. Caixas, lotes e equipamentos pedem utilitário ou caminhão, e a equipe indica a opção que cabe na sua carga.' },
+    { q: 'Quando preciso de pickup, van, HR ou Iveco em vez de moto?', a: 'Peso e medidas definem o veículo. Documento e volume pequeno vão de moto. Caixas, lotes e equipamentos pedem pickup, van, HR ou Iveco, e a equipe indica a opção que cabe na sua carga.' },
+    { q: 'Vocês atendem fora de Campinas e do estado de São Paulo?', a: 'Sim. A Brulezzi tem mais de 5.000 profissionais parceiros cadastrados e espalhados pelo Brasil inteiro. Em Campinas e região a coleta é mais ágil; fora dela, a equipe combina o prazo caso a caso e confirma valor e previsão antes da coleta.' },
     { q: 'Vocês emitem nota fiscal e comprovante de entrega?', a: 'Sim. A Brulezzi Transportes emite nota fiscal para a empresa contratante (CNPJ 40.767.846/0001-76). Na entrega, o motoboy registra nome, documento e setor de quem recebeu.' },
     { q: 'Qual o prazo de chegada à coleta?', a: 'A previsão é de 15 a 30 minutos em Campinas e Indaiatuba e de 20 a 45 minutos em Santos, confirmada caso a caso. O tempo de entrega depende da rota.' }
   ],
