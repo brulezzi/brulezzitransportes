@@ -30,7 +30,7 @@ function header(p) {
 function finalCta(p, title = 'Tem uma coleta para hoje?') {
   return `<section class="final" id="contato">
   <div class="wrap final-inner">
-    <div><h2>${title}</h2><p>Chame no WhatsApp a qualquer hora. A equipe confere a rota e envia o valor antes de a coleta sair.</p></div>
+    <div><h2>${title}</h2><p>Mesmo tempo de resposta, em qualquer horário e lugar. Chame no WhatsApp: a equipe confere a rota e envia o valor antes de a coleta sair.</p></div>
     ${btn(p, 'btn-dark', 'final_whatsapp')}
   </div>
 </section>`;
