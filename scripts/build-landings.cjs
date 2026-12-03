@@ -17,6 +17,7 @@ const CITY_LINKS = [['/motoboy-24h/', 'Campinas'], ...cities.map(c => [c.path, c
 const LOGOS = [['kazulo.png', 'Kazulo', 222, 74], ['Ecoboxes.png', 'Ecoboxes', 350, 67], ['inbone.jpg', 'Inbone', 150, 150], ['airpro.png', 'Airpro', 260, 54], ['altecs.png', 'Altecs', 222, 74], ['bravo-montagens.png', 'Bravo Montagens', 260, 87], ['greycom.png', 'Greycom', 282, 89], ['indelbrom.png', 'Indelbrom', 299, 270], ['ineck.png', 'Ineck', 222, 78], ['lato.jpg', 'Lato', 150, 150], ['mayara-bozzato.avif', 'Mayara Bozzato', 410, 44], ['qualytec.png', 'Qualytec', 545, 159], ['techtools.png', 'Techtools', 350, 150], ['traumaserv.avif', 'Traumaserv', 290, 55], ['traumec.png', 'Traumec', 268, 62]];
 const AREAS = ['Campinas', 'Americana', 'Rio Claro', 'Jundiaí', 'São Paulo', 'Guarulhos', 'Sumaré', 'Hortolândia', 'Paulínia', 'Valinhos', 'Vinhedo', 'Indaiatuba', 'Jaguariúna', 'Limeira', 'Itupeva', 'Louveira', 'Piracicaba', 'São Carlos', 'Santos', 'Cajamar', 'Monte Mor', 'Nova Odessa'];
 const TODAY_BR = '02/12/2026'; // atualizar a cada publicação de conteúdo
+const RASTREIO_TAG = '<script defer src="https://whatsia.estudiodadebbypiercing.com.br/rastreio/v1.js" data-org="brulezzi-transportes" data-google-whatsapp="5519992445953" referrerpolicy="no-referrer"></script>'; // rastreio de origem do Deskcomm (conversão frete pago, Google Ads)
 const MAPS_URL = 'https://share.google/IIk60kbvGERC0gdDN';
 const REVIEW_URL = 'https://g.page/r/CQULWsrKXCCKEBM/review';
 const BUSINESS = { '@type': 'LocalBusiness', '@id': SITE + '/#empresa', name: 'Brulezzi Transportes', hasMap: MAPS_URL, sameAs: [MAPS_URL], image: SITE + '/assets/logo.jpg', address: { '@type': 'PostalAddress', streetAddress: 'Avenida Andrade Neves, 365 - Centro', addressLocality: 'Campinas', addressRegion: 'SP', addressCountry: 'BR' }, telephone: '+5519992445953', email: 'brulezzitransportes00@gmail.com', url: SITE + '/', priceRange: '$$', areaServed: AREAS, openingHours: 'Mo-Su 00:00-23:59' };
@@ -201,6 +202,7 @@ ${jsonLd(p)}
 </script>
 <script defer src="/analytics.js?v=${V}"></script>
 <link rel="stylesheet" href="/site.css?v=${V}">
+${RASTREIO_TAG}
 </head>
 <body>
 ${header(p)}
@@ -239,6 +241,7 @@ for (const c of content) {
   html = replaceOnce(html, /<div class="mobile-bar"[\s\S]*?<\/div>/, mobileBar(c), c.file, 'barra do celular');
   html = html.replace(/<script src="\/quote-quiz\.js[^"]*"[^>]*><\/script>\n?/, '');
   html = html.replace(/\/(analytics\.js|site\.css|script\.js|site\.js)\?v=[\w-]+/g, (_, f) => `/${f}?v=${V}`);
+  if (!html.includes('/rastreio/v1.js')) html = html.replace('</head>', () => RASTREIO_TAG + String.fromCharCode(10) + '</head>');
   fs.writeFileSync(file, html);
 }
 console.log(`${1 + services.length + cities.length} landings geradas; ${content.length} páginas de conteúdo atualizadas.`);
