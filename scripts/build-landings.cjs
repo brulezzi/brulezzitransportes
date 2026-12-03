@@ -16,7 +16,9 @@ const SERVICE_LINKS = [['/motoboy-24h/', 'Motoboy urgente'], ['/veiculo-utilitar
 const CITY_LINKS = [['/motoboy-24h/', 'Campinas'], ...cities.map(c => [c.path, c.areaServed[0]])];
 const LOGOS = [['kazulo.png', 'Kazulo', 222, 74], ['Ecoboxes.png', 'Ecoboxes', 350, 67], ['inbone.jpg', 'Inbone', 150, 150], ['airpro.png', 'Airpro', 260, 54], ['altecs.png', 'Altecs', 222, 74], ['bravo-montagens.png', 'Bravo Montagens', 260, 87], ['greycom.png', 'Greycom', 282, 89], ['indelbrom.png', 'Indelbrom', 299, 270], ['ineck.png', 'Ineck', 222, 78], ['lato.jpg', 'Lato', 150, 150], ['mayara-bozzato.avif', 'Mayara Bozzato', 410, 44], ['qualytec.png', 'Qualytec', 545, 159], ['techtools.png', 'Techtools', 350, 150], ['traumaserv.avif', 'Traumaserv', 290, 55], ['traumec.png', 'Traumec', 268, 62]];
 const AREAS = ['Campinas', 'Americana', 'Rio Claro', 'Jundiaí', 'São Paulo', 'Guarulhos', 'Sumaré', 'Hortolândia', 'Paulínia', 'Valinhos', 'Vinhedo', 'Indaiatuba', 'Jaguariúna', 'Limeira', 'Itupeva', 'Louveira', 'Piracicaba', 'São Carlos', 'Santos', 'Cajamar', 'Monte Mor', 'Nova Odessa'];
-const BUSINESS = { '@type': 'LocalBusiness', '@id': SITE + '/#empresa', name: 'Brulezzi Transportes', image: SITE + '/assets/logo.jpg', address: { '@type': 'PostalAddress', streetAddress: 'Avenida Andrade Neves, 365 - Centro', addressLocality: 'Campinas', addressRegion: 'SP', addressCountry: 'BR' }, telephone: '+5519992445953', email: 'brulezzitransportes00@gmail.com', url: SITE + '/', priceRange: '$$', areaServed: AREAS, openingHours: 'Mo-Su 00:00-23:59' };
+const MAPS_URL = 'https://share.google/IIk60kbvGERC0gdDN';
+const REVIEW_URL = 'https://g.page/r/CQULWsrKXCCKEBM/review';
+const BUSINESS = { '@type': 'LocalBusiness', '@id': SITE + '/#empresa', name: 'Brulezzi Transportes', hasMap: MAPS_URL, sameAs: [MAPS_URL], image: SITE + '/assets/logo.jpg', address: { '@type': 'PostalAddress', streetAddress: 'Avenida Andrade Neves, 365 - Centro', addressLocality: 'Campinas', addressRegion: 'SP', addressCountry: 'BR' }, telephone: '+5519992445953', email: 'brulezzitransportes00@gmail.com', url: SITE + '/', priceRange: '$$', areaServed: AREAS, openingHours: 'Mo-Su 00:00-23:59' };
 
 function header(p) {
   return `<header class="site-header" id="siteHeader">
@@ -43,7 +45,7 @@ function footer() {
     <div>
       <a class="brand" href="/" aria-label="Brulezzi Transportes"><span class="brand-mark">B|T</span><span class="brand-text"><b>Brulezzi</b><small>Transportes · desde 2018</small></span></a>
       <p class="foot-lead">Motoboy, pickup, van, HR e Iveco para empresas de Campinas, Santos, São Paulo e todo o estado, desde 2018. Atendimento 24h, todos os dias.</p>
-      <p class="muted" style="font-size:.9rem;margin-top:1rem">CNPJ 40.767.846/0001-76<br>Avenida Andrade Neves, 365, Centro, Campinas-SP<br><a href="mailto:brulezzitransportes00@gmail.com">brulezzitransportes00@gmail.com</a></p>
+      <p class="muted" style="font-size:.9rem;margin-top:1rem">CNPJ 40.767.846/0001-76<br>Avenida Andrade Neves, 365, Centro, Campinas-SP<br><a href="mailto:brulezzitransportes00@gmail.com">brulezzitransportes00@gmail.com</a><br><a href="${MAPS_URL}" target="_blank" rel="noopener noreferrer">Ver no Google Maps</a> · <a href="${REVIEW_URL}" target="_blank" rel="noopener noreferrer">Avaliar no Google</a></p>
     </div>
     <div><h4>Serviços</h4>${links(SERVICE_LINKS)}</div>
     <div><h4>Cidades</h4>${links(CITY_LINKS)}</div>
