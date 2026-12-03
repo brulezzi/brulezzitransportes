@@ -35,7 +35,7 @@ const CITY_CASES = (cidade, extra) => [
 const cities = [
   {
     slug: 'motoboy-sao-paulo', cidade: 'São Paulo', img: IMG.avenida,
-    title: 'Motoboy em São Paulo para Empresas: Entrega 24h | Brulezzi',
+    title: 'Motoboy em São Paulo para Empresas: Entrega 24h',
     description: 'Motoboy em São Paulo para empresas: documento, peça e encomenda urgente, com rota para Campinas. Atendimento 24h; valor confirmado antes da coleta.',
     h1: 'Motoboy para empresas em São Paulo',
     lead: 'Serviço de motoboy para empresas na capital: documento, peça e encomenda urgente dentro de São Paulo e na rota com Campinas, a qualquer hora.',
@@ -46,7 +46,7 @@ const cities = [
   },
   {
     slug: 'motoboy-guarulhos', cidade: 'Guarulhos', img: IMG.aeroportos,
-    title: 'Motoboy em Guarulhos para Empresas | Despacho no GRU | Brulezzi',
+    title: 'Motoboy em Guarulhos para Empresas | Despacho no GRU',
     description: 'Empresa de motoboy em Guarulhos: documento de despacho, amostra de clínica e carga urgente, inclusive perto do GRU. Valor e previsão confirmados antes da coleta.',
     h1: 'Motoboy para empresas em Guarulhos',
     lead: 'Documento de despacho, amostra e carga urgente entre Guarulhos, a capital e Campinas, inclusive perto do terminal de cargas do GRU.',
@@ -56,7 +56,7 @@ const cities = [
   },
   {
     slug: 'motoboy-hortolandia', cidade: 'Hortolândia', img: IMG.deposito,
-    title: 'Motoboy em Hortolândia para Empresas 24h | Brulezzi',
+    title: 'Motoboy em Hortolândia para Empresas 24h',
     description: 'Motoboy em Hortolândia para empresas: peças, documentos e malotes, em entrega dedicada ou rota recorrente. 24h; valor e previsão antes da coleta.',
     h1: 'Motoboy para empresas em Hortolândia',
     lead: 'Peça que não pode esperar, documento com hora marcada e malote entre Hortolândia, Campinas e Sumaré, com atendimento 24 horas.',
@@ -67,7 +67,7 @@ const cities = [
   },
   {
     slug: 'motoboy-paulinia', cidade: 'Paulínia', img: IMG.central,
-    title: 'Motoboy em Paulínia para Empresas 24h | Brulezzi',
+    title: 'Motoboy em Paulínia para Empresas 24h',
     description: 'Motoboy em Paulínia para empresas: documentos, malotes e peças entre o polo industrial, Campinas e São Paulo. 24h; valor antes da coleta.',
     h1: 'Motoboy para empresas em Paulínia',
     lead: 'Documento, malote e peça entre empresas de Paulínia, Campinas e São Paulo, com atendimento 24 horas e rota recorrente para o polo industrial.',
@@ -78,7 +78,7 @@ const cities = [
   },
   {
     slug: 'motoboy-rio-claro', cidade: 'Rio Claro', img: IMG.mapa,
-    title: 'Motoboy em Rio Claro: Entrega para Empresas 24h | Brulezzi',
+    title: 'Motoboy em Rio Claro: Entrega para Empresas 24h',
     description: 'Motoboy em Rio Claro para empresas: documentos, peças e material técnico, com rota para Campinas. Atendimento 24h; previsão antes da coleta.',
     h1: 'Motoboy para empresas em Rio Claro',
     lead: 'Motoboy e utilitário para documento, peça e material técnico em Rio Claro, com rota recorrente para Campinas e atendimento 24 horas.',
@@ -89,7 +89,7 @@ const cities = [
   },
   {
     slug: 'motoboy-jundiai', cidade: 'Jundiaí', img: IMG.deposito,
-    title: 'Motoboy em Jundiaí: Entrega Rápida para Empresas | Brulezzi',
+    title: 'Motoboy em Jundiaí: Entrega Rápida para Empresas',
     description: 'Motoboy em Jundiaí para empresas: entregas rápidas, coleta programada e rota com Campinas e São Paulo, de moto ou utilitário. Atendimento 24h.',
     h1: 'Motoboy para empresas em Jundiaí',
     lead: 'Empresa de motoboy em Jundiaí para entrega urgente, coleta programada e rota recorrente com Campinas e a capital, de moto ou utilitário.',
@@ -100,7 +100,7 @@ const cities = [
   },
   {
     slug: 'motoboy-indaiatuba', cidade: 'Indaiatuba', img: IMG.frota,
-    title: 'Motoboy em Indaiatuba: Empresa de Entrega 24h | Brulezzi',
+    title: 'Motoboy em Indaiatuba: Empresa de Entrega 24h',
     description: 'Empresa de motoboy em Indaiatuba: documento, peça e malote para empresas, 24h todos os dias. Valor e previsão confirmados antes da coleta.',
     h1: 'Motoboy em Indaiatuba para empresas',
     lead: 'Empresa de motoboy em Indaiatuba para documento, peça e malote, com rotas para Campinas, Viracopos e São Paulo, 24 horas por dia.',
@@ -111,7 +111,7 @@ const cities = [
   },
   {
     slug: 'motoboy-santos', cidade: 'Santos', img: IMG.mapa,
-    title: 'Motoboy em Santos para Empresas: Entrega 24h | Brulezzi',
+    title: 'Motoboy em Santos para Empresas: Entrega 24h',
     description: 'Motoboy em Santos para empresas: documentos de despachante, comércio exterior e rota para São Paulo e Campinas. Atendimento 24h; valor antes da coleta.',
     h1: 'Motoboy para empresas em Santos',
     lead: 'Documento de despachante, agência marítima e comércio exterior em Santos, com rota para a capital e Campinas, 24 horas por dia.',
@@ -122,7 +122,7 @@ const cities = [
   },
   {
     slug: 'motoboy-sumare', cidade: 'Sumaré', img: IMG.frota,
-    title: 'Motoboy em Sumaré: Empresa de Entrega 24h | Brulezzi',
+    title: 'Motoboy em Sumaré: Empresa de Entrega 24h',
     description: 'Empresa de motoboy em Sumaré: peças, documentos e malotes para empresas, com rota para Campinas e Hortolândia. 24h; valor antes da coleta.',
     h1: 'Motoboy para empresas em Sumaré',
     lead: 'Serviço de motoboy em Sumaré para peça, documento e malote, com rotas para Campinas, Hortolândia e São Paulo, a qualquer hora.',
@@ -133,7 +133,7 @@ const cities = [
   },
   {
     slug: 'motoboy-valinhos', cidade: 'Valinhos', img: IMG.semaforo,
-    title: 'Motoboy em Valinhos para Empresas: Entrega 24h | Brulezzi',
+    title: 'Motoboy em Valinhos para Empresas: Entrega 24h',
     description: 'Motoboy em Valinhos para empresas: documentos e malotes entre Valinhos, Campinas e Vinhedo, em rota fixa ou sob demanda. Atendimento 24h.',
     h1: 'Motoboy para empresas em Valinhos',
     lead: 'Documento e malote entre Valinhos, Campinas e Vinhedo, em rota fixa ou sob demanda, com atendimento 24 horas todos os dias.',
@@ -144,7 +144,7 @@ const cities = [
   },
   {
     slug: 'motoboy-vinhedo', cidade: 'Vinhedo', img: IMG.empresas,
-    title: 'Motoboy em Vinhedo para Empresas: Entrega 24h | Brulezzi',
+    title: 'Motoboy em Vinhedo para Empresas: Entrega 24h',
     description: 'Motoboy em Vinhedo para empresas: documentos e peças entre Vinhedo, Valinhos, Campinas e Jundiaí. Atendimento 24h; valor antes da coleta.',
     h1: 'Motoboy para empresas em Vinhedo',
     lead: 'Documento e peça entre Vinhedo, Valinhos, Campinas e Jundiaí, em entrega dedicada ou rota recorrente, a qualquer hora.',
@@ -174,7 +174,7 @@ const services = [
   {
     path: '/motoboy-24h/', code: 'site-motoboy-urgente',
     waText: 'Olá! Preciso de um motoboy urgente para minha empresa.',
-    title: 'Motoboy Urgente 24 Horas para Empresas | Brulezzi',
+    title: 'Motoboy Urgente 24 Horas para Empresas',
     description: 'Motoboy urgente para empresas em Campinas: documento, peça e malote que saem agora, de madrugada, fim de semana e feriado. Valor antes da coleta.',
     crumb: 'Motoboy urgente em Campinas', eyebrow: 'Motoboy urgente · Campinas e região',
     h1: 'Motoboy urgente 24 horas para empresas em Campinas',
@@ -201,7 +201,7 @@ const services = [
   {
     path: '/veiculo-utilitario/', code: 'site-utilitario',
     waText: 'Olá! Quero cotar um utilitário para minha empresa.',
-    title: 'Frete com Utilitário em Campinas e SP | Brulezzi',
+    title: 'Frete com Utilitário em Campinas e SP',
     description: 'Utilitário para empresas em Campinas e todo o estado de SP: caixas, lotes e equipamentos, com ou sem ajudante. Valor e previsão antes da coleta.',
     crumb: 'Veículo utilitário', eyebrow: 'Utilitário · Campinas, São Paulo e região',
     h1: 'Frete com utilitário para empresas em Campinas e SP',
@@ -228,7 +228,7 @@ const services = [
   {
     path: '/transporte-cargas-medicas/', code: 'site-laboratorio',
     waText: 'Olá! Quero cotar o transporte de material de laboratório ou clínica.',
-    title: 'Transporte de Material de Laboratório e Clínica | Brulezzi',
+    title: 'Transporte de Material de Laboratório e Clínica',
     description: 'Transporte de exames, material cirúrgico e documentos para clínicas e laboratórios em Campinas. Carga especial passa por avaliação antes de valor e prazo.',
     crumb: 'Cargas de laboratório e clínica', eyebrow: 'Laboratórios e clínicas · Campinas e região',
     h1: 'Transporte de material de laboratório e clínica em Campinas',
@@ -255,7 +255,7 @@ const services = [
   {
     path: '/malote-cartorio/', code: 'site-malote-cartorio',
     waText: 'Olá! Quero cotar malote ou entrega em cartório para minha empresa.',
-    title: 'Malote e Motoboy para Cartório em Campinas | Brulezzi',
+    title: 'Malote e Motoboy para Cartório em Campinas',
     description: 'Malote e entrega de documentos em cartório, entre Campinas e São Paulo, para escritórios de advocacia e contabilidade. Comprovante de quem recebeu.',
     crumb: 'Malote e cartório', eyebrow: 'Malote e cartório · Campinas e São Paulo',
     h1: 'Malote e motoboy para cartório, com comprovante de entrega',
@@ -282,7 +282,7 @@ const services = [
   {
     path: '/despacho-aeroportos/', code: 'site-aeroporto',
     waText: 'Olá! Quero cotar um despacho de carga em aeroporto.',
-    title: 'Motoboy para Despacho em Viracopos e Guarulhos | Brulezzi',
+    title: 'Motoboy para Despacho em Viracopos e Guarulhos',
     description: 'Documento de desembaraço, nota fiscal e carga urgente perto de Viracopos, Congonhas e Guarulhos. Motoboy e utilitário, valor antes da coleta.',
     crumb: 'Despacho em aeroportos', eyebrow: 'Viracopos · Congonhas · Guarulhos',
     h1: 'Motoboy para despacho em Viracopos, Congonhas e Guarulhos',
@@ -309,7 +309,7 @@ const services = [
   {
     path: '/motoboy-para-empresas/', code: 'site-contrato-mensal',
     waText: 'Olá! Quero conversar sobre contrato mensal de entregas para minha empresa.',
-    title: 'Motoboy Empresarial em Campinas, Contrato Mensal | Brulezzi',
+    title: 'Motoboy Empresarial em Campinas, Contrato Mensal',
     description: 'Motoboy empresarial com contrato mensal: rota fixa ou sob demanda, uma nota fiscal por mês e planilha das entregas. Sem motoboy na folha.',
     crumb: 'Contrato mensal para empresas', eyebrow: 'Contrato mensal · Campinas e SP',
     h1: 'Motoboy empresarial com contrato mensal',
@@ -338,7 +338,7 @@ const services = [
 const home = {
   path: '/', code: 'site-home', home: true,
   waText: 'Olá! Vim pelo site da Brulezzi e quero cotar um transporte para minha empresa.',
-  title: 'Motoboy em Campinas para Empresas, 24 horas | Brulezzi',
+  title: 'Motoboy e Utilitário para Empresas em Campinas e São Paulo',
   description: 'Motoboy, utilitário e caminhão para empresas em Campinas e todo o estado de SP. Pedidos 24 horas, todos os dias. Valor e previsão antes da coleta.',
   h1: 'Motoboy em Campinas para empresas,<br><span class="text-gold">a qualquer hora.</span>',
   lead: 'Motoboy, utilitário e caminhão para empresas em Campinas e em todo o estado de São Paulo. Chame no WhatsApp e receba o valor antes de a coleta sair.',
