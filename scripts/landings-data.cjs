@@ -461,4 +461,37 @@ const content = [
   ['privacidade/index.html', 'site-privacidade', 'página de privacidade']
 ].map(([file, code, label]) => ({ file, code, waText: `Olá! Vim pelo site da Brulezzi (${label}) e quero cotar um transporte para minha empresa.` }));
 
-module.exports = { home, services, cities, content, IMG };
+// Página B: site de uma página só, servido em www.motoboyexpressocampinas.com (pasta expresso/). Texto próprio, sem copiar a home.
+const expresso = {
+  code: 'site-expresso',
+  waText: 'Olá! Vim pelo site Motoboy Expresso Campinas e quero cotar uma coleta para minha empresa.',
+  title: 'Motoboy Expresso em Campinas 24h para Empresas | Brulezzi',
+  description: 'Motoboy expresso em Campinas para empresas, 24 horas: documento, peça e malote com valor confirmado pelo WhatsApp antes da coleta. Brulezzi Transportes.',
+  h1: 'Motoboy expresso em Campinas,<br><span class="text-gold">24 horas, para empresas.</span>',
+  lead: 'Documento, peça ou malote que precisa sair hoje. Chame no WhatsApp, responda quatro perguntas e receba o valor antes de a coleta sair.',
+  answer: { q: 'O que é o motoboy expresso da Brulezzi em Campinas?', a: 'É a coleta e entrega no mesmo dia para empresas de Campinas, feita pela Brulezzi Transportes, que opera desde 2018. O pedido entra pelo WhatsApp (19) 99244-5953, 24 horas por dia. A previsão de chegada à coleta em Campinas é de 15 a 30 minutos, confirmada caso a caso, e o valor é enviado antes de a coleta sair.' },
+  steps: [
+    ['Chame no WhatsApp', 'A qualquer hora, inclusive à noite, no fim de semana e em feriado.'],
+    ['Responda quatro perguntas', 'O que vai ser levado, o peso, os endereços com número e o horário.'],
+    ['Aprove o valor', 'A equipe confere a rota e envia valor e previsão. Você aprova, e a coleta sai.'],
+    ['Receba o comprovante', 'Na entrega fica o registro de nome, documento e setor de quem recebeu.']
+  ],
+  services: [
+    ['Entrega no mesmo dia em Campinas', 'Documento, peça e pequeno volume entre empresas da cidade.', '/motoboy-24h/', 'motoboy urgente 24 horas'],
+    ['Malote e cartório', 'Malote entre Campinas e São Paulo, avulso ou toda semana, e documento com horário-limite em cartório.', '/malote-cartorio/', 'malote e cartório'],
+    ['Carga maior que uma moto', 'Utilitário leve, médio ou pesado, com ajudante quando a empresa pedir.', '/veiculo-utilitario/', 'frete com utilitário']
+  ],
+  facts: [['2018', 'ano em que a Brulezzi começou a operar'], ['+500', 'empresas atendidas'], ['+5.000', 'profissionais parceiros cadastrados']],
+  coverage: 'Em Campinas, as coletas saem de empresas no Centro, Cambuí, Taquaral, Castelo, Barão Geraldo, Sousas, Campo Grande, Ouro Verde, no Distrito Industrial e na região de Viracopos. Fora da cidade, a mesma equipe atende todo o estado de São Paulo e, pela rede de parceiros, o Brasil inteiro, com prazo combinado caso a caso.',
+  cities: [['motoboy-indaiatuba', 'Indaiatuba'], ['motoboy-sumare', 'Sumaré'], ['motoboy-hortolandia', 'Hortolândia'], ['motoboy-paulinia', 'Paulínia'], ['motoboy-valinhos', 'Valinhos'], ['motoboy-vinhedo', 'Vinhedo'], ['motoboy-jundiai', 'Jundiaí'], ['motoboy-sao-paulo', 'São Paulo'], ['motoboy-guarulhos', 'Guarulhos'], ['motoboy-santos', 'Santos'], ['motoboy-rio-claro', 'Rio Claro']],
+  faqs: [
+    { q: 'O motoboy expresso atende pessoa física?', a: 'Não. O atendimento é só para empresas, com nota fiscal de serviço emitida para o CNPJ contratante. Não fazemos mototáxi nem entrega de comida.' },
+    { q: 'Quanto custa uma entrega expressa em Campinas?', a: 'Não há tabela fixa. O valor depende de distância, veículo, paradas, espera, retorno, pedágio e horário. A equipe confere a rota e envia o valor pelo WhatsApp antes de a coleta sair, e você decide.' },
+    { q: 'Em quanto tempo o motoboy chega para coletar?', a: 'A previsão de chegada à coleta em Campinas é de 15 a 30 minutos, confirmada caso a caso conforme endereço e horário. Fora de Campinas e região, o prazo é combinado caso a caso. O tempo de entrega depende da rota.' },
+    { q: 'Vocês levam malote de Campinas para São Paulo no mesmo dia?', a: 'Levamos. O malote pode ser avulso ou em rota que se repete, com horário combinado e registro de quem recebeu. Informe origem, destino e horário-limite na conversa, e a equipe confirma valor e previsão antes da coleta.' },
+    { q: 'Precisa de contrato para pedir?', a: 'Não. O pedido avulso não exige contrato. Quem envia toda semana pode combinar o contrato mensal, que é opcional, com uma nota fiscal de serviço por mês.' }
+  ],
+  finalTitle: 'Precisa enviar algo hoje?'
+};
+
+module.exports = { home, services, cities, content, IMG, expresso };
