@@ -6,10 +6,10 @@ const IMG = {
   amostras: ['amostras.webp', 'Mãos enluvadas colocando tubos de amostra em uma maleta térmica'],
   avenida: ['avenida-noite.webp', 'Avenida movimentada à noite com rastros de luz do trânsito'],
   medicas: ['cargas-medicas.webp', 'Entrega de maleta térmica de transporte na recepção de uma clínica'],
-  central: ['central-operacao.webp', 'Mesa de operação com dois monitores mostrando uma rota'],
-  deposito: ['deposito-frota.webp', 'Moto, utilitário e caminhão baú lado a lado em um depósito'],
+  central: ['central-operacao.webp', 'Atendimento da operação pelo computador'],
+  deposito: ['deposito-frota.webp', 'Moto e utilitário em um depósito'],
   empresas: ['empresas.webp', 'Motoboy com baú na entrada de um edifício comercial ao anoitecer'],
-  frota: ['frota.webp', 'Moto e utilitário da frota estacionados em uma rua ao amanhecer'],
+  frota: ['frota.webp', 'Moto e utilitário estacionados em uma rua ao amanhecer'],
   malote: ['malote-cartorio.webp', 'Envelopes lacrados e pasta de documentos sobre o balcão de um cartório'],
   mapa: ['mapa-rota.webp', 'Mapa de cidade com uma rota traçada em dourado'],
   semaforo: ['semaforo-noite.webp', 'Motoboy parado em um semáforo em rua molhada à noite'],
@@ -19,7 +19,7 @@ const IMG = {
 const FAQ = {
   como: { q: 'Como peço a cotação?', a: 'Clique em Cotar no WhatsApp. A conversa abre com o serviço desta página. Um assistente automático pergunta carga, peso, endereços e horário, e a equipe confere a rota e envia o valor antes da coleta.' },
   horario: { q: 'Atendem de madrugada, fim de semana e feriado?', a: 'Sim. Recebemos pedidos 24 horas, todos os dias, inclusive à noite e em feriados. O assistente do WhatsApp responde a qualquer hora, e a equipe confirma valor e coleta com você antes de ela sair.' },
-  nf: { q: 'Vocês emitem nota fiscal?', a: 'Sim. A Brulezzi Transportes emite nota fiscal para a empresa contratante (CNPJ 40.767.846/0001-76). Os dados da empresa são pedidos na conversa.' },
+  nf: { q: 'Vocês emitem nota fiscal?', a: 'Sim. A Brulezzi Transportes emite nota fiscal de serviço para a empresa contratante (CNPJ 40.767.846/0001-76). Os dados da empresa são pedidos na conversa.' },
   comprovante: { q: 'Como sei que a entrega chegou?', a: 'Na entrega, o motoboy registra nome, documento e setor de quem recebeu. Esse registro é o comprovante, e você pede atualizações pelo WhatsApp durante a operação.' },
   contrato: { q: 'Preciso de contrato?', a: 'Não. O pedido avulso dispensa contrato. O contrato mensal é para empresas com entregas recorrentes.' }
 };
@@ -29,13 +29,13 @@ const CITY_CASES = (cidade, extra) => [
   { h: 'Documento com hora marcada', p: `Contrato, nota ou malote que precisa chegar hoje a um escritório, cartório ou unidade em ${cidade}.` },
   { h: 'Peça parada na operação', p: 'Componente, ferramenta ou material que precisa chegar antes de a linha ou o atendimento parar.' },
   extra,
-  { h: 'Volume maior que uma moto', p: 'Caixas e equipamentos vão de utilitário, com ou sem ajudante. A equipe indica o veículo pelo peso e pelas medidas.' }
+  { h: 'Volume maior que uma moto', p: 'Caixas e equipamentos vão de utilitário, com ajudante quando a empresa pedir. A equipe indica o veículo pelo peso e pelas medidas.' }
 ];
 
 // Conteúdo local por cidade: bairros e distritos (b), cidades da região (r), texto próprio (html), pergunta local (faq) e páginas vizinhas (near; '/' = Campinas).
 const LOCAL = {
   'motoboy-sao-paulo': {
-    html: '<h2>Em quais bairros de São Paulo e cidades da Grande SP a Brulezzi coleta?</h2><p>Na capital, as coletas saem de empresas no Centro, no Brás e no Bom Retiro, onde ficam confecções e lojas de atacado, na Avenida Paulista, na Zona Leste (Tatuapé e Mooca), na Zona Sul e na Zona Oeste. Amostra, documento, peça e mercadoria de empresa para empresa seguem de moto; caixas e lotes vão de <a href="/veiculo-utilitario/">utilitário</a>.</p><p>Na Grande São Paulo, o atendimento inclui o ABC (Santo André, São Bernardo do Campo e São Caetano do Sul), Cotia e a Granja Viana, Osasco, Barueri e Alphaville, além de Guarulhos. Informe o endereço com número, e a equipe confirma rota, valor e previsão antes da coleta.</p>',
+    html: '<h2>Em quais bairros de São Paulo e cidades da Grande SP a Brulezzi coleta?</h2><p>Na capital, as coletas saem de empresas no Centro, no Brás e no Bom Retiro, onde ficam confecções e lojas de atacado, na Avenida Paulista, na Zona Leste (Tatuapé e Mooca), na Zona Sul e na Zona Oeste. Amostra de produto, documento, peça e mercadoria de empresa para empresa seguem de moto; caixas e lotes vão de <a href="/veiculo-utilitario/">utilitário</a>.</p><p>Na Grande São Paulo, o atendimento inclui o ABC (Santo André, São Bernardo do Campo e São Caetano do Sul), Cotia e a Granja Viana, Osasco, Barueri e Alphaville, além de Guarulhos. Informe o endereço com número, e a equipe confirma rota, valor e previsão antes da coleta.</p>',
     faq: { q: 'Tem motoboy para empresas no Brás, no Bom Retiro e na Zona Leste de São Paulo?', a: 'Tem. A Brulezzi Transportes coleta em empresas do Brás, do Bom Retiro, do Centro, da Avenida Paulista e da Zona Leste, e também no ABC, em Cotia, Osasco e Barueri. O atendimento é para empresas, 24 horas por dia, e a equipe confirma valor e previsão pelo WhatsApp antes de a coleta sair.' },
     near: ['motoboy-guarulhos', 'motoboy-jundiai', 'motoboy-santos', '/']
   },
@@ -64,7 +64,7 @@ function localExtra(c, all) {
   const name = s => s === '/' ? 'Campinas' : all.find(o => o.slug === s).cidade;
   let out = x.html || '';
   if (x.b) out += `<h2>Em quais bairros de ${c.cidade} a Brulezzi coleta?</h2><p>As coletas saem de empresas em toda a cidade, como ${x.b}.${x.r ? ` Na região, o atendimento inclui ${x.r}.` : ''} Informe o endereço com número, e a equipe confirma rota, valor e previsão antes de a coleta sair.</p>`;
-  if (x.near) out += `<h2>Quais cidades perto de ${c.cidade} a Brulezzi também atende?</h2><p>Veja também ${joinE(x.near.map(s => `<a href="${s === '/' ? '/' : '/' + s + '/'}">motoboy em ${name(s)}</a>`))}. A mesma equipe atende todas essas cidades, com um contato e um faturamento para as unidades da empresa. O atendimento cobre o estado de São Paulo inteiro.</p>`;
+  if (x.near) out += `<h2>Quais outras cidades a Brulezzi também atende?</h2><p>Veja também ${joinE(x.near.map(s => `<a href="${s === '/' ? '/' : '/' + s + '/'}">motoboy em ${name(s)}</a>`))}. A mesma equipe atende todas essas cidades, com um contato e um faturamento para as unidades da empresa. O atendimento cobre o estado de São Paulo inteiro.</p>`;
   return out;
 }
 
@@ -85,14 +85,14 @@ const cities = [
   {
     slug: 'motoboy-guarulhos', cidade: 'Guarulhos', img: IMG.aeroportos,
     title: 'Motoboy em Guarulhos para Empresas | Despacho no GRU',
-    description: 'Empresa de motoboy em Guarulhos: documento de despacho, amostra de clínica e carga urgente, inclusive perto do GRU. Valor e previsão confirmados antes da coleta.',
+    description: 'Empresa de motoboy em Guarulhos: documento de despacho, peça e carga urgente, inclusive perto do GRU. Valor e previsão confirmados antes da coleta.',
     h1: 'Motoboy para empresas em Guarulhos',
-    lead: 'Documento de despacho, amostra e carga urgente entre Guarulhos, a capital e Campinas, inclusive perto do terminal de cargas do GRU.',
-    extra: { h: 'Despacho perto do GRU', p: 'Documento de desembaraço, amostra e carga urgente entre empresa, despachante e terminal de cargas. Área restrita depende de autorização do local.' },
-    local: '<h2>Como é o atendimento da Brulezzi em Guarulhos?</h2><p>Guarulhos fica entre a Rodovia Presidente Dutra e a Fernão Dias, na saída da capital para o Vale do Paraíba e Minas, e abriga o Aeroporto Internacional, com terminal de cargas. Despachantes, importadores, indústrias e transportadoras da cidade têm rotina de documento, amostra e peça com hora marcada.</p><p>Atendemos empresas dentro e fora da região do aeroporto. Sede em Campinas e filial ou cliente em Guarulhos? Você tem um contato e um faturamento para as duas pontas. Veja também <a href="/despacho-aeroportos/">despacho em aeroportos</a>.</p><h2>Quem pede motoboy em Guarulhos?</h2><p>Despachantes e importadores levam documento de desembaraço e nota fiscal até o terminal. Clínicas e laboratórios enviam amostra e exame com <a href="/transporte-cargas-medicas/">transporte de material de laboratório</a>. Escritórios e indústrias mandam contrato, malote e peça de reposição, e quem precisa de protocolo usa <a href="/malote-cartorio/">malote e cartório com comprovante</a>. Para volume maior que uma moto, há o <a href="/veiculo-utilitario/">utilitário</a>.</p><p>A empresa está em Cumbica, Bonsucesso, Vila Galvão, no Centro ou em outro bairro? Informe o endereço na conversa e a equipe confirma a coleta, o valor e a previsão antes de a rota sair. Para entregas recorrentes, o <a href="/motoboy-para-empresas/">contrato mensal</a> reúne tudo num faturamento só. A base fica em <a href="/motoboy-24h/">Campinas</a>.</p>',
-    faq: { q: 'Fazem coleta e despacho perto do aeroporto de cargas GRU?', a: 'Sim. Levamos documento de desembaraço aduaneiro, amostra e carga urgente entre empresa, despachante e o terminal de cargas do GRU. A entrada em áreas restritas depende de autorização do local.' },
-    answer: { q: 'Qual empresa de motoboy atende empresas de Guarulhos perto do aeroporto de cargas?', a: 'Perto do terminal de cargas do GRU, a Brulezzi Transportes leva documento de desembaraço, amostra e carga urgente de empresas de Guarulhos para a capital e Campinas, 24 horas por dia. Guarulhos fica entre a Rodovia Presidente Dutra e a Fernão Dias. Área restrita depende de autorização do local, e o valor sai antes da coleta.' },
-    faqExtra: { q: 'Quais empresas de Guarulhos mais pedem motoboy?', a: 'Despachantes e importadores levam documento de desembaraço e nota fiscal até o terminal. Clínicas e laboratórios enviam amostra e exame, depois de avaliação da carga. Escritórios e indústrias mandam contrato, malote e peça de reposição. Cada pedido recebe o valor pelo WhatsApp antes de a coleta sair.' }
+    lead: 'Documento de despacho, peça e carga urgente entre Guarulhos, a capital e Campinas, inclusive perto do terminal de cargas do GRU.',
+    extra: { h: 'Despacho perto do GRU', p: 'Documento de desembaraço, amostra de produto e carga urgente entre empresa, despachante e terminal de cargas. Área restrita depende de autorização do local.' },
+    local: '<h2>Como é o atendimento da Brulezzi em Guarulhos?</h2><p>Guarulhos fica entre a Rodovia Presidente Dutra e a Fernão Dias, na saída da capital para o Vale do Paraíba e Minas, e abriga o Aeroporto Internacional, com terminal de cargas. Despachantes, importadores, indústrias e transportadoras da cidade têm rotina de documento, amostra de produto e peça com hora marcada.</p><p>Atendemos empresas dentro e fora da região do aeroporto. Sede em Campinas e filial ou cliente em Guarulhos? Você tem um contato e um faturamento para as duas pontas. Veja também <a href="/despacho-aeroportos/">despacho em aeroportos</a>.</p><h2>Quem pede motoboy em Guarulhos?</h2><p>Despachantes e importadores levam documento de desembaraço e nota fiscal até o terminal. Clínicas, laboratórios e empresas de material cirúrgico e hospitalar enviam documentos e material comum pelo <a href="/transporte-cargas-medicas/">transporte de material de laboratório</a>. Amostra e exame passam por avaliação antes. Escritórios e indústrias mandam contrato, malote e peça de reposição, e quem precisa de protocolo usa <a href="/malote-cartorio/">malote e cartório com comprovante</a>. Para volume maior que uma moto, há o <a href="/veiculo-utilitario/">utilitário</a>.</p><p>A empresa está em Cumbica, Bonsucesso, Vila Galvão, no Centro ou em outro bairro? Informe o endereço na conversa e a equipe confirma a coleta, o valor e a previsão antes de a rota sair. Para entregas recorrentes, o <a href="/motoboy-para-empresas/">contrato mensal</a> reúne tudo num faturamento só. A base fica em <a href="/motoboy-24h/">Campinas</a>.</p>',
+    faq: { q: 'Fazem coleta e despacho perto do aeroporto de cargas GRU?', a: 'Sim. Levamos documento de desembaraço aduaneiro, amostra de produto e carga urgente entre empresa, despachante e o terminal de cargas do GRU. A entrada em áreas restritas depende de autorização do local.' },
+    answer: { q: 'Qual empresa de motoboy atende empresas de Guarulhos perto do aeroporto de cargas?', a: 'Perto do terminal de cargas do GRU, a Brulezzi Transportes leva documento de desembaraço, amostra de produto e carga urgente de empresas de Guarulhos para a capital e Campinas, 24 horas por dia. Guarulhos fica entre a Rodovia Presidente Dutra e a Fernão Dias. Área restrita depende de autorização do local, e o valor sai antes da coleta.' },
+    faqExtra: { q: 'Quais empresas de Guarulhos mais pedem motoboy?', a: 'Despachantes e importadores levam documento de desembaraço e nota fiscal até o terminal. Clínicas e laboratórios enviam documentos e material comum, e amostra e exame passam por avaliação antes. Escritórios e indústrias mandam contrato, malote e peça de reposição. Cada pedido recebe o valor pelo WhatsApp antes de a coleta sair.' }
   },
   {
     slug: 'motoboy-hortolandia', cidade: 'Hortolândia', img: IMG.deposito,
@@ -113,8 +113,8 @@ const cities = [
     description: 'Motoboy em Paulínia para empresas: documentos, malotes e peças entre o polo industrial, Campinas e São Paulo. 24h; valor antes da coleta.',
     h1: 'Motoboy para empresas em Paulínia',
     lead: 'Documento, malote e peça entre empresas de Paulínia, Campinas e São Paulo, com atendimento 24 horas e rota recorrente para o polo industrial.',
-    extra: { h: 'Polo industrial', p: 'Documentos e malotes entre empresas do polo petroquímico e Campinas. Áreas industriais exigem autorização do local.' },
-    local: '<h2>Como funciona a entrega empresarial no polo de Paulínia?</h2><p>Paulínia abriga a refinaria Replan e um polo petroquímico, e fica ao lado de Campinas pela SP-332. É uma cidade de empresas grandes, fornecedores e prestadores de serviço, com rotina de contrato, laudo e peça de reposição que muda de endereço no mesmo dia.</p><p>Antes da coleta, informe portaria, documentos exigidos para entrar e horário de recebimento, porque áreas industriais exigem autorização do local. Para rota fixa, veja o <a href="/motoboy-para-empresas/">contrato mensal</a>. Para malote com protocolo, o <a href="/malote-cartorio/">malote e cartório</a>.</p>',
+    extra: { h: 'Polo industrial', p: 'Documentos e malotes entre empresas do polo industrial e Campinas. Áreas industriais exigem autorização do local.' },
+    local: '<h2>Como funciona a entrega empresarial no polo de Paulínia?</h2><p>Paulínia abriga um polo industrial e fica ao lado de Campinas pela SP-332. É uma cidade de empresas grandes, fornecedores e prestadores de serviço, com rotina de contrato, laudo e peça de reposição que muda de endereço no mesmo dia.</p><p>Antes da coleta, informe portaria, documentos exigidos para entrar e horário de recebimento, porque áreas industriais exigem autorização do local. Para rota fixa, veja o <a href="/motoboy-para-empresas/">contrato mensal</a>. Para malote com protocolo, o <a href="/malote-cartorio/">malote e cartório</a>.</p>',
     faq: { q: 'Atendem empresas em área industrial de Paulínia?', a: 'Sim, conforme as regras de acesso de cada local. Áreas industriais exigem autorização, então informe portaria, documentos exigidos e horário de recebimento na conversa.' },
     faq2: { q: 'Como funciona o serviço de motoboy entre Paulínia e Campinas para uma empresa?', a: 'Você pede a cotação pelo WhatsApp, o assistente reúne carga, endereços e horário, e a equipe confirma valor e previsão antes da coleta. Para rota que se repete, existe o contrato mensal opcional.' },
     answer: { q: 'Qual empresa de motoboy atende empresas do polo industrial de Paulínia?', a: 'Laudo, contrato, peça de reposição e malote entre empresas de Paulínia e Campinas, pela SP-332, saem com a Brulezzi Transportes 24 horas por dia, todos os dias. Em área industrial, a entrada depende da autorização do local, então portaria e documentos exigidos entram na conversa. O valor sai antes da coleta.' },
@@ -127,7 +127,7 @@ const cities = [
     h1: 'Motoboy para empresas em Rio Claro',
     lead: 'Motoboy e utilitário para documento, peça e material técnico em Rio Claro, com rota recorrente para Campinas e atendimento 24 horas.',
     extra: { h: 'Material cirúrgico e laboratorial', p: 'Documentos, instrumentais e material comum, com avaliação prévia dos requisitos de cada carga.' },
-    local: '<h2>Como a Brulezzi atende Rio Claro, a oeste de Campinas?</h2><p>Rio Claro fica na Washington Luís (SP-310), mais distante que as cidades do eixo da Anhanguera. Por isso a coleta e o ponto de entrega são combinados com antecedência, e a previsão sai por endereço.</p><p>Indústrias, comércio e empresas de material cirúrgico e laboratorial pedem o serviço com mais frequência. Veja <a href="/transporte-cargas-medicas/">cargas de laboratório</a> e <a href="/veiculo-utilitario/">utilitário</a> para caixas maiores. Quem tem rota semanal pode fechar o <a href="/motoboy-para-empresas/">contrato mensal</a>.</p>',
+    local: '<h2>Como a Brulezzi atende Rio Claro, a noroeste de Campinas?</h2><p>Rio Claro fica na Washington Luís (SP-310), mais distante que as cidades do eixo da Anhanguera. Por isso a coleta e o ponto de entrega são combinados com antecedência, e a previsão sai por endereço.</p><p>Indústrias, comércio e empresas de material cirúrgico e laboratorial pedem o serviço com mais frequência. Veja <a href="/transporte-cargas-medicas/">cargas de laboratório</a> e <a href="/veiculo-utilitario/">utilitário</a> para caixas maiores. Quem tem rota semanal pode fechar o <a href="/motoboy-para-empresas/">contrato mensal</a>.</p>',
     faq: { q: 'Atendem empresas de material cirúrgico e laboratorial em Rio Claro?', a: 'Sim, para documentos, instrumentais e material comum, com avaliação prévia dos requisitos de cada carga. Itens com exigência especial, como temperatura controlada, só são aceitos depois dessa avaliação.' },
     faq2: { q: 'Vocês atendem Rio Claro todos os dias, ou só em dia marcado?', a: 'Recebemos pedidos 24 horas, todos os dias. Como Rio Claro fica mais longe de Campinas, a equipe confirma a rota, o valor e a previsão com você antes da coleta.' },
     answer: { q: 'Qual empresa de motoboy atende empresas em Rio Claro?', a: 'A Brulezzi Transportes atende empresas em Rio Claro com motoboy e utilitário, todos os dias e a qualquer hora. Como a cidade fica na Washington Luís (SP-310), mais longe de Campinas, a coleta e o ponto de entrega são combinados com antecedência, e a previsão sai por endereço. O valor chega antes de a coleta sair.' },
@@ -135,12 +135,12 @@ const cities = [
   },
   {
     slug: 'motoboy-jundiai', cidade: 'Jundiaí', img: IMG.deposito,
-    title: 'Motoboy em Jundiaí: Entrega Rápida para Empresas',
-    description: 'Motoboy em Jundiaí para empresas: entregas rápidas, coleta programada e rota com Campinas e São Paulo, de moto ou utilitário. Atendimento 24h.',
+    title: 'Motoboy em Jundiaí para Empresas 24h',
+    description: 'Motoboy em Jundiaí para empresas: entrega urgente, coleta programada e rota com Campinas e São Paulo, de moto ou utilitário. Atendimento 24h.',
     h1: 'Motoboy para empresas em Jundiaí',
     lead: 'Empresa de motoboy em Jundiaí para entrega urgente, coleta programada e rota recorrente com Campinas e a capital, de moto ou utilitário.',
     extra: { h: 'Centros de distribuição', p: 'Coleta programada entre unidades, lotes e documento urgente, com motoboy ou utilitário conforme o volume.' },
-    local: '<h2>Como funcionam as entregas entre a capital e Campinas?</h2><p>Jundiaí fica no meio do caminho entre São Paulo e Campinas, com acesso à Anhanguera e à Bandeirantes. Centros de distribuição, indústrias e transportadoras da cidade pedem coleta programada, lote maior e prazo curto entre unidades.</p><p>Documento e peça vão de moto. Caixas e lotes vão de <a href="/veiculo-utilitario/">utilitário</a>. Para coleta que se repete toda semana, veja o <a href="/motoboy-para-empresas/">contrato mensal</a>. Na mesma rodovia, <a href="/motoboy-vinhedo/">Vinhedo</a> e <a href="/motoboy-sao-paulo/">São Paulo</a>.</p>',
+    local: '<h2>Como funcionam as entregas em Jundiaí, entre a capital e Campinas?</h2><p>Jundiaí fica no meio do caminho entre São Paulo e Campinas, com acesso à Anhanguera e à Bandeirantes. Centros de distribuição, indústrias e transportadoras da cidade pedem coleta programada, lote maior e entrega entre unidades.</p><p>Documento e peça vão de moto. Caixas e lotes vão de <a href="/veiculo-utilitario/">utilitário</a>. Para coleta que se repete toda semana, veja o <a href="/motoboy-para-empresas/">contrato mensal</a>. Na mesma rodovia, <a href="/motoboy-vinhedo/">Vinhedo</a> e <a href="/motoboy-sao-paulo/">São Paulo</a>.</p>',
     faq: { q: 'Atendem empresas de logística e centros de distribuição em Jundiaí?', a: 'Sim. Jundiaí concentra centros de distribuição ao longo da Anhanguera e da Bandeirantes. Atendemos coleta programada entre unidades, lotes e documento urgente, com motoboy ou utilitário conforme o volume.' },
     faq2: { q: 'Conseguem fazer entrega rápida em Jundiaí fora do horário comercial?', a: 'Sim. Recebemos pedidos 24 horas, todos os dias, inclusive à noite e em feriados. A equipe confirma valor e previsão antes da coleta, pelo WhatsApp.' },
     answer: { q: 'Qual empresa de motoboy atende empresas e centros de distribuição em Jundiaí?', a: 'A Brulezzi Transportes atende empresas de Jundiaí com moto para documento e peça, e com utilitário para caixas e lotes. A cidade fica entre São Paulo e Campinas, com acesso à Anhanguera e à Bandeirantes, e a coleta pode ser programada entre unidades. Os pedidos entram 24 horas, e a equipe confirma o valor antes.' },
@@ -196,7 +196,7 @@ const cities = [
     faq: { q: 'Dá para combinar rota fixa entre Valinhos, Campinas e Vinhedo?', a: 'Sim. Para demanda recorrente, combinamos rota fixa ou sob demanda, com frequência, paradas e janela de coleta definidas para a rotina da sua empresa.' },
     faq2: { q: 'Existe empresa de motoboy em Valinhos para entrega urgente fora do horário comercial?', a: 'Sim. Recebemos pedidos 24 horas, todos os dias. A equipe confirma valor e previsão antes da coleta, e o motoboy registra nome, documento e setor de quem recebeu.' },
     answer: { q: 'Qual empresa de motoboy atende empresas em Valinhos?', a: 'Malote e documento entre Valinhos, Campinas e Vinhedo saem com a Brulezzi Transportes, que atende empresas 24 horas por dia, todos os dias, em rota fixa ou sob demanda. Valinhos fica na Anhanguera, entre Campinas e Vinhedo, e a equipe envia o valor pelo WhatsApp antes de a coleta sair.' },
-    faqExtra: { q: 'Qual veículo leva uma caixa de Valinhos para Campinas?', a: 'Depende de peso e medidas. A moto leva até 25 kg, em caixa de até 45 x 30 x 70 cm. Acima disso, vai utilitário leve, como Fiorino ou picape, até 550 kg, ou HR, Bongo e van, até 1.500 kg. A equipe indica o veículo pelo WhatsApp antes de confirmar o valor.' }
+    faqExtra: { q: 'Qual veículo leva uma caixa de Valinhos para Campinas?', a: 'Depende de peso e medidas. A moto leva até 25 kg, em caixa de até 45 x 30 x 70 cm. Acima disso, vai utilitário leve, como Fiorino ou pickup, até 550 kg, ou HR, Bongo e van, até 1.500 kg. A equipe indica o veículo pelo WhatsApp antes de confirmar o valor.' }
   },
   {
     slug: 'motoboy-vinhedo', cidade: 'Vinhedo', img: IMG.empresas,
@@ -207,7 +207,7 @@ const cities = [
     extra: { h: 'Indústrias nas rodovias', p: 'Documentos e peças entre empresas ao longo da Anhanguera e da Bandeirantes, Valinhos e Campinas.' },
     local: '<h2>Como a Brulezzi coleta em empresas na beira da rodovia em Vinhedo?</h2><p>Vinhedo fica na Anhanguera, entre Valinhos e Jundiaí, com acesso à Bandeirantes. Muita empresa daqui está ao lado da pista, o que facilita a coleta para Campinas de um lado e para Jundiaí e a capital do outro.</p><p>Informe o volume e as regras de recebimento da empresa na conversa. Para caixas maiores, <a href="/veiculo-utilitario/">utilitário</a>. Para as cidades vizinhas, <a href="/motoboy-jundiai/">Jundiaí</a> e <a href="/motoboy-valinhos/">Valinhos</a>.</p>',
     faq: { q: 'Levam documentos entre Vinhedo, Valinhos e Campinas?', a: 'Sim. Levamos documentos e peças entre essas cidades, em entrega dedicada ou rota recorrente. A equipe confirma valor e previsão antes da coleta.' },
-    faq2: { q: 'Quanto custa o serviço de motoboy em Vinhedo?', a: 'O valor depende de carga, endereços e horário. A equipe o confirma por escrito na conversa, antes da coleta, e a Brulezzi emite nota fiscal para a empresa contratante.' },
+    faq2: { q: 'Quanto custa o serviço de motoboy em Vinhedo?', a: 'O valor depende de distância, veículo, paradas, espera, retorno, pedágio e horário. A equipe o confirma por escrito na conversa, antes da coleta, e a Brulezzi emite nota fiscal para a empresa contratante.' },
     answer: { q: 'Qual empresa de motoboy atende empresas em Vinhedo?', a: 'Empresas de Vinhedo pedem motoboy à Brulezzi Transportes a qualquer hora, todos os dias, para documento e peça entre Vinhedo, Valinhos, Campinas e Jundiaí. Muitas ficam ao lado da Anhanguera, o que facilita a coleta. Moto ou utilitário saem conforme o peso, e o valor é confirmado antes da coleta.' },
     faqExtra: { q: 'Dá para pedir uma coleta de Vinhedo para a capital?', a: 'Dá. Vinhedo fica na Anhanguera, entre Valinhos e Jundiaí, com acesso à Bandeirantes. A Brulezzi atende todo o estado de São Paulo, e a equipe confirma rota, valor e previsão por endereço antes de a coleta sair.' }
   }
@@ -236,11 +236,11 @@ const services = [
     path: '/motoboy-24h/', code: 'site-motoboy-urgente',
     waText: 'Olá! Preciso de um motoboy urgente para minha empresa.',
     title: 'Motoboy Urgente 24 Horas para Empresas',
-    description: 'Motoboy urgente para empresas em Campinas: documento, peça e malote que saem agora, de madrugada, fim de semana e feriado. Valor antes da coleta.',
-    crumb: 'Motoboy urgente em Campinas', eyebrow: 'Motoboy urgente · Campinas e região',
+    description: 'Motoboy urgente para empresas em Campinas e no estado de SP: documento, peça e malote que precisam sair hoje, de madrugada, fim de semana ou feriado. Valor antes da coleta.',
+    crumb: 'Motoboy urgente em Campinas', eyebrow: 'Motoboy urgente · Campinas e todo o estado de SP',
     h1: 'Motoboy urgente 24 horas para empresas em Campinas',
-    lead: 'Documento, peça ou malote que precisa sair agora. Pedido a qualquer hora, todos os dias. Previsão de chegada à coleta de 15 a 30 minutos em Campinas, confirmada caso a caso, com o valor antes de o motoboy sair.',
-    answer: { q: 'Qual empresa de motoboy atende empresas em Campinas 24 horas?', a: 'Sim. A Brulezzi Transportes recebe pedidos de motoboy para empresas 24 horas por dia, todos os dias, inclusive madrugada, fim de semana e feriado. A previsão de chegada à coleta é de 15 a 30 minutos em Campinas, confirmada caso a caso. O assistente automático responde no WhatsApp a qualquer hora, e a equipe envia o valor antes.' },
+    lead: 'Documento, peça ou malote que não pode esperar. Pedido a qualquer hora, todos os dias. Previsão de chegada à coleta de 15 a 30 minutos em Campinas, confirmada caso a caso, com o valor antes de o motoboy sair.',
+    answer: { q: 'Qual empresa de motoboy atende empresas em Campinas 24 horas?', a: 'A Brulezzi Transportes recebe pedidos de motoboy para empresas 24 horas por dia, todos os dias, inclusive madrugada, fim de semana e feriado. A previsão de chegada à coleta é de 15 a 30 minutos em Campinas, confirmada caso a caso. O assistente automático responde no WhatsApp a qualquer hora, e a equipe envia o valor antes.' },
     howTitle: 'Como pedir um motoboy urgente pelo WhatsApp?',
     faqTitle: 'Quais as dúvidas mais comuns sobre motoboy urgente?',
     img: IMG.semaforo,
@@ -249,7 +249,7 @@ const services = [
       { h: 'Peça parada na operação', p: 'Componente, ferramenta ou material que precisa chegar hoje para a produção não parar.' },
       { h: 'Documento com horário-limite', p: 'Contrato, nota ou malote que precisa chegar antes do fechamento do destino.' },
       { h: 'Pedido fora do expediente', p: 'Madrugada, sábado, domingo ou feriado: o assistente do WhatsApp recebe o pedido e a equipe confirma a coleta.' },
-      { h: 'Volume maior que uma moto', p: 'Caixas e equipamentos vão de utilitário, com ou sem ajudante.' }
+      { h: 'Volume maior que uma moto', p: 'Caixas e equipamentos vão de utilitário, com ajudante quando a empresa pedir.' }
     ],
     local: '<h2>O que acontece desde o pedido até a saída do motoboy?</h2><p>A empresa pede, e a equipe confere endereço, carga e horário de recebimento antes de informar valor e previsão. Só depois o motoboy sai. Avise sobre portaria e restrições de acesso para a coleta não parar na porta.</p><p>Carga pesada ou volumosa não vai de moto: veja o <a href="/veiculo-utilitario/">utilitário</a>. Quando a urgência vira rotina, o <a href="/motoboy-para-empresas/">contrato mensal</a> fixa rota e horário. Para entender o que pesa no valor, leia <a href="/blog/quanto-custa-motoboy-campinas/">quanto custa um motoboy em Campinas</a>.</p>',
     faqs: [
@@ -267,11 +267,11 @@ const services = [
     path: '/veiculo-utilitario/', code: 'site-utilitario',
     waText: 'Olá! Quero cotar um utilitário para minha empresa.',
     title: 'Frete com Utilitário em Campinas e SP',
-    description: 'Utilitário para empresas em Campinas e todo o estado de SP: caixas, lotes e equipamentos, com ou sem ajudante. Valor e previsão antes da coleta.',
+    description: 'Utilitário para empresas em Campinas e todo o estado de SP: caixas, lotes e equipamentos, com ajudante quando a empresa pedir. Valor e previsão antes da coleta.',
     crumb: 'Veículo utilitário', eyebrow: 'Utilitário · Campinas, São Paulo e região',
     h1: 'Frete com utilitário para empresas em Campinas e SP',
-    lead: 'Caixas, lotes e equipamentos que não cabem na moto, protegidos da chuva, com ou sem ajudante. Campinas, São Paulo e todo o estado.',
-    answer: { q: 'Qual empresa faz frete com utilitário em Campinas e quanto cada veículo carrega?', a: 'A Brulezzi Transportes faz frete com utilitário para empresas em Campinas e no estado de SP em três faixas: utilitário leve, como Fiorino ou picape, até 550 kg; HR, Bongo ou van, até 1.500 kg; e Iveco ou Master baú, de 1.800 a 2.000 kg. Carga maior só sob consulta. O valor é confirmado antes da coleta.' },
+    lead: 'Caixas, lotes e equipamentos que não cabem na moto, protegidos da chuva, com ajudante quando a empresa pedir. Campinas, São Paulo e todo o estado.',
+    answer: { q: 'Qual empresa faz frete com utilitário em Campinas e quanto cada veículo carrega?', a: 'A Brulezzi Transportes faz frete com utilitário para empresas em Campinas e no estado de SP em três faixas: utilitário leve, como Fiorino ou pickup, até 550 kg; HR, Bongo ou van, até 1.500 kg; e Iveco ou Master baú, de 1.800 a 2.000 kg. Carga maior só sob consulta. O valor é confirmado antes da coleta.' },
     howTitle: 'Como pedir um frete com utilitário pelo WhatsApp?',
     faqTitle: 'Quais as dúvidas mais comuns sobre frete com utilitário?',
     img: IMG.utilitario,
@@ -282,13 +282,13 @@ const services = [
       { h: 'Transferência entre unidades', p: 'Mercadoria e material entre filiais, depósitos e fornecedores.' },
       { h: 'Coleta programada', p: 'Rota recorrente com dia e horário combinados para a rotina da empresa.' }
     ],
-    local: '<h2>Como escolher entre moto, pickup, van, HR ou Iveco?</h2><p>Documento e volume pequeno vão de moto. Lote ou volume médio, caixas e carga que precisa ficar protegida da chuva vão de pickup, van ou HR. Volume maior, carga fracionada e transferência de estoque pedem Iveco. Carga ainda maior é sob consulta. Peso e medidas definem o veículo, e a equipe indica a opção que cabe na sua carga.</p><p>Guia completo: <a href="/blog/motoboy-utilitario-ou-caminhao/">motoboy, utilitário ou caminhão, qual escolher</a>. Se a empresa carrega toda semana, veja o <a href="/motoboy-para-empresas/">contrato mensal</a>. Em Indaiatuba, o pedido segue o mesmo fluxo: <a href="/motoboy-indaiatuba/">frete e motoboy em Indaiatuba</a>.</p>',
+    local: '<h2>Como escolher entre moto, pickup, van, HR ou Iveco?</h2><p>Documento e volume pequeno, até 25 kg, vão de moto. Caixas e lotes até 550 kg vão de utilitário leve, como Fiorino ou pickup. Carga até 1.500 kg vai de utilitário médio, como HR, Bongo ou van. De 1.800 a 2.000 kg, vai Iveco ou Master baú. Carga maior, só sob consulta. Peso e medidas definem o veículo, e a equipe indica a opção que cabe na sua carga.</p><p>Guia completo: <a href="/blog/motoboy-utilitario-ou-caminhao/">moto ou utilitário, qual escolher</a>. Se a empresa carrega toda semana, veja o <a href="/motoboy-para-empresas/">contrato mensal</a>. Em Indaiatuba, o pedido segue o mesmo fluxo: <a href="/motoboy-indaiatuba/">frete e motoboy em Indaiatuba</a>.</p>',
     faqs: [
       { q: 'Que tipo de carga cabe no utilitário?', a: 'Caixas, lotes de encomendas corporativas, materiais que não cabem numa moto e cargas que precisam ficar protegidas da chuva.' },
-      { q: 'O frete com utilitário tem ajudante para carregar?', a: 'Pode ter. Diga na conversa se precisa de ajudante, e a equipe confirma a disponibilidade junto com o valor.' },
+      { q: 'O frete com utilitário tem ajudante para carregar?', a: 'Tem, quando a empresa pede. Diga na conversa que precisa de ajudante, e a equipe confirma junto com o valor.' },
       { q: 'Como saber se minha carga vai de moto ou de utilitário?', a: 'Pelo peso e pelas medidas. Informe os dois no WhatsApp e a equipe indica o veículo. Volume grande ou transferência de estoque pede HR ou Iveco.' },
       { q: 'Fazem transferência entre filiais e depósitos?', a: 'Sim. Levamos mercadoria e material entre filiais, depósitos e fornecedores, em entrega avulsa ou rota programada.' },
-      { q: 'Vocês emitem nota fiscal?', a: 'Sim. A Brulezzi Transportes emite nota fiscal para a empresa contratante (CNPJ 40.767.846/0001-76). Os dados da empresa são pedidos na conversa.' },
+      { q: 'Vocês emitem nota fiscal?', a: 'Sim. A Brulezzi Transportes emite nota fiscal de serviço para a empresa contratante (CNPJ 40.767.846/0001-76). Os dados da empresa são pedidos na conversa.' },
       { q: 'Quanto cabe numa moto antes de precisar de utilitário?', a: 'A moto leva até 25 kg, em caixa de até 45 x 30 x 70 cm. Acima disso, o pedido vai de utilitário. Peso e medidas definem o veículo, e a equipe indica a opção pelo WhatsApp antes de confirmar o valor.' }
     ],
     finalTitle: 'Carga grande para hoje?',
@@ -298,11 +298,11 @@ const services = [
     path: '/transporte-cargas-medicas/', code: 'site-laboratorio',
     waText: 'Olá! Quero cotar o transporte de material de laboratório ou clínica.',
     title: 'Transporte de Material de Laboratório e Clínica',
-    description: 'Transporte de exames, material cirúrgico e documentos para clínicas e laboratórios em Campinas. Carga especial passa por avaliação antes de valor e prazo.',
-    crumb: 'Cargas de laboratório e clínica', eyebrow: 'Laboratórios e clínicas · Campinas e região',
+    description: 'Documentos e material de laboratório, cirúrgico e hospitalar em Campinas e no estado de SP. Amostra, exame e carga especial passam por avaliação antes.',
+    crumb: 'Cargas de laboratório e clínica', eyebrow: 'Laboratórios e clínicas · Campinas e todo o estado de SP',
     h1: 'Transporte de material de laboratório e clínica em Campinas',
-    lead: 'Exames, material cirúrgico e documentos entre clínicas, laboratórios e centros de diagnóstico. Carga especial é avaliada antes de qualquer valor ou prazo.',
-    answer: { q: 'Qual empresa transporta material de laboratório e clínica em Campinas?', a: 'A Brulezzi Transportes leva documentos, exames e material cirúrgico comum entre clínicas, laboratórios e centros de diagnóstico em Campinas, depois de avaliar cada carga. Carga refrigerada, biológica ou especial só entra após avaliação específica, e farmácia não é atendida. Os pedidos chegam 24 horas, todos os dias, e valor e prazo saem depois da avaliação.' },
+    lead: 'Documentos, instrumentais e material comum entre clínicas, laboratórios, centros de diagnóstico e empresas de material cirúrgico e hospitalar. Amostra, exame e carga especial passam por avaliação antes de qualquer valor ou previsão.',
+    answer: { q: 'Qual empresa transporta material de laboratório e clínica em Campinas?', a: 'A Brulezzi Transportes leva documentos e material cirúrgico e hospitalar comum entre clínicas, laboratórios, centros de diagnóstico e empresas de material cirúrgico e hospitalar, em Campinas e no estado de SP. Amostra, exame e carga refrigerada, biológica ou especial passam por avaliação antes, e farmácia não é atendida. Os pedidos chegam 24 horas, todos os dias, e valor e previsão saem depois da avaliação.' },
     howTitle: 'Como pedir o transporte de material de laboratório pelo WhatsApp?',
     faqTitle: 'Quais as dúvidas mais comuns sobre transporte de material de clínica?',
     img: IMG.medicas,
@@ -311,13 +311,13 @@ const services = [
       { h: 'Laboratórios de análises', p: 'Coleta e entrega de material comum e documentos entre unidades e parceiros.' },
       { h: 'Clínicas e diagnóstico', p: 'Materiais e documentos entre clínicas, centros de diagnóstico e laboratórios.' },
       { h: 'Material cirúrgico', p: 'Instrumentais e material comum entre fornecedores, clínicas e hospitais.' },
-      { h: 'Carga especial', p: 'Refrigerada ou biológica só entra depois de avaliação específica dos requisitos da carga.' }
+      { h: 'Material hospitalar', p: 'Material comum e documentos entre empresas de material cirúrgico e hospitalar, clínicas e hospitais. Carga especial passa por avaliação antes.' }
     ],
-    local: '<h2>Por que cada carga é avaliada antes da coleta?</h2><p>Cada carga tem requisitos próprios. Por isso a equipe avalia o material antes de informar valor ou prazo, e carga refrigerada ou biológica só entra depois de avaliação específica. Material comum e documentos seguem o fluxo normal.</p><p>Atendemos clínicas, laboratórios e centros de diagnóstico, e não atendemos farmácia. Na conversa, descreva o tipo de material, sem dados de pacientes. Antes de contratar qualquer transportadora, leia <a href="/blog/transporte-exames-laboratoriais-seguranca/">o que exigir ao transportar exames</a>. Para rotina semanal, veja o <a href="/motoboy-para-empresas/">contrato mensal</a>. Em Rio Claro, o pedido segue o mesmo fluxo: <a href="/motoboy-rio-claro/">motoboy em Rio Claro</a>.</p>',
+    local: '<h2>Por que cada carga é avaliada antes da coleta?</h2><p>Cada carga tem requisitos próprios. Por isso a equipe avalia o material antes de informar valor ou prazo, e carga refrigerada ou biológica só entra depois de avaliação específica. Material comum e documentos seguem o fluxo normal.</p><p>Atendemos clínicas, laboratórios, centros de diagnóstico e empresas de material cirúrgico e hospitalar, e não atendemos farmácia. Na conversa, descreva o tipo de material, sem dados de pacientes. Antes do primeiro envio, leia <a href="/blog/transporte-exames-laboratoriais-seguranca/">o que combinar antes de enviar material de laboratório</a>. Para rotina semanal, veja o <a href="/motoboy-para-empresas/">contrato mensal</a>. Em Rio Claro, o pedido segue o mesmo fluxo: <a href="/motoboy-rio-claro/">motoboy em Rio Claro</a>.</p>',
     faqs: [
-      { q: 'Vocês fazem transporte de material de laboratório?', a: 'Sim, depois de avaliar os requisitos de cada carga. Atendemos laboratórios, clínicas e centros de diagnóstico, para exames, materiais cirúrgicos e documentos.' },
+      { q: 'Vocês fazem transporte de material de laboratório?', a: 'Sim, depois de avaliar os requisitos de cada carga. Atendemos laboratórios, clínicas, centros de diagnóstico e empresas de material cirúrgico e hospitalar, para documentos e material comum. Amostra e exame passam por avaliação antes.' },
       { q: 'Vocês transportam amostras biológicas?', a: 'Amostra biológica passa por avaliação específica antes de qualquer valor ou prazo. Descreva o material na conversa, sem dados de pacientes, e a equipe diz se a carga pode ser aceita.' },
-      { q: 'Vocês atendem farmácia?', a: 'Não. O foco é exclusivamente em clínicas, laboratórios e materiais cirúrgicos.' },
+      { q: 'Vocês atendem farmácia?', a: 'Não. O foco é em clínicas, laboratórios, centros de diagnóstico e empresas de material cirúrgico e hospitalar.' },
       { q: 'Como peço a cotação do transporte de material médico?', a: 'Clique em Cotar no WhatsApp e descreva o tipo de material, os endereços e o horário. A equipe avalia a carga e, se for aceita, envia valor e previsão antes da coleta.' },
       { q: 'Atendem fora do horário comercial?', a: 'Recebemos pedidos 24 horas, todos os dias. Carga que exige avaliação só tem valor e prazo confirmados depois dela.' },
       { q: 'Posso mandar dados de pacientes na conversa do WhatsApp?', a: 'Não. Descreva só o tipo de material, os endereços e o horário. A conversa não precisa de nome nem de dado de paciente. A equipe avalia a carga e informa se ela pode ser aceita.' }
@@ -342,7 +342,7 @@ const services = [
       { h: 'Malote entre unidades', p: 'Trâmite recorrente de documentos entre Campinas e São Paulo.' },
       { h: 'Rota fixa de cartório', p: 'Demanda diária com contrato mensal e faturamento centralizado.' }
     ],
-    local: '<h2>Como funciona o malote entre escritório, unidade e cartório?</h2><p>Informe o ponto de coleta, o destino (escritório, unidade ou cartório) e o horário. A equipe confere a disponibilidade e confirma valor e previsão antes de fechar. Na entrega, fica o registro de nome, documento e setor de quem recebeu, e você pede atualizações pelo WhatsApp durante a operação.</p><p>Com demanda diária, o <a href="/motoboy-para-empresas/">contrato mensal</a> com rota fixa de cartório reúne tudo em uma nota por mês, sem nota por corrida avulsa. Documento com protocolo para hoje? Veja o <a href="/motoboy-24h/">motoboy urgente</a>. Para a ponta paulistana da rota, veja <a href="/motoboy-sao-paulo/">motoboy em São Paulo</a>.</p>',
+    local: '<h2>Como funciona o malote entre escritório, unidade e cartório?</h2><p>Informe o ponto de coleta, o destino (escritório, unidade ou cartório) e o horário. A equipe confere a disponibilidade e confirma valor e previsão antes de fechar. Na entrega, fica o registro de nome, documento e setor de quem recebeu, e você pede atualizações pelo WhatsApp durante a operação.</p><p>Com demanda diária, o <a href="/motoboy-para-empresas/">contrato mensal</a> com rota fixa de cartório reúne tudo em uma única nota por mês, em vez de uma por corrida. Documento com protocolo para hoje? Veja o <a href="/motoboy-24h/">motoboy urgente</a>. Para a ponta paulistana da rota, veja <a href="/motoboy-sao-paulo/">motoboy em São Paulo</a>.</p>',
     faqs: [
       { q: 'Fazem malote entre Campinas e São Paulo?', a: 'Sim. A rota é combinada por horário e frequência, com atualizações pelo WhatsApp e registro de quem recebeu.' },
       { q: 'Vocês levam documentos ao cartório e retiram no balcão?', a: 'Sim. Levamos e retiramos documentos de cartório para a empresa contratante. Informe cartório, documento e horário na conversa, e a equipe confirma valor e previsão antes da coleta.' },
@@ -362,7 +362,7 @@ const services = [
     crumb: 'Despacho em aeroportos', eyebrow: 'Viracopos · Congonhas · Guarulhos',
     h1: 'Motoboy para despacho em Viracopos, Congonhas e Guarulhos',
     lead: 'Documento de desembaraço, nota fiscal, amostra ou peça que precisa chegar antes do fechamento de um embarque.',
-    answer: { q: 'Qual empresa de motoboy faz despacho para Viracopos, Congonhas e Guarulhos?', a: 'Para despacho perto de Viracopos, Congonhas e Guarulhos, a Brulezzi Transportes leva documento de desembaraço, nota fiscal de importação e exportação, amostra e peça antes do fechamento do embarque. Campinas e Indaiatuba ficam na área principal de atendimento, e a entrada em área restrita depende de autorização do local. Os pedidos entram 24 horas, todos os dias.' },
+    answer: { q: 'Qual empresa de motoboy faz despacho para Viracopos, Congonhas e Guarulhos?', a: 'Para despacho perto de Viracopos, Congonhas e Guarulhos, a Brulezzi Transportes leva documento de desembaraço, nota fiscal de importação e exportação, amostra e peça antes do fechamento do embarque. A equipe confirma a previsão por endereço antes da coleta, e a entrada em área restrita depende de autorização do local. Os pedidos entram 24 horas, todos os dias.' },
     img: IMG.aeroportos,
     casesTitle: 'O que a Brulezzi entrega perto dos aeroportos?',
     cases: [
@@ -371,9 +371,9 @@ const services = [
       { h: 'Amostra para inspeção', p: 'Amostra de produto para análise antes da liberação.' },
       { h: 'Peça antes do embarque', p: 'Material urgente que precisa chegar antes do fechamento do voo.' }
     ],
-    local: '<h2>Como é a cobertura em Viracopos, Congonhas e Guarulhos?</h2><p>Viracopos: Campinas e Indaiatuba ficam na área principal de atendimento, perto do aeroporto. Congonhas: atendimento em São Paulo, com coleta na zona sul conforme disponibilidade. Guarulhos: a mesma cobertura para empresas que operam perto do terminal de cargas. Entrada em área restrita depende de autorização do local.</p><p>Informe na conversa o horário-limite do embarque ou do terminal. Detalhes por cidade: <a href="/motoboy-guarulhos/">motoboy em Guarulhos</a>, <a href="/motoboy-indaiatuba/">motoboy em Indaiatuba</a> e <a href="/motoboy-sao-paulo/">motoboy em São Paulo</a>. Quem despacha toda semana pode usar o <a href="/motoboy-para-empresas/">contrato mensal</a>.</p>',
+    local: '<h2>Como é a cobertura em Viracopos, Congonhas e Guarulhos?</h2><p>Atendemos os três aeroportos. Viracopos fica em Campinas, perto de Indaiatuba. Congonhas fica na zona sul de São Paulo. Em Guarulhos, atendemos empresas que operam perto do terminal de cargas. A equipe confirma a previsão por endereço antes da coleta. Entrada em área restrita depende de autorização do local.</p><p>Informe na conversa o horário-limite do embarque ou do terminal. Detalhes por cidade: <a href="/motoboy-guarulhos/">motoboy em Guarulhos</a>, <a href="/motoboy-indaiatuba/">motoboy em Indaiatuba</a> e <a href="/motoboy-sao-paulo/">motoboy em São Paulo</a>. Quem despacha toda semana pode usar o <a href="/motoboy-para-empresas/">contrato mensal</a>.</p>',
     faqs: [
-      { q: 'Vocês atendem empresas perto de Viracopos, Congonhas e Guarulhos?', a: 'Sim. Informe material, endereços e horário. A coleta depende de disponibilidade, e a equipe confirma valor e previsão antes de fechar.' },
+      { q: 'Vocês atendem empresas perto de Viracopos, Congonhas e Guarulhos?', a: 'Sim. Informe material, endereços e horário, e a equipe confirma valor e previsão antes da coleta.' },
       { q: 'Fazem entrega de documentos para despachante aduaneiro?', a: 'Sim. Levamos documento de desembaraço, nota fiscal e outros papéis entre empresa, despachante e terminal de carga.' },
       { q: 'O motoboy entra na área restrita do aeroporto?', a: 'A entrada em área restrita depende de autorização do local. Informe na conversa o ponto exato de entrega e os documentos exigidos.' },
       { q: 'Posso contratar rota fixa se opero perto de um aeroporto todos os dias?', a: 'Sim. Volume recorrente perto de qualquer um dos três aeroportos entra no contrato mensal empresarial, com faturamento centralizado.' },
@@ -400,14 +400,14 @@ const services = [
       { h: 'Indústria e comércio', p: 'Coletas e distribuição recorrente entre unidades e fornecedores.' },
       { h: 'Distribuidoras e comércio exterior', p: 'Reposição entre unidades e documentos urgentes perto dos aeroportos.' }
     ],
-    local: '<h2>Qual a diferença entre ter motoboy na folha e fechar contrato mensal?</h2><p>Um motoboy contratado pela empresa traz salário, encargos, manutenção da moto e combustível. No contrato mensal, a Brulezzi assume essa operação. Volume previsível: motoboy dedicado em horário e trajeto combinados, todos os dias úteis. Volume variável: pacote de corridas no mês, acionado conforme a necessidade.</p><p>Nos dois modelos, a empresa recebe uma nota fiscal por mês, com planilha de todas as entregas, e comprovante com nome, documento e setor de quem recebeu. Urgência pontual é atendida como corrida avulsa, com o <a href="/motoboy-24h/">motoboy urgente</a>. Carga maior vai de <a href="/veiculo-utilitario/">utilitário</a>, e a rotina de escritório está em <a href="/malote-cartorio/">malote e cartório</a>.</p>',
+    local: '<h2>Qual a diferença entre ter motoboy na folha e fechar contrato mensal?</h2><p>Um motoboy contratado pela empresa traz salário, encargos, manutenção da moto e combustível. No contrato mensal, a Brulezzi organiza a operação com sua rede de profissionais parceiros. Volume previsível: rota fixa em horário e trajeto combinados, todos os dias úteis. Volume variável: corridas sob demanda, acionadas conforme a necessidade.</p><p>Nos dois modelos, a empresa recebe uma nota fiscal por mês, com planilha de todas as entregas, e comprovante com nome, documento e setor de quem recebeu. Urgência pontual é atendida como corrida avulsa, com o <a href="/motoboy-24h/">motoboy urgente</a>. Carga maior vai de <a href="/veiculo-utilitario/">utilitário</a>, e a rotina de escritório está em <a href="/malote-cartorio/">malote e cartório</a>.</p>',
     faqs: [
       { q: 'Como funciona o contrato mensal de motoboy para empresa?', a: 'Você chama no WhatsApp e informa o volume médio de entregas. Com ele, definimos se rota fixa ou sob demanda faz mais sentido. Não há licitação nem contrato longo para assinar antes de começar.' },
       { q: 'Qual o volume mínimo para fechar contrato mensal?', a: 'Não há volume mínimo fixo. Existe um ponto a partir do qual o mensal compensa mais do que a corrida avulsa, e a equipe mostra essa comparação com base no seu volume real.' },
       { q: 'Posso cancelar ou trocar de modalidade depois?', a: 'Sim. Se o volume da empresa mudar, rota fixa e sob demanda podem ser ajustadas. O contrato acompanha a operação.' },
       { q: 'A nota fiscal sai por corrida ou por mês?', a: 'Por mês. Emitimos uma nota fiscal mensal, não uma por corrida, acompanhada de planilha com os dados de todas as entregas do período para conferência.' },
-      { q: 'Qual a diferença entre contratar um motoboy e ter um na folha?', a: 'Na folha, a empresa paga salário, encargos, manutenção da moto e combustível. No contrato mensal, a Brulezzi assume a operação, e a empresa recebe uma nota por mês.' },
-      { q: 'O contrato mensal de motoboy vale para empresas com unidades em cidades diferentes?', a: 'Atende. A Brulezzi opera em Campinas e em todo o estado de São Paulo, 24 horas por dia, e o contrato pode ligar unidades de cidades diferentes, como a capital e Campinas, com um contato e um faturamento. A equipe confirma rota e valor pelo WhatsApp antes da coleta.' }
+      { q: 'Qual a diferença entre contratar um motoboy e ter um na folha?', a: 'Na folha, a empresa paga salário, encargos, manutenção da moto e combustível. No contrato mensal, a Brulezzi organiza a operação com sua rede de profissionais parceiros, e a empresa recebe uma nota por mês.' },
+      { q: 'O contrato mensal de motoboy vale para empresas com unidades em cidades diferentes?', a: 'Vale. A Brulezzi atende Campinas e todo o estado de São Paulo, 24 horas por dia, e o contrato pode ligar unidades de cidades diferentes, como a capital e Campinas, com um contato e um faturamento. A equipe confirma rota e valor pelo WhatsApp antes da coleta.' }
     ],
     finalTitle: 'Sua empresa entrega toda semana?',
     serviceType: 'Contrato mensal de motoboy para empresas', areaServed: ['Campinas', 'São Paulo']
@@ -428,8 +428,8 @@ const home = {
   cases: [
     { h: 'Peça parada na operação', p: 'Componente, ferramenta ou material que precisa chegar hoje para a produção não parar.' },
     { h: 'Documento com horário-limite', p: 'Contrato, nota ou malote que precisa chegar antes do fechamento do destino.' },
-    { h: 'Material de laboratório ou clínica', p: 'Carga especial, refrigerada ou biológica passa por avaliação específica antes de qualquer valor ou prazo.' },
-    { h: 'Volume maior que uma moto', p: 'Caixas, equipamentos ou pedidos maiores pedem utilitário, com ou sem ajudante.' }
+    { h: 'Material de laboratório e cirúrgico', p: 'Documentos, instrumentais e material comum. Carga especial, refrigerada ou biológica passa por avaliação antes.' },
+    { h: 'Volume maior que uma moto', p: 'Caixas, equipamentos ou volumes maiores pedem utilitário, com ajudante quando a empresa pedir.' }
   ],
   local: '<h2>Há quanto tempo a Brulezzi atende empresas em Campinas?</h2><p>A Brulezzi Transportes atende empresas em Campinas desde 2018 e já passou de 500 empresas atendidas. Documento, peça, malote e caixa saem de moto, pickup, van, HR ou Iveco, conforme o peso e as medidas da carga. Por trás de cada pedido há uma rede de mais de 5.000 profissionais parceiros cadastrados e espalhados pelo Brasil inteiro. Em Campinas e região a coleta é mais ágil; fora dela, o prazo é combinado caso a caso. Para coleta que não espera, veja o <a href="/motoboy-24h/">motoboy urgente</a>. Para caixas e lotes, o <a href="/veiculo-utilitario/">utilitário</a>.</p><p>Quem entrega toda semana pode fechar o <a href="/motoboy-para-empresas/">contrato mensal</a>, com uma nota fiscal por mês. Quer entender como o valor é formado? Leia <a href="/blog/quanto-custa-motoboy-campinas/">quanto custa um motoboy em Campinas</a>.</p><h2>Em quais bairros e regiões de Campinas a Brulezzi coleta?</h2><p>As coletas saem de empresas em toda a cidade: Centro, Cambuí, Taquaral, Castelo, Barão Geraldo, Sousas, Campo Grande, Ouro Verde, o Distrito Industrial de Campinas, o Techno Park e a região do Aeroporto de Viracopos. As rotas usam a Anhanguera, a Bandeirantes, a Dom Pedro I e a Santos Dumont (SP-75). A previsão de chegada à coleta em Campinas é de 15 a 30 minutos, confirmada caso a caso.</p><p>Na região de Campinas, há página própria para <a href="/motoboy-indaiatuba/">motoboy em Indaiatuba</a>, <a href="/motoboy-sumare/">Sumaré</a>, <a href="/motoboy-hortolandia/">Hortolândia</a>, <a href="/motoboy-paulinia/">Paulínia</a>, <a href="/motoboy-valinhos/">Valinhos</a> e <a href="/motoboy-vinhedo/">Vinhedo</a>. Mais longe, a mesma equipe atende <a href="/motoboy-jundiai/">Jundiaí</a>, <a href="/motoboy-sao-paulo/">São Paulo</a>, <a href="/motoboy-guarulhos/">Guarulhos</a>, <a href="/motoboy-rio-claro/">Rio Claro</a> e <a href="/motoboy-santos/">Santos</a>.</p>',
   faqs: [
@@ -439,9 +439,9 @@ const home = {
     { q: 'Moto boy ou motoboy em Campinas: é o mesmo serviço?', a: 'É. Moto boy, motoboy e motofrete são nomes do mesmo serviço: a entrega rápida de moto. A Brulezzi Transportes faz esse serviço para empresas em Campinas e em todo o estado de São Paulo, 24 horas por dia, com valor confirmado pelo WhatsApp antes da coleta.' },
     { q: 'Como é calculado o valor da entrega?', a: 'O valor depende de distância, veículo, paradas, espera, retorno, pedágio e horário. A equipe confere a rota e envia o valor pelo WhatsApp antes da coleta.' },
     { q: 'Quando preciso de pickup, van, HR ou Iveco em vez de moto?', a: 'Peso e medidas definem o veículo. Documento e volume pequeno vão de moto. Caixas, lotes e equipamentos pedem pickup, van, HR ou Iveco, e a equipe indica a opção que cabe na sua carga.' },
-    { q: 'Vocês atendem fora de Campinas e do estado de São Paulo?', a: 'Sim. A Brulezzi tem mais de 5.000 profissionais parceiros cadastrados e espalhados pelo Brasil inteiro. Em Campinas e região a coleta é mais ágil; fora dela, a equipe combina o prazo caso a caso e confirma valor e previsão antes da coleta.' },
-    { q: 'Vocês emitem nota fiscal e comprovante de entrega?', a: 'Sim. A Brulezzi Transportes emite nota fiscal para a empresa contratante (CNPJ 40.767.846/0001-76). Na entrega, o motoboy registra nome, documento e setor de quem recebeu.' },
-    { q: 'Qual o prazo de chegada à coleta?', a: 'A previsão é de 15 a 30 minutos em Campinas e Indaiatuba e de 20 a 45 minutos em Santos, confirmada caso a caso. O tempo de entrega depende da rota.' },
+    { q: 'Vocês atendem fora de Campinas e do estado de São Paulo?', a: 'Sim. A Brulezzi atende Campinas, todo o estado de São Paulo e, pela rede de mais de 5.000 profissionais parceiros cadastrados, o Brasil inteiro. Fora de Campinas e região, a equipe combina o prazo caso a caso e confirma valor e previsão antes da coleta.' },
+    { q: 'Vocês emitem nota fiscal e comprovante de entrega?', a: 'Sim. A Brulezzi Transportes emite nota fiscal de serviço para a empresa contratante (CNPJ 40.767.846/0001-76). Na entrega, o motoboy registra nome, documento e setor de quem recebeu.' },
+    { q: 'Qual a previsão de chegada à coleta?', a: 'A previsão é de 15 a 30 minutos em Campinas e Indaiatuba e de 20 a 45 minutos em Santos, confirmada caso a caso. O tempo de entrega depende da rota.' },
     { q: 'Onde fica a Brulezzi Transportes e qual é o CNPJ?', a: 'A Brulezzi Transportes fica na Avenida Andrade Neves, 365, Centro, Campinas-SP, e atende empresas. O CNPJ é 40.767.846/0001-76. A nota fiscal é emitida para a empresa contratante, e a cotação sai pelo WhatsApp (19) 99244-5953, com valor confirmado antes da coleta.' }
   ],
   finalTitle: 'Tem uma coleta para hoje?'
@@ -450,9 +450,9 @@ const home = {
 // Páginas de conteúdo: mantêm o texto, trocam só cabeçalho, chamada final, rodapé e barra do celular.
 const content = [
   ['blog/index.html', 'site-blog', 'blog'],
-  ['blog/motoboy-utilitario-ou-caminhao/index.html', 'site-blog-utilitario-ou-caminhao', 'artigo sobre moto, utilitário ou caminhão'],
+  ['blog/motoboy-utilitario-ou-caminhao/index.html', 'site-blog-utilitario-ou-caminhao', 'artigo sobre moto ou utilitário'],
   ['blog/quanto-custa-motoboy-campinas/index.html', 'site-blog-quanto-custa', 'artigo sobre quanto custa motoboy'],
-  ['blog/transporte-exames-laboratoriais-seguranca/index.html', 'site-blog-exames-laboratoriais', 'artigo sobre transporte de exames'],
+  ['blog/transporte-exames-laboratoriais-seguranca/index.html', 'site-blog-exames-laboratoriais', 'artigo sobre material de laboratório'],
   ['centro-de-conhecimento/index.html', 'site-conhecimento', 'centro de conhecimento'],
   ['centro-de-conhecimento/bastidores/index.html', 'site-conhecimento-bastidores', 'bastidores'],
   ['centro-de-conhecimento/glossario/index.html', 'site-conhecimento-glossario', 'glossário'],

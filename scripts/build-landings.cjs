@@ -19,7 +19,7 @@ const AREAS = ['Campinas', 'Americana', 'Rio Claro', 'Jundiaí', 'São Paulo', '
 const TODAY_BR = '04/12/2026'; // atualizar a cada publicação de conteúdo
 const MAPS_URL = 'https://share.google/IIk60kbvGERC0gdDN';
 const REVIEW_URL = 'https://g.page/r/CQULWsrKXCCKEBM/review';
-const BUSINESS = { '@type': 'LocalBusiness', '@id': SITE + '/#empresa', name: 'Brulezzi Transportes', hasMap: MAPS_URL, sameAs: [MAPS_URL], image: SITE + '/assets/logo.jpg', address: { '@type': 'PostalAddress', streetAddress: 'Avenida Andrade Neves, 365 - Centro', addressLocality: 'Campinas', addressRegion: 'SP', addressCountry: 'BR' }, telephone: '+5519992445953', email: 'brulezzitransportes00@gmail.com', url: SITE + '/', priceRange: '$$', areaServed: AREAS, openingHours: 'Mo-Su 00:00-23:59' };
+const BUSINESS = { '@type': 'LocalBusiness', '@id': SITE + '/#empresa', name: 'Brulezzi Transportes', hasMap: MAPS_URL, sameAs: [MAPS_URL], image: SITE + '/assets/logo.jpg', address: { '@type': 'PostalAddress', streetAddress: 'Avenida Andrade Neves, 365 - Centro', addressLocality: 'Campinas', addressRegion: 'SP', addressCountry: 'BR' }, telephone: '+5519992445953', email: 'brulezzitransportes00@gmail.com', url: SITE + '/', areaServed: [{ '@type': 'State', name: 'São Paulo' }, ...AREAS], openingHours: 'Mo-Su 00:00-23:59' };
 
 function header(p) {
   return `<header class="site-header" id="siteHeader">
@@ -80,7 +80,7 @@ function how(p) {
         <span class="dash-line"></span>
         <div style="margin-top:2rem">${btn(p, 'btn-gold', 'passos_whatsapp')}</div>
       </div>
-      <ol class="how-list reveal"><li><span class="how-n">01</span><div><h3>Chame no WhatsApp</h3><p>O botão abre a conversa já com o serviço desta página. Atendemos a qualquer hora.</p></div></li><li><span class="how-n">02</span><div><h3>Responda o que o assistente pergunta</h3><p>Um assistente automático pede carga, peso, endereços com número e horário, em poucos minutos.</p></div></li><li><span class="how-n">03</span><div><h3>Receba o valor antes da coleta</h3><p>A equipe confere a rota e envia o valor. Você aprova, o motoboy sai e, na entrega, fica o registro de quem recebeu.</p></div></li></ol>
+      <ol class="how-list reveal"><li><span class="how-n">01</span><div><h3>Chame no WhatsApp</h3><p>${p.home ? 'O botão abre a conversa com a mensagem pronta.' : 'O botão abre a conversa já com o serviço desta página.'} Atendemos a qualquer hora.</p></div></li><li><span class="how-n">02</span><div><h3>Responda o que o assistente pergunta</h3><p>Um assistente automático pede carga, peso, endereços com número e horário.</p></div></li><li><span class="how-n">03</span><div><h3>Receba o valor antes da coleta</h3><p>A equipe confere a rota e envia o valor. Você aprova, a coleta sai e, na entrega, fica o registro de quem recebeu.</p></div></li></ol>
     </div>
   </section>`;
 }
@@ -105,7 +105,7 @@ function proof() {
       <div class="numbers"><div class="number"><strong>2018</strong><span>em operação desde 2018</span></div><div class="number"><strong data-count="500" data-prefix="+" data-suffix="">+500</strong><span>empresas atendidas</span></div><div class="number"><strong>24h</strong><span>todos os dias, no estado de São Paulo inteiro</span></div></div>
       <div class="logo-marquee" role="group" aria-label="Clientes atendidos"><div class="logo-track">${LOGOS.map(l => logo(l)).join('')}${LOGOS.map(l => logo(l, true)).join('')}</div></div>
       <p class="logos-cap">Algumas das empresas atendidas pela Brulezzi Transportes.</p>
-      <ul class="checks"><li>Valor confirmado com você antes de a coleta sair.</li><li>Comprovante com nome, documento e setor de quem recebeu.</li><li>Nota fiscal emitida para a sua empresa.</li><li>CNPJ e endereço publicados: 40.767.846/0001-76, Av. Andrade Neves, 365, Centro, Campinas-SP.</li></ul>
+      <ul class="checks"><li>Valor confirmado com você antes de a coleta sair.</li><li>Comprovante com nome, documento e setor de quem recebeu.</li><li>Nota fiscal emitida para a sua empresa.</li><li>Rede de mais de 5.000 profissionais parceiros cadastrados.</li><li>CNPJ e endereço publicados: 40.767.846/0001-76, Avenida Andrade Neves, 365, Centro, Campinas-SP.</li></ul>
     </div>
   </section>`;
 }
@@ -130,7 +130,7 @@ function faq(p) {
 }
 
 function homeExtras() {
-  const desc = { '/motoboy-24h/': 'Documentos, peças e malotes que precisam sair agora.', '/veiculo-utilitario/': 'Caixas e equipamentos que não cabem na moto, com ou sem ajudante.', '/transporte-cargas-medicas/': 'Material de clínicas e laboratórios, com avaliação de cada carga.', '/malote-cartorio/': 'Documentos com horário-limite e registro de quem recebeu.', '/despacho-aeroportos/': 'Carga e documentos para Viracopos, Congonhas e Guarulhos.', '/motoboy-para-empresas/': 'Rota fixa ou sob demanda, uma nota fiscal por mês.' };
+  const desc = { '/motoboy-24h/': 'Documentos, peças e malotes que precisam sair hoje.', '/veiculo-utilitario/': 'Caixas e equipamentos que não cabem na moto, com ajudante quando a empresa pedir.', '/transporte-cargas-medicas/': 'Material de clínicas e laboratórios, com avaliação de cada carga.', '/malote-cartorio/': 'Documentos com horário-limite e registro de quem recebeu.', '/despacho-aeroportos/': 'Carga e documentos para Viracopos, Congonhas e Guarulhos.', '/motoboy-para-empresas/': 'Rota fixa ou sob demanda, uma nota fiscal por mês.' };
   return `<section class="section section-card" id="servicos">
     <div class="wrap">
       <span class="eyebrow">SERVIÇOS</span>
@@ -159,7 +159,7 @@ function jsonLd(p) {
 }
 
 function heroSection(p) {
-  const cta = `<div class="lp-cta">${btn(p, 'btn-gold btn-lg', 'topo_whatsapp')}<span class="lp-cta-note">A conversa abre com o serviço desta página. Valor confirmado antes da coleta.</span></div>`;
+  const cta = `<div class="lp-cta">${btn(p, 'btn-gold btn-lg', 'topo_whatsapp')}<span class="lp-cta-note">${p.home ? '' : 'A conversa abre com o serviço desta página. '}Valor confirmado antes da coleta.</span></div>`;
   if (p.home) return `<section class="hero" id="home">
     <img class="hero-img" src="/assets/hero-noite.webp" alt="Motoboy com baú em avenida ao anoitecer, com prédios iluminados ao fundo" width="1344" height="752" decoding="async" fetchpriority="high">
     <div class="wrap hero-body">
