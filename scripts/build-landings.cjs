@@ -5,7 +5,7 @@ const { home, services, cities, content } = require('./landings-data.cjs');
 
 const root = path.join(__dirname, '..');
 const SITE = 'https://motoboycampinas24h.com';
-const V = '20261130-landings';
+const V = '20261204-layout';
 const PHONE = '5519992445953';
 const ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -67,7 +67,7 @@ const STATS = `<div class="stats"><div class="stat"><strong>24h</strong><span>pe
 
 function answerSection(p) {
   if (!p.answer) return '';
-  return `<section class="section answer-sec" id="resposta"><div class="wrap"><h2>${p.answer.q}</h2><p class="answer">${p.answer.a}</p></div></section>`;
+  return `<section class="section answer-sec" id="resposta"><div class="wrap split"><h2>${p.answer.q}</h2><p class="answer">${p.answer.a}</p></div></section>`;
 }
 
 function how(p) {
@@ -110,11 +110,20 @@ function proof() {
   </section>`;
 }
 
+function prose(html) {
+  const rows = html.split(/(?=<h2>)/).filter(Boolean).map(b => {
+    const end = b.indexOf('</h2>') + 5;
+    const m = b.startsWith('<h2>') ? [b, b.slice(0, end), b.slice(end)] : null;
+    return m ? `<div class="prose-row">${m[1]}<div>${m[2]}</div></div>` : `<div class="prose-row"><div>${b}</div></div>`;
+  }).join('');
+  return `<section class="prose-sec" id="detalhes"><div class="wrap"><div class="prose prose-split">${rows}</div></div></section>`;
+}
+
 function faq(p) {
   return `<section class="section section-paper" id="faq">
-    <div class="wrap">
-      <span class="eyebrow">PERGUNTAS FREQUENTES</span>
-      <h2>${p.faqTitle || 'Quais as dúvidas mais comuns antes de pedir?'}</h2>
+    <div class="wrap split split-faq">
+      <div class="split-head"><span class="eyebrow">PERGUNTAS FREQUENTES</span>
+      <h2>${p.faqTitle || 'Quais as dúvidas mais comuns antes de pedir?'}</h2></div>
       <div class="faq-list">${p.faqs.map(f => `<details class="reveal"><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')}</div>
     </div>
   </section>`;
@@ -212,7 +221,7 @@ ${header(p)}
   ${how(p)}
   ${cases(p)}
   ${proof()}
-  ${p.home ? (p.local ? `<section class="prose-sec" id="detalhes"><div class="wrap"><div class="prose">${p.local}</div></div></section>` : '') + homeExtras() : `<section class="prose-sec" id="detalhes"><div class="wrap"><div class="prose">${p.local}</div></div></section>`}
+  ${p.home ? (p.local ? prose(p.local) : '') + homeExtras() : prose(p.local)}
   ${faq(p)}
   ${finalCta(p, p.finalTitle)}
 </main>
