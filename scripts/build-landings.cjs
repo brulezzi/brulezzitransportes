@@ -252,3 +252,113 @@ for (const c of content) {
   fs.writeFileSync(file, html);
 }
 console.log(`${1 + services.length + cities.length} landings geradas; ${content.length} páginas de conteúdo atualizadas.`);
+
+// ---- Página B (www.motoboyexpressocampinas.com): uma página só, na pasta expresso/. Os links de serviço e cidade vão para o site principal. ----
+{
+  const { expresso: x } = require('./landings-data.cjs');
+  const B = 'https://www.motoboyexpressocampinas.com';
+  const ext = (href, label) => `<a href="${SITE}${href}">${label}</a>`;
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebSite', '@id': B + '/#site', name: 'Motoboy Expresso Campinas', url: B + '/', publisher: { '@id': SITE + '/#empresa' } },
+    { '@type': 'Service', serviceType: 'Motoboy expresso para empresas', url: B + '/', areaServed: [{ '@type': 'City', name: 'Campinas' }, { '@type': 'State', name: 'São Paulo' }], provider: { '@id': SITE + '/#empresa', '@type': 'LocalBusiness', name: 'Brulezzi Transportes', url: SITE + '/', telephone: '+5519992445953', address: BUSINESS.address } },
+    { '@type': 'FAQPage', mainEntity: [x.answer, ...x.faqs].map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+  ] }, null, 2);
+  const html = `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${x.title}</title>
+<meta name="description" content="${x.description}">
+<link rel="canonical" href="${B}/">
+<link rel="icon" href="/assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta property="og:title" content="${x.title}">
+<meta property="og:description" content="${x.description}">
+<meta property="og:image" content="${SITE}/assets/og-capa.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${B}/">
+<script type="application/ld+json">
+${ld}
+</script>
+<script defer src="/analytics.js?v=${V}"></script>
+<script async src="https://whatsia.estudiodadebbypiercing.com.br/rastreio/v1.js" data-org="brulezzi-transportes" data-google-whatsapp="5519992445953" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="/site.css?v=${V}">
+</head>
+<body>
+${header(x)}
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<main id="conteudo">
+  <section class="hero" id="home">
+    <img class="hero-img" src="/assets/paginas/semaforo-noite.webp" alt="Motoboy parado em um semáforo em rua molhada à noite" width="1100" height="733" decoding="async" fetchpriority="high">
+    <div class="wrap hero-body">
+      <h1>${x.h1}</h1>
+      <p class="hero-lead">${x.lead}</p>
+      <div class="lp-cta">${btn(x, 'btn-gold btn-lg', 'topo_whatsapp')}<span class="lp-cta-note">Só para empresas. Valor confirmado antes da coleta.</span></div>
+    </div>
+  </section>
+  <section class="section answer-sec" id="resposta"><div class="wrap split"><h2>${x.answer.q}</h2><p class="answer">${x.answer.a}</p></div></section>
+  <section class="section section-paper" id="como-funciona">
+    <div class="wrap how">
+      <div class="how-head">
+        <span class="eyebrow">QUATRO PASSOS</span>
+        <h2>Como pedir uma coleta expressa?</h2>
+        <p class="section-lead">Sem formulário e sem cadastro. Tudo pela conversa.</p>
+        <div style="margin-top:2rem">${btn(x, 'btn-gold', 'passos_whatsapp')}</div>
+      </div>
+      <ol class="how-list">${x.steps.map((s, i) => `<li><span class="how-n">${String(i + 1).padStart(2, '0')}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join('')}</ol>
+    </div>
+  </section>
+  <section class="section section-card" id="servicos">
+    <div class="wrap">
+      <span class="eyebrow">O QUE SAI HOJE</span>
+      <h2>O que a empresa pode enviar?</h2>
+      <div class="services">${x.services.map((s, i) => `<a class="service" href="${SITE}${s[2]}"><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${s[0]}</h3><p>${s[1]}</p><span class="go">Ver ${s[3]} →</span></a>`).join('')}</div>
+    </div>
+  </section>
+  <section class="section section-paper2" id="prova">
+    <div class="wrap">
+      <span class="eyebrow">QUEM ESTÁ POR TRÁS</span>
+      <h2>Quem faz o motoboy expresso?</h2>
+      <div class="numbers">${x.facts.map(f => `<div class="number"><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join('')}</div>
+      <ul class="checks"><li>Brulezzi Transportes, CNPJ 40.767.846/0001-76.</li><li>Avenida Andrade Neves, 365, Centro, Campinas-SP.</li><li>Nota fiscal de serviço emitida para a sua empresa.</li><li>Site completo da empresa: ${ext('/', 'motoboycampinas24h.com')}.</li></ul>
+    </div>
+  </section>
+  <section class="prose-sec" id="cobertura"><div class="wrap"><div class="prose prose-split"><div class="prose-row"><h2>Onde o motoboy expresso coleta?</h2><div><p>${x.coverage}</p><p>Páginas por cidade no site da Brulezzi: ${x.cities.map(c => ext('/' + c[0] + '/', 'motoboy em ' + c[1])).join(', ')}.</p></div></div></div></div></section>
+  <section class="section section-paper" id="faq">
+    <div class="wrap split split-faq">
+      <div class="split-head"><span class="eyebrow">PERGUNTAS FREQUENTES</span>
+      <h2>O que as empresas perguntam antes de pedir?</h2></div>
+      <div class="faq-list">${x.faqs.map(f => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')}</div>
+    </div>
+  </section>
+  ${finalCta(x, x.finalTitle)}
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid footer-grid-lp">
+    <div>
+      <a class="brand" href="/" aria-label="Brulezzi Transportes"><span class="brand-mark">B|T</span><span class="brand-text"><b>Brulezzi</b><small>Transportes · desde 2018</small></span></a>
+      <p class="foot-lead">Motoboy expresso para empresas em Campinas, 24 horas, todos os dias. Um serviço da Brulezzi Transportes.</p>
+      <p class="muted" style="font-size:.9rem;margin-top:1rem">CNPJ 40.767.846/0001-76<br>Avenida Andrade Neves, 365, Centro, Campinas-SP<br><a href="mailto:brulezzitransportes00@gmail.com">brulezzitransportes00@gmail.com</a></p>
+    </div>
+    <div><h4>Serviços</h4>${SERVICE_LINKS.map(([h, l]) => ext(h, l)).join('')}</div>
+    <div><h4>Empresa</h4>${ext('/', 'Site da Brulezzi')}${ext('/sobre/', 'Sobre')}${ext('/perguntas-frequentes/', 'Perguntas frequentes')}<a href="${MAPS_URL}" target="_blank" rel="noopener noreferrer">Ver no Google Maps</a></div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; 2026 Brulezzi Transportes. Todos os direitos reservados. Informações atualizadas em ${TODAY_BR}.</span>
+    <div class="privacy-links"><a href="${SITE}/privacidade/">Política de privacidade</a><button type="button" id="privacySettings">Preferências de privacidade</button><button type="button" id="motionToggle" aria-pressed="false">Pausar movimentos</button></div>
+  </div>
+</footer>
+${mobileBar(x)}
+${scripts}
+</body>
+</html>
+`;
+  fs.mkdirSync(path.join(root, 'expresso'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'expresso', 'index.html'), html);
+  fs.writeFileSync(path.join(root, 'expresso', 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${B}/sitemap.xml\n`);
+  fs.writeFileSync(path.join(root, 'expresso', 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${B}/</loc><lastmod>2026-12-04</lastmod></url>\n</urlset>\n`);
+  console.log('Página B (expresso/) gerada.');
+}
