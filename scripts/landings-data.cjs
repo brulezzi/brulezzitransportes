@@ -32,6 +32,42 @@ const CITY_CASES = (cidade, extra) => [
   { h: 'Volume maior que uma moto', p: 'Caixas e equipamentos vão de utilitário, com ou sem ajudante. A equipe indica o veículo pelo peso e pelas medidas.' }
 ];
 
+// Conteúdo local por cidade: bairros e distritos (b), cidades da região (r), texto próprio (html), pergunta local (faq) e páginas vizinhas (near; '/' = Campinas).
+const LOCAL = {
+  'motoboy-sao-paulo': {
+    html: '<h2>Em quais bairros de São Paulo e cidades da Grande SP a Brulezzi coleta?</h2><p>Na capital, as coletas saem de empresas no Centro, no Brás e no Bom Retiro, onde ficam confecções e lojas de atacado, na Avenida Paulista, na Zona Leste (Tatuapé e Mooca), na Zona Sul e na Zona Oeste. Amostra, documento, peça e mercadoria de empresa para empresa seguem de moto; caixas e lotes vão de <a href="/veiculo-utilitario/">utilitário</a>.</p><p>Na Grande São Paulo, o atendimento inclui o ABC (Santo André, São Bernardo do Campo e São Caetano do Sul), Cotia e a Granja Viana, Osasco, Barueri e Alphaville, além de Guarulhos. Informe o endereço com número, e a equipe confirma rota, valor e previsão antes da coleta.</p>',
+    faq: { q: 'Tem motoboy para empresas no Brás, no Bom Retiro e na Zona Leste de São Paulo?', a: 'Tem. A Brulezzi Transportes coleta em empresas do Brás, do Bom Retiro, do Centro, da Avenida Paulista e da Zona Leste, e também no ABC, em Cotia, Osasco e Barueri. O atendimento é para empresas, 24 horas por dia, e a equipe confirma valor e previsão pelo WhatsApp antes de a coleta sair.' },
+    near: ['motoboy-guarulhos', 'motoboy-jundiai', 'motoboy-santos', '/']
+  },
+  'motoboy-guarulhos': { near: ['motoboy-sao-paulo', 'motoboy-jundiai', '/'] },
+  'motoboy-hortolandia': { b: 'Jardim Amanda, Jardim Rosolém, Remanso Campineiro, Jardim Nova Hortolândia e Centro', near: ['motoboy-sumare', 'motoboy-paulinia', '/'] },
+  'motoboy-paulinia': { b: 'Betel, João Aranha, Morumbi, Monte Alegre e Centro', near: ['motoboy-sumare', 'motoboy-hortolandia', '/'] },
+  'motoboy-rio-claro': { b: 'Distrito Industrial, Cidade Jardim e Centro', r: 'Santa Gertrudes, Cordeirópolis, Limeira e Piracicaba', near: ['/', 'motoboy-sumare', 'motoboy-sao-paulo'] },
+  'motoboy-jundiai': {
+    b: 'Distrito Industrial, Eloy Chaves, Vila Arens, Anhangabaú e Centro', r: 'Várzea Paulista, Campo Limpo Paulista, Itupeva, Louveira e Cabreúva',
+    faq: { q: 'Vocês atendem Itupeva, Louveira e Várzea Paulista a partir de Jundiaí?', a: 'Sim. Além de Jundiaí, a Brulezzi Transportes coleta em empresas de Itupeva, Louveira, Várzea Paulista, Campo Limpo Paulista e Cabreúva, de moto ou utilitário, 24 horas por dia. A equipe confirma rota, valor e previsão pelo WhatsApp antes de a coleta sair, e a nota fiscal vai para a empresa contratante.' },
+    near: ['motoboy-vinhedo', 'motoboy-valinhos', 'motoboy-sao-paulo', '/']
+  },
+  'motoboy-indaiatuba': {
+    html: '<h2>Em quais bairros e distritos de Indaiatuba a Brulezzi coleta?</h2><p>As coletas saem de empresas em toda a cidade: Distrito Industrial Domingos Giomi, Recreio Campestre Jóia, American Park Empresarial, Cidade Nova, Jardim Morada do Sol, Itaici, Helvetia e Centro. Informe o endereço com número, e a equipe confirma rota, valor e previsão antes de a coleta sair.</p><p>De Indaiatuba, as rotas seguem para Campinas e Viracopos pela SP-75, e também para Salto, Itu e São Paulo. Peça de reposição, contrato, nota fiscal e malote vão de moto; caixas e lotes vão de utilitário.</p>',
+    faq: { q: 'Tem moto boy em Indaiatuba para empresa, com nota fiscal?', a: 'Tem. A Brulezzi Transportes faz o serviço de moto boy (motoboy) para empresas em Indaiatuba, 24 horas por dia, com nota fiscal para a empresa contratante e comprovante de quem recebeu. As coletas saem dos distritos industriais, do Centro e dos demais bairros, com rotas para Campinas, Viracopos, Salto, Itu e São Paulo.' },
+    near: ['/', 'motoboy-valinhos', 'motoboy-vinhedo', 'motoboy-jundiai']
+  },
+  'motoboy-santos': { b: 'Centro, Valongo, Paquetá, Macuco, Alemoa, Gonzaga e Ponta da Praia', r: 'São Vicente, Guarujá, Cubatão e Praia Grande', near: ['motoboy-sao-paulo', 'motoboy-guarulhos', '/'] },
+  'motoboy-sumare': { b: 'Nova Veneza, Matão, Área Cura, Jardim Picerno e Centro', near: ['motoboy-hortolandia', 'motoboy-paulinia', '/'] },
+  'motoboy-valinhos': { b: 'Capuava, Macuco, Joapiranga, Vila Santana, Dois Córregos e Centro', near: ['motoboy-vinhedo', 'motoboy-jundiai', '/'] },
+  'motoboy-vinhedo': { b: 'Capela, Pinheirinho, Marambaia, Distrito Industrial e Centro', near: ['motoboy-valinhos', 'motoboy-jundiai', '/'] }
+};
+const joinE = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0];
+function localExtra(c, all) {
+  const x = LOCAL[c.slug] || {};
+  const name = s => s === '/' ? 'Campinas' : all.find(o => o.slug === s).cidade;
+  let out = x.html || '';
+  if (x.b) out += `<h2>Em quais bairros de ${c.cidade} a Brulezzi coleta?</h2><p>As coletas saem de empresas em toda a cidade, como ${x.b}.${x.r ? ` Na região, o atendimento inclui ${x.r}.` : ''} Informe o endereço com número, e a equipe confirma rota, valor e previsão antes de a coleta sair.</p>`;
+  if (x.near) out += `<h2>Quais cidades perto de ${c.cidade} a Brulezzi também atende?</h2><p>Veja também ${joinE(x.near.map(s => `<a href="${s === '/' ? '/' : '/' + s + '/'}">motoboy em ${name(s)}</a>`))}. A mesma equipe atende todas essas cidades, com um contato e um faturamento para as unidades da empresa. O atendimento cobre o estado de São Paulo inteiro.</p>`;
+  return out;
+}
+
 const cities = [
   {
     slug: 'motoboy-sao-paulo', cidade: 'São Paulo', img: IMG.avenida,
@@ -175,7 +211,7 @@ const cities = [
     answer: { q: 'Qual empresa de motoboy atende empresas em Vinhedo?', a: 'Empresas de Vinhedo pedem motoboy à Brulezzi Transportes a qualquer hora, todos os dias, para documento e peça entre Vinhedo, Valinhos, Campinas e Jundiaí. Muitas ficam ao lado da Anhanguera, o que facilita a coleta. Moto ou utilitário saem conforme o peso, e o valor é confirmado antes da coleta.' },
     faqExtra: { q: 'Dá para pedir uma coleta de Vinhedo para a capital?', a: 'Dá. Vinhedo fica na Anhanguera, entre Valinhos e Jundiaí, com acesso à Bandeirantes. A Brulezzi atende todo o estado de São Paulo, e a equipe confirma rota, valor e previsão por endereço antes de a coleta sair.' }
   }
-].map(c => ({
+].map((c, i, all) => ({
   path: '/' + c.slug + '/',
   code: 'site-cidade-' + c.slug.replace('motoboy-', ''),
   waText: `Olá! Quero cotar um motoboy para minha empresa em ${c.cidade}.`,
@@ -188,8 +224,8 @@ const cities = [
   faqTitle: 'Quais as dúvidas mais comuns sobre motoboy em ' + c.cidade + '?',
   answer: c.answer,
   cases: CITY_CASES(c.cidade, c.extra),
-  local: c.local,
-  faqs: [c.faq, c.faq2, c.faqExtra, FAQ.como, FAQ.horario, FAQ.comprovante].filter(Boolean),
+  local: c.local + localExtra(c, all),
+  faqs: [c.faq, c.faq2, c.faqExtra, (LOCAL[c.slug] || {}).faq, FAQ.como, FAQ.horario, FAQ.comprovante].filter(Boolean),
   finalTitle: 'Coleta em ' + c.cidade + ' hoje?',
   serviceType: 'Motoboy e entrega expressa para empresas',
   areaServed: [c.cidade, 'Campinas']
@@ -381,8 +417,8 @@ const services = [
 const home = {
   path: '/', code: 'site-home', home: true,
   waText: 'Olá! Vim pelo site da Brulezzi e quero cotar um transporte para minha empresa.',
-  title: 'Motoboy e Utilitário para Empresas em Campinas e São Paulo',
-  description: 'Motoboy, pickup, van, HR e Iveco para empresas em Campinas e todo o estado de SP. Pedidos 24 horas, todos os dias. Valor e previsão antes da coleta.',
+  title: 'Motoboy em Campinas 24h para Empresas | Brulezzi Transportes',
+  description: 'Motoboy em Campinas para empresas, 24 horas: moto, pickup, van, HR e Iveco em Campinas e todo o estado de SP. Valor e previsão confirmados antes da coleta.',
   h1: 'Motoboy em Campinas para empresas,<br><span class="text-gold">a qualquer hora.</span>',
   lead: 'Motoboy, pickup, van, HR e Iveco para empresas em Campinas e em todo o estado de São Paulo. Chame no WhatsApp e receba o valor antes de a coleta sair.',
   answer: { q: 'Qual empresa de motoboy atende empresas em Campinas e no estado de SP a qualquer hora?', a: 'A Brulezzi Transportes atende empresas em Campinas e em todo o estado de São Paulo, 24 horas por dia, todos os dias, inclusive madrugada e feriado. Opera desde 2018, com mais de 500 empresas atendidas, e envia moto, pickup, van, HR ou Iveco. O valor é confirmado pelo WhatsApp (19) 99244-5953 antes de a coleta sair.' },
@@ -395,10 +431,12 @@ const home = {
     { h: 'Material de laboratório ou clínica', p: 'Carga especial, refrigerada ou biológica passa por avaliação específica antes de qualquer valor ou prazo.' },
     { h: 'Volume maior que uma moto', p: 'Caixas, equipamentos ou pedidos maiores pedem utilitário, com ou sem ajudante.' }
   ],
-  local: '<h2>Há quanto tempo a Brulezzi atende empresas em Campinas?</h2><p>A Brulezzi Transportes atende empresas em Campinas desde 2018 e já passou de 500 empresas atendidas. Documento, peça, malote e caixa saem de moto, pickup, van, HR ou Iveco, conforme o peso e as medidas da carga. Por trás de cada pedido há uma rede de mais de 5.000 profissionais parceiros cadastrados e espalhados pelo Brasil inteiro. Em Campinas e região a coleta é mais ágil; fora dela, o prazo é combinado caso a caso. Para coleta que não espera, veja o <a href="/motoboy-24h/">motoboy urgente</a>. Para caixas e lotes, o <a href="/veiculo-utilitario/">utilitário</a>.</p><p>Quem entrega toda semana pode fechar o <a href="/motoboy-para-empresas/">contrato mensal</a>, com uma nota fiscal por mês. Fora de Campinas, atendemos Indaiatuba, Jundiaí, Hortolândia, Paulínia, Rio Claro e São Paulo. Quer entender como o valor é formado? Leia <a href="/blog/quanto-custa-motoboy-campinas/">quanto custa um motoboy em Campinas</a>.</p>',
+  local: '<h2>Há quanto tempo a Brulezzi atende empresas em Campinas?</h2><p>A Brulezzi Transportes atende empresas em Campinas desde 2018 e já passou de 500 empresas atendidas. Documento, peça, malote e caixa saem de moto, pickup, van, HR ou Iveco, conforme o peso e as medidas da carga. Por trás de cada pedido há uma rede de mais de 5.000 profissionais parceiros cadastrados e espalhados pelo Brasil inteiro. Em Campinas e região a coleta é mais ágil; fora dela, o prazo é combinado caso a caso. Para coleta que não espera, veja o <a href="/motoboy-24h/">motoboy urgente</a>. Para caixas e lotes, o <a href="/veiculo-utilitario/">utilitário</a>.</p><p>Quem entrega toda semana pode fechar o <a href="/motoboy-para-empresas/">contrato mensal</a>, com uma nota fiscal por mês. Quer entender como o valor é formado? Leia <a href="/blog/quanto-custa-motoboy-campinas/">quanto custa um motoboy em Campinas</a>.</p><h2>Em quais bairros e regiões de Campinas a Brulezzi coleta?</h2><p>As coletas saem de empresas em toda a cidade: Centro, Cambuí, Taquaral, Castelo, Barão Geraldo, Sousas, Campo Grande, Ouro Verde, o Distrito Industrial de Campinas, o Techno Park e a região do Aeroporto de Viracopos. As rotas usam a Anhanguera, a Bandeirantes, a Dom Pedro I e a Santos Dumont (SP-75). A previsão de chegada à coleta em Campinas é de 15 a 30 minutos, confirmada caso a caso.</p><p>Na região de Campinas, há página própria para <a href="/motoboy-indaiatuba/">motoboy em Indaiatuba</a>, <a href="/motoboy-sumare/">Sumaré</a>, <a href="/motoboy-hortolandia/">Hortolândia</a>, <a href="/motoboy-paulinia/">Paulínia</a>, <a href="/motoboy-valinhos/">Valinhos</a> e <a href="/motoboy-vinhedo/">Vinhedo</a>. Mais longe, a mesma equipe atende <a href="/motoboy-jundiai/">Jundiaí</a>, <a href="/motoboy-sao-paulo/">São Paulo</a>, <a href="/motoboy-guarulhos/">Guarulhos</a>, <a href="/motoboy-rio-claro/">Rio Claro</a> e <a href="/motoboy-santos/">Santos</a>.</p>',
   faqs: [
     { q: 'Vocês têm motoboy em Campinas 24 horas?', a: 'Sim. Recebemos pedidos 24 horas, todos os dias, inclusive de madrugada e em feriados. O assistente automático do WhatsApp responde a qualquer hora, e a equipe confirma valor e coleta com você antes de ela sair.' },
     { q: 'Como contratar uma empresa de motoboy em Campinas?', a: 'Clique em Cotar no WhatsApp. O assistente pergunta carga, peso, endereços e horário, e a equipe confere a rota e envia o valor antes da coleta. Pedido avulso não exige contrato.' },
+    { q: 'Em quais bairros de Campinas vocês coletam?', a: 'Em toda a cidade: Centro, Cambuí, Taquaral, Castelo, Barão Geraldo, Sousas, Campo Grande, Ouro Verde, Distrito Industrial de Campinas, Techno Park e região de Viracopos. Informe o endereço com número pelo WhatsApp, e a equipe confirma rota, valor e previsão antes de a coleta sair.' },
+    { q: 'Moto boy ou motoboy em Campinas: é o mesmo serviço?', a: 'É. Moto boy, motoboy e motofrete são nomes do mesmo serviço: a entrega rápida de moto. A Brulezzi Transportes faz esse serviço para empresas em Campinas e em todo o estado de São Paulo, 24 horas por dia, com valor confirmado pelo WhatsApp antes da coleta.' },
     { q: 'Como é calculado o valor da entrega?', a: 'O valor depende de distância, veículo, paradas, espera, retorno, pedágio e horário. A equipe confere a rota e envia o valor pelo WhatsApp antes da coleta.' },
     { q: 'Quando preciso de pickup, van, HR ou Iveco em vez de moto?', a: 'Peso e medidas definem o veículo. Documento e volume pequeno vão de moto. Caixas, lotes e equipamentos pedem pickup, van, HR ou Iveco, e a equipe indica a opção que cabe na sua carga.' },
     { q: 'Vocês atendem fora de Campinas e do estado de São Paulo?', a: 'Sim. A Brulezzi tem mais de 5.000 profissionais parceiros cadastrados e espalhados pelo Brasil inteiro. Em Campinas e região a coleta é mais ágil; fora dela, a equipe combina o prazo caso a caso e confirma valor e previsão antes da coleta.' },

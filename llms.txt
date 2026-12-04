@@ -15,14 +15,14 @@ Dados da empresa: Brulezzi Transportes, CNPJ 40.767.846/0001-76, Avenida Andrade
 
 ## Cidades atendidas com página própria
 
-- [Campinas](https://motoboycampinas24h.com/motoboy-24h/)
-- [São Paulo](https://motoboycampinas24h.com/motoboy-sao-paulo/)
+- [Campinas](https://motoboycampinas24h.com/): Centro, Cambuí, Taquaral, Castelo, Barão Geraldo, Sousas, Campo Grande, Ouro Verde, Distrito Industrial, Techno Park e região de Viracopos.
+- [São Paulo](https://motoboycampinas24h.com/motoboy-sao-paulo/): Centro, Brás, Bom Retiro, Avenida Paulista, Zona Leste, ABC, Cotia, Osasco e Barueri.
 - [Guarulhos](https://motoboycampinas24h.com/motoboy-guarulhos/)
 - [Hortolândia](https://motoboycampinas24h.com/motoboy-hortolandia/)
 - [Paulínia](https://motoboycampinas24h.com/motoboy-paulinia/)
 - [Rio Claro](https://motoboycampinas24h.com/motoboy-rio-claro/)
 - [Jundiaí](https://motoboycampinas24h.com/motoboy-jundiai/)
-- [Indaiatuba](https://motoboycampinas24h.com/motoboy-indaiatuba/)
+- [Indaiatuba](https://motoboycampinas24h.com/motoboy-indaiatuba/): distritos industriais, Centro e bairros, com rotas para Campinas, Viracopos, Salto, Itu e São Paulo.
 - [Santos](https://motoboycampinas24h.com/motoboy-santos/)
 - [Sumaré](https://motoboycampinas24h.com/motoboy-sumare/)
 - [Valinhos](https://motoboycampinas24h.com/motoboy-valinhos/)
