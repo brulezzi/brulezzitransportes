@@ -71,7 +71,7 @@ function localExtra(c, all) {
 const cities = [
   {
     slug: 'motoboy-sao-paulo', cidade: 'São Paulo', img: IMG.avenida,
-    title: 'Motoboy em São Paulo 24h para Empresas e Entregas Rápidas',
+    title: 'Motoboy em São Paulo 24h para Empresas e Entrega Expressa',
     description: 'Motoboy em São Paulo para empresas, 24h. Quem coleta já está na capital e costuma chegar em 15 a 40 min. De moto a Iveco, com valor antes e nota fiscal.',
     h1: 'Motoboy para empresas em São Paulo',
     lead: 'Documento, peça e malote entre empresas de São Paulo, 24 horas. Quem coleta é um motoboy parceiro que já está na capital. Quando a carga não cabe na moto, vai de utilitário.',
