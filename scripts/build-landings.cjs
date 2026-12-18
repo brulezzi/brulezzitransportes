@@ -126,7 +126,7 @@ function proof() {
       <div class="numbers"><div class="number"><strong>2018</strong><span>em operação desde 2018</span></div><div class="number"><strong data-count="500" data-prefix="+" data-suffix="">+500</strong><span>empresas atendidas</span></div><div class="number"><strong>24h</strong><span>todos os dias, no estado de São Paulo inteiro</span></div></div>
       <div class="logo-marquee" role="group" aria-label="Clientes atendidos"><div class="logo-track">${LOGOS.map(l => logo(l)).join('')}${LOGOS.map(l => logo(l, true)).join('')}</div></div>
       <p class="logos-cap">Algumas das empresas atendidas pela Brulezzi Transportes.</p>
-      <ul class="checks"><li>Valor confirmado com você antes da coleta.</li><li>Acompanhamos cada entrega e avisamos você em tempo real pelo WhatsApp.</li><li>Comprovante com nome, documento e setor de quem recebeu.</li><li>Desde 2018, nenhuma carga foi perdida ou danificada.</li><li>Nota fiscal emitida para a sua empresa.</li><li>Rede de mais de 5.000 profissionais parceiros cadastrados.</li><li>CNPJ e endereço publicados: 40.767.846/0001-76, Avenida Andrade Neves, 365, Centro, Campinas-SP.</li></ul>
+      <ul class="checks"><li>Valor confirmado por Kauê Brulezzi, dono da empresa, antes da coleta.</li><li>Acompanhamos cada entrega e avisamos você em tempo real pelo WhatsApp.</li><li>Comprovante com nome, documento e setor de quem recebeu.</li><li>Desde 2018, nenhuma carga foi perdida ou danificada.</li><li>Nota fiscal emitida para a sua empresa.</li><li>Rede de mais de 5.000 profissionais parceiros cadastrados.</li><li>CNPJ e endereço publicados: 40.767.846/0001-76, Avenida Andrade Neves, 365, Centro, Campinas-SP.</li></ul>
     </div>
   </section>`;
 }
@@ -345,7 +345,7 @@ ${header(x)}
       <span class="eyebrow">QUEM ESTÁ POR TRÁS</span>
       <h2>Quem está por trás</h2>
       <div class="numbers">${x.facts.map(f => `<div class="number"><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join('')}</div>
-      <ul class="checks"><li>Brulezzi Transportes, CNPJ 40.767.846/0001-76.</li><li>Avenida Andrade Neves, 365, Centro, Campinas-SP.</li><li>Nota fiscal de serviço emitida para a sua empresa.</li><li>Site completo da empresa: ${ext('/', 'motoboycampinas24h.com')}.</li></ul>
+      <ul class="checks"><li>Pedidos confirmados por Kauê Brulezzi, dono da empresa, pelo WhatsApp.</li><li>Brulezzi Transportes, CNPJ 40.767.846/0001-76.</li><li>Avenida Andrade Neves, 365, Centro, Campinas-SP.</li><li>Nota fiscal de serviço emitida para a sua empresa.</li><li>Site completo da empresa: ${ext('/', 'motoboycampinas24h.com')}.</li></ul>
     </div>
   </section>
   <section class="prose-sec" id="cobertura"><div class="wrap"><div class="prose prose-split"><div class="prose-row"><h2>Onde coletamos</h2><div><p>${x.coverage}</p><p>Páginas por cidade no site da Brulezzi: ${x.cities.map(c => ext('/' + c[0] + '/', 'motoboy em ' + c[1])).join(', ')}.</p></div></div></div></div></section>
