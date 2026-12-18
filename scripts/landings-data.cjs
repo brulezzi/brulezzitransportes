@@ -291,7 +291,7 @@ const services = [
     faqs: [
       { q: 'Levam material de laboratório?', a: 'Sim, depois de avaliar os requisitos de cada carga. Atendemos laboratórios, clínicas, centros de diagnóstico e empresas de material cirúrgico e hospitalar, para documentos e material comum. Amostra e exame passam por avaliação antes.' },
       { q: 'Levam amostra biológica?', a: 'Só depois de uma avaliação específica, feita antes de qualquer valor ou prazo. Descreva o material na conversa, sem dados de pacientes, e a equipe diz se a carga pode ser aceita.' },
-      { q: 'Vocês atendem farmácia?', a: 'Não. O foco são clínicas, laboratórios, centros de diagnóstico e empresas de material cirúrgico e hospitalar.' },
+      { q: 'Vocês atendem farmácia?', a: 'Sim, para coletas e entregas da farmácia com outras empresas, em pedido avulso ou contrato mensal. Não fazemos entrega de bairro para os clientes da farmácia nem deixamos motoboy fixo na loja.' },
       { q: 'Como peço a cotação?', a: 'Clique em Cotar no WhatsApp e descreva o tipo de material, os endereços e o horário. A equipe avalia a carga e, se for aceita, envia valor e previsão antes da coleta.' },
       { q: 'Atendem fora do horário comercial?', a: 'Sim. Recebemos pedidos 24 horas, todos os dias. Carga que exige avaliação só tem valor e prazo confirmados depois dela.' },
       { q: 'Posso mandar dados de paciente no WhatsApp?', a: 'Não. Descreva só o tipo de material, os endereços e o horário. A conversa não precisa de nome nem de dado de paciente. A equipe avalia a carga e informa se ela pode ser aceita.' }
