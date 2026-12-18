@@ -58,6 +58,14 @@ const LOCAL = {
   'motoboy-valinhos': { b: 'Capuava, Macuco, Joapiranga, Vila Santana, Dois Córregos e Centro', near: ['motoboy-vinhedo', 'motoboy-jundiai', '/'] },
   'motoboy-vinhedo': { b: 'Capela, Pinheirinho, Marambaia, Distrito Industrial e Centro', near: ['motoboy-valinhos', 'motoboy-jundiai', '/'] }
 };
+// Polos (SP capital e Grande SP, Guarulhos, Santos, ABC): textos em landings-polos.cjs
+const POLOS = require('./landings-polos.cjs');
+Object.assign(LOCAL, POLOS.LOCAL);
+function withPolos(list) {
+  const polos = POLOS.cities.map(({ imgKey, ...c }) => ({ ...c, img: IMG[imgKey] }));
+  const out = list.map(c => polos.find(p => p.slug === c.slug) || c);
+  return [...polos.filter(p => !out.includes(p)), ...out];
+}
 const joinE = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0];
 function localExtra(c, all) {
   const x = LOCAL[c.slug] || {};
@@ -68,33 +76,7 @@ function localExtra(c, all) {
   return out;
 }
 
-const cities = [
-  {
-    slug: 'motoboy-sao-paulo', cidade: 'São Paulo', img: IMG.avenida,
-    title: 'Motoboy em São Paulo 24h para Empresas e Entrega Expressa',
-    description: 'Motoboy em São Paulo para empresas, 24h. Quem coleta já está na capital e costuma chegar em 15 a 40 min. De moto a Iveco, com valor antes e nota fiscal.',
-    h1: 'Motoboy para empresas em São Paulo',
-    lead: 'Documento, peça e malote entre empresas de São Paulo, 24 horas. Quem coleta é um motoboy parceiro que já está na capital. Quando a carga não cabe na moto, vai de utilitário.',
-    extra: { h: 'Rota capital e interior', p: 'Escritório na capital e fábrica em Campinas ou Jundiaí: um fornecedor, um contato e um faturamento para as duas pontas.' },
-    local: '<h2>Quem faz a coleta da Brulezzi em São Paulo?</h2><p>A coleta é feita por um motoboy parceiro que já trabalha na capital. Ninguém sai de Campinas para buscar a sua carga. Por isso a chegada para coletar costuma levar de 15 a 40 minutos, conforme o bairro e o trânsito. De madrugada, ou em endereço muito afastado, o horário é combinado à parte. A sede da Brulezzi fica em Campinas e cuida do pedido, da nota fiscal e do acompanhamento pelo WhatsApp.</p><p>Quando a carga não cabe na moto, a mesma equipe envia Fiorino, pickup, van, HR ou Iveco, conforme peso e medidas.</p><h2>Como uma empresa de motoboy atende a capital e o interior?</h2><p>A ligação com Campinas passa pela Anhanguera ou pela Bandeirantes, e na capital as marginais Tietê e Pinheiros distribuem as rotas. Os motoboys parceiros coletam em empresas da Barra Funda, da Avenida Paulista, da Faria Lima, da região da Berrini e de Congonhas, onde ficam sedes, escritórios de serviço e laboratórios.</p><p>Quem despacha perto do aeroporto vê <a href="/motoboy-guarulhos/">motoboy em Guarulhos</a> e <a href="/despacho-aeroportos/">despacho em aeroportos</a>. Para a rota fixa entre as duas cidades, há o <a href="/motoboy-para-empresas/">contrato mensal</a>.</p>',
-    faq: { q: 'Minha empresa tem operação em São Paulo e em Campinas. Dá para contratar um fornecedor só?', a: 'Sim. A mesma empresa atende as duas regiões, com um único contato e um único faturamento. Você não precisa de um fornecedor para São Paulo e outro para Campinas.' },
-    faq2: { q: 'Quanto tempo o motoboy demora para chegar à coleta em São Paulo?', a: 'Em geral, de 15 a 40 minutos, porque a coleta é feita por motoboy parceiro que já está na capital. O bairro e o trânsito mudam esse tempo, e a equipe confirma a previsão pelo WhatsApp antes de a coleta sair. De madrugada ou em endereço muito afastado, o horário é combinado à parte.' },
-    faqPrice: { q: 'Quanto custa um motoboy em São Paulo?', a: 'O valor depende da distância, do veículo, das paradas, da espera, do retorno e do horário. Uma entrega entre dois bairros vizinhos custa menos que uma travessia da cidade ou uma rota até Campinas. Você manda os endereços pelo WhatsApp e recebe o valor por escrito antes de a coleta sair, com nota fiscal para a empresa.' },
-    answer: { q: 'Qual empresa de motoboy atende empresas em São Paulo 24 horas?', a: 'A Brulezzi Transportes atende empresas da capital 24 horas por dia, com motoboy parceiro que já está em São Paulo. O motoboy costuma chegar à coleta em 15 a 40 minutos, conforme o bairro e o trânsito, e a carga maior vai de Fiorino, pickup, van, HR ou Iveco. O valor é enviado pelo WhatsApp antes da coleta, com nota fiscal para a empresa.' },
-    faqExtra: { q: 'A Brulezzi coleta na Avenida Paulista, na Faria Lima e na Berrini?', a: 'Sim. Os motoboys parceiros coletam em empresas da Barra Funda, da Avenida Paulista, da Faria Lima, da região da Berrini e de Congonhas, onde ficam sedes, escritórios de serviço e laboratórios. Informe o endereço com número, e a equipe confirma rota, valor e previsão antes da coleta. O trânsito muda o tempo até a coleta.' }
-  },
-  {
-    slug: 'motoboy-guarulhos', cidade: 'Guarulhos', img: IMG.aeroportos,
-    title: 'Motoboy em Guarulhos para Empresas | Despacho no GRU',
-    description: 'Empresa de motoboy em Guarulhos: documento de despacho, peça e carga urgente, inclusive perto do GRU. Valor e previsão confirmados antes da coleta.',
-    h1: 'Motoboy para empresas em Guarulhos',
-    lead: 'Documento de despacho, peça e carga urgente entre Guarulhos, a capital e Campinas, inclusive perto do terminal de cargas do GRU.',
-    extra: { h: 'Despacho perto do GRU', p: 'Documento de desembaraço, amostra de produto e carga urgente entre empresa, despachante e terminal de cargas. Área restrita depende de autorização do local.' },
-    local: '<h2>Como é o atendimento da Brulezzi em Guarulhos?</h2><p>Guarulhos fica entre a Rodovia Presidente Dutra e a Fernão Dias, na saída da capital para o Vale do Paraíba e Minas, e abriga o Aeroporto Internacional, com terminal de cargas. Despachantes, importadores, indústrias e transportadoras da cidade têm rotina de documento, amostra de produto e peça com hora marcada.</p><p>Atendemos empresas dentro e fora da região do aeroporto. Sede em Campinas e filial ou cliente em Guarulhos? Você tem um contato e um faturamento para as duas pontas. Veja também <a href="/despacho-aeroportos/">despacho em aeroportos</a>.</p><h2>Quem pede motoboy em Guarulhos?</h2><p>Despachantes e importadores levam documento de desembaraço e nota fiscal até o terminal. Clínicas, laboratórios e empresas de material cirúrgico e hospitalar enviam documentos e material comum pelo <a href="/transporte-cargas-medicas/">transporte de material de laboratório</a>. Amostra e exame passam por avaliação antes. Escritórios e indústrias mandam contrato, malote e peça de reposição, e quem precisa de protocolo usa <a href="/malote-cartorio/">malote e cartório com comprovante</a>. Para volume maior que uma moto, há o <a href="/veiculo-utilitario/">utilitário</a>.</p><p>A empresa está em Cumbica, Bonsucesso, Vila Galvão, no Centro ou em outro bairro? Informe o endereço na conversa e a equipe confirma a coleta, o valor e a previsão antes de a rota sair. Para entregas recorrentes, o <a href="/motoboy-para-empresas/">contrato mensal</a> reúne tudo num faturamento só. A base fica em <a href="/motoboy-24h/">Campinas</a>.</p>',
-    faq: { q: 'Fazem coleta e despacho perto do aeroporto de cargas GRU?', a: 'Sim. Levamos documento de desembaraço aduaneiro, amostra de produto e carga urgente entre empresa, despachante e o terminal de cargas do GRU. A entrada em áreas restritas depende de autorização do local.' },
-    answer: { q: 'Qual empresa de motoboy atende empresas de Guarulhos perto do aeroporto de cargas?', a: 'Perto do terminal de cargas do GRU, a Brulezzi Transportes leva documento de desembaraço, amostra de produto e carga urgente de empresas de Guarulhos para a capital e Campinas, 24 horas por dia. Guarulhos fica entre a Rodovia Presidente Dutra e a Fernão Dias. Área restrita depende de autorização do local, e o valor sai antes da coleta.' },
-    faqExtra: { q: 'Quais empresas de Guarulhos mais pedem motoboy?', a: 'Despachantes e importadores levam documento de desembaraço e nota fiscal até o terminal. Clínicas e laboratórios enviam documentos e material comum, e amostra e exame passam por avaliação antes. Escritórios e indústrias mandam contrato, malote e peça de reposição. Cada pedido recebe o valor pelo WhatsApp antes de a coleta sair.' }
-  },
+const cities = withPolos([
   {
     slug: 'motoboy-hortolandia', cidade: 'Hortolândia', img: IMG.deposito,
     title: 'Motoboy em Hortolândia para Empresas 24h',
@@ -163,19 +145,6 @@ const cities = [
     faqExtra: { q: 'A Brulezzi emite nota fiscal para empresas de Indaiatuba?', a: 'Sim. A Brulezzi emite a nota fiscal para a empresa contratante, também em Indaiatuba. O comprovante de entrega traz nome, documento e setor de quem recebeu, e o contrato mensal é opcional para quem entrega toda semana.' }
   },
   {
-    slug: 'motoboy-santos', cidade: 'Santos', img: IMG.mapa,
-    title: 'Motoboy em Santos para Empresas: Entrega 24h',
-    description: 'Motoboy em Santos para empresas: documentos de despachante, comércio exterior e rota para São Paulo e Campinas. Atendimento 24h; valor antes da coleta.',
-    h1: 'Motoboy para empresas em Santos',
-    lead: 'Documento de despachante, agência marítima e comércio exterior em Santos, com rota para a capital e Campinas, 24 horas por dia.',
-    extra: { h: 'Documentos ligados ao porto', p: 'Despachantes, agências marítimas e comércio exterior. Entrada em terminais depende de autorização e confirmação operacional.' },
-    local: '<h2>Como funciona o serviço de motoboy perto do Porto de Santos?</h2><p>Despachantes, agências marítimas e empresas de comércio exterior trabalham em Santos com papel que tem hora para chegar. Levamos documentos empresariais entre Santos, a capital e Campinas, pelo caminho da Imigrantes e da Bandeirantes.</p><p>A previsão de chegada à coleta em Santos é de 20 a 45 minutos, confirmada caso a caso conforme endereço e trânsito. Quem também despacha por avião vê <a href="/despacho-aeroportos/">despacho em aeroportos</a>. Para rota fixa, o <a href="/motoboy-para-empresas/">contrato mensal</a>.</p>',
-    faq: { q: 'Levam documento de despachante entre Santos, São Paulo e Campinas?', a: 'Sim. Levamos documentos empresariais entre essas cidades. Entrada em terminais do porto depende de autorização e confirmação operacional do local.' },
-    faq2: { q: 'Santos entra na rota de vocês, apesar de ser longe de Campinas?', a: 'Sim. Atendemos Campinas e todo o estado de São Paulo. A equipe confirma rota, valor e previsão por endereço antes da coleta; a chegada à coleta em Santos é prevista em 20 a 45 minutos, confirmada caso a caso.' },
-    answer: { q: 'Qual empresa de motoboy atende empresas de comércio exterior em Santos?', a: 'Despachantes, agências marítimas e empresas de comércio exterior de Santos contam com a Brulezzi Transportes para documentos, 24 horas por dia, todos os dias. A previsão de chegada à coleta é de 20 a 45 minutos, confirmada caso a caso, com rotas para a capital e Campinas pela Imigrantes e pela Bandeirantes. O valor vem antes da coleta.' },
-    faqExtra: { q: 'Uma agência marítima de Santos pode fechar rota recorrente para Campinas?', a: 'Pode. Quem envia documento toda semana combina rota fixa ou sob demanda no contrato mensal, que é opcional. O pedido avulso continua sem contrato. A empresa informa dias, horários e destinos, e a equipe confirma valor e previsão por endereço antes de a coleta sair.' }
-  },
-  {
     slug: 'motoboy-sumare', cidade: 'Sumaré', img: IMG.frota,
     title: 'Motoboy em Sumaré: Empresa de Entrega 24h',
     description: 'Empresa de motoboy em Sumaré: peças, documentos e malotes para empresas, com rota para Campinas e Hortolândia. 24h; valor antes da coleta.',
@@ -214,7 +183,7 @@ const cities = [
     answer: { q: 'Qual empresa de motoboy atende empresas em Vinhedo?', a: 'Empresas de Vinhedo pedem motoboy à Brulezzi Transportes a qualquer hora, todos os dias, para documento e peça entre Vinhedo, Valinhos, Campinas e Jundiaí. Muitas ficam ao lado da Anhanguera, o que facilita a coleta. Moto ou utilitário saem conforme o peso, e o valor é confirmado antes da coleta.' },
     faqExtra: { q: 'Dá para pedir uma coleta de Vinhedo para a capital?', a: 'Dá. Vinhedo fica na Anhanguera, entre Valinhos e Jundiaí, com acesso à Bandeirantes. A Brulezzi atende todo o estado de São Paulo, e a equipe confirma rota, valor e previsão por endereço antes de a coleta sair.' }
   }
-].map((c, i, all) => ({
+]).map((c, i, all) => ({
   path: '/' + c.slug + '/',
   code: 'site-cidade-' + c.slug.replace('motoboy-', ''),
   waText: `Olá! Quero cotar um motoboy para minha empresa em ${c.cidade}.`,

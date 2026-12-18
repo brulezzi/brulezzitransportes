@@ -30,7 +30,7 @@ test('no form or quiz is left on the site', () => {
 
 test('landings put the WhatsApp button in the opening screen and in the mobile bar', () => {
   const landings = routes.filter(r => r === '/' || /^\/(motoboy-|veiculo-|transporte-|malote-|despacho-)/.test(r));
-  assert.equal(landings.length, 18);
+  assert.equal(landings.length, 22);
   for (const route of landings) {
     const html = fs.readFileSync(fileOf(route), 'utf8');
     const hero = html.slice(html.indexOf('<main'), html.indexOf('id="como-funciona"'));
