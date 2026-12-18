@@ -98,22 +98,21 @@ function cases(p) {
 
 // Guia de escolha de veículo (moto e utilitário), igual em todas as landings.
 const VEHICLES = [
-  ['Moto', 'Documento, envelope, malote, peça pequena, amostra e caixa pequena.'],
-  ['Fiorino', 'Caixas e volumes que não cabem na moto.'],
-  ['Pickup', 'Equipamento, peça grande e carga que vai melhor em caçamba.'],
-  ['Van', 'Lote com muitas caixas ou carga que precisa ir fechada.'],
-  ['HR', 'Carga média, como estoque, mercadoria em lote e equipamentos.'],
-  ['Iveco', 'Volume grande e pesado, no dia a dia.'],
-  ['Caminhão', 'Carga maior que um Iveco, só com frete combinado e agendado.']
+  ['Moto', 'Moto', 'Documento, envelope, malote, amostra e peça ou caixa pequena.'],
+  ['Utilitário', 'Fiorino', 'Caixas e volumes que não cabem na moto.'],
+  ['Utilitário', 'Pickup', 'Equipamento e peça grande que vão melhor em caçamba.'],
+  ['Utilitário', 'Van', 'Lote com muitas caixas ou carga que precisa ir fechada.'],
+  ['Utilitário', 'HR', 'Estoque, mercadoria em lote e equipamentos.'],
+  ['Utilitário', 'Iveco', 'Volume grande e pesado, até 2.000 kg.'],
+  ['Agendado', 'Caminhão', 'Carga maior que um Iveco, com frete combinado e agendado.']
 ];
 function vehicles() {
-  const rows = VEHICLES.map(([v, d]) => `<tr><th scope="row">${v}</th><td>${d}</td></tr>`).join('');
+  const cards = VEHICLES.map(([t, v, d]) => `<article class="veh-card reveal"><span class="veh-tag">${t}</span><h3>${v}</h3><p>${d}</p></article>`).join('');
   return `<section class="section section-paper2" id="veiculos">
     <div class="wrap">
       <span class="eyebrow">MOTO OU UTILITÁRIO</span>
       <h2>Qual veículo leva a sua carga</h2>
-      <table class="veh-table"><thead><tr><th scope="col">Veículo</th><th scope="col">Quando usar</th></tr></thead><tbody>${rows}</tbody></table>
-      <p class="veh-note">Na dúvida, mande o peso e as medidas pelo WhatsApp. A equipe indica o veículo certo e passa o valor antes da coleta.</p>
+      <div class="veh-grid">${cards}<article class="veh-card veh-help reveal"><span class="veh-tag">Na dúvida</span><h3>A equipe indica</h3><p>Mande o peso e as medidas pelo WhatsApp. O veículo e o valor vêm antes da coleta.</p></article></div>
     </div>
   </section>`;
 }

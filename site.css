@@ -291,8 +291,12 @@ body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{anim
 .split-faq .faq-list{margin-top:0}
 .split-faq h2{font-size:clamp(2.2rem,3.6vw,3.6rem)}
 }
-.veh-table{width:100%;border-collapse:collapse;margin-top:2rem;font-size:1rem}
-.veh-table th,.veh-table td{text-align:left;padding:.85rem .75rem;border-bottom:1px solid var(--paper-border,var(--border));vertical-align:top}
-.veh-table thead th{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-.veh-table tbody th{white-space:nowrap;font-weight:700;width:7.5rem}
-.veh-note{margin-top:1.25rem;max-width:60ch}
+.veh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.5rem}
+.veh-card{display:flex;flex-direction:column;gap:.6rem;padding:1.5rem;border:1px solid var(--paper-border,var(--border));border-radius:1.2rem;background:rgba(255,255,255,.55)}
+.veh-card h3{font:800 1.7rem/1 var(--display);text-transform:uppercase;margin:0}
+.veh-card p{margin:0;font-size:.98rem;line-height:1.5}
+.veh-tag{font:600 .7rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:oklch(.5 .12 65)}
+.veh-help{background:var(--primary);border-color:transparent}
+.veh-help .veh-tag{color:inherit;opacity:.75}
+@media(max-width:1000px){.veh-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.veh-grid{gap:.6rem}.veh-card{padding:1rem;gap:.4rem}.veh-card h3{font-size:1.3rem}.veh-card p{font-size:.88rem}}
