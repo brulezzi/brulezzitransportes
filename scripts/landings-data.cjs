@@ -71,7 +71,7 @@ function localExtra(c, all) {
 const cities = [
   {
     slug: 'motoboy-sao-paulo', cidade: 'São Paulo', img: IMG.avenida,
-    title: 'Motoboy em São Paulo 24h para Empresas | Brulezzi',
+    title: 'Motoboy em São Paulo 24h para Empresas e Entregas Rápidas',
     description: 'Motoboy em São Paulo para empresas, 24h. Quem coleta já está na capital e costuma chegar em 15 a 40 min. De moto a Iveco, com valor antes e nota fiscal.',
     h1: 'Motoboy para empresas em São Paulo',
     lead: 'Documento, peça e malote entre empresas de São Paulo, 24 horas. Quem coleta é um motoboy parceiro que já está na capital. Quando a carga não cabe na moto, vai de utilitário.',
@@ -136,7 +136,7 @@ const cities = [
   },
   {
     slug: 'motoboy-jundiai', cidade: 'Jundiaí', img: IMG.deposito,
-    title: 'Motoboy em Jundiaí 24h para Empresas | Brulezzi Transportes',
+    title: 'Motoboy em Jundiaí 24h para Empresas e Entregas Rápidas',
     description: 'Motoboy em Jundiaí para empresas, 24h: entregas rápidas, coleta programada e rota para Campinas e São Paulo, de moto ou utilitário. Valor antes da coleta.',
     h1: 'Motoboy para empresas em Jundiaí',
     lead: 'Entregas rápidas em Jundiaí para empresas, com coleta programada e rota recorrente para Campinas e a capital, de moto ou utilitário.',
@@ -150,7 +150,7 @@ const cities = [
   },
   {
     slug: 'motoboy-indaiatuba', cidade: 'Indaiatuba', img: IMG.frota,
-    title: 'Motoboy em Indaiatuba 24h para Empresas | Brulezzi',
+    title: 'Motoboy em Indaiatuba 24h para Empresas e Entregas Rápidas',
     description: 'Motoboy em Indaiatuba para empresas, 24h: entregas rápidas de documento, peça e malote para Campinas e Viracopos. Valor antes da coleta, com nota fiscal.',
     h1: 'Motoboy em Indaiatuba para empresas',
     lead: 'Entregas rápidas em Indaiatuba para empresas: documento, peça e malote, com rotas para Campinas, Viracopos e São Paulo, 24 horas por dia.',
