@@ -5,7 +5,7 @@ const { home, services, cities, content } = require('./landings-data.cjs');
 
 const root = path.join(__dirname, '..');
 const SITE = 'https://motoboycampinas24h.com';
-const V = '20261204-layout';
+const V = '20261218-claro';
 const PHONE = '5519992445953';
 const ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -15,8 +15,8 @@ const btn = (p, cls, id, label = 'Cotar no WhatsApp') => `<a class="btn ${cls}" 
 const SERVICE_LINKS = [['/motoboy-24h/', 'Motoboy urgente'], ['/veiculo-utilitario/', 'Utilitário'], ['/transporte-cargas-medicas/', 'Laboratório e clínica'], ['/malote-cartorio/', 'Malote e cartório'], ['/despacho-aeroportos/', 'Despacho em aeroportos'], ['/motoboy-para-empresas/', 'Contrato mensal']];
 const CITY_LINKS = [['/', 'Campinas'], ...cities.map(c => [c.path, c.areaServed[0]])];
 const LOGOS = [['kazulo.png', 'Kazulo', 222, 74], ['Ecoboxes.png', 'Ecoboxes', 350, 67], ['inbone.jpg', 'Inbone', 150, 150], ['airpro.png', 'Airpro', 260, 54], ['altecs.png', 'Altecs', 222, 74], ['bravo-montagens.png', 'Bravo Montagens', 260, 87], ['greycom.png', 'Greycom', 282, 89], ['indelbrom.png', 'Indelbrom', 299, 270], ['ineck.png', 'Ineck', 222, 78], ['lato.jpg', 'Lato', 150, 150], ['mayara-bozzato.avif', 'Mayara Bozzato', 410, 44], ['qualytec.png', 'Qualytec', 545, 159], ['techtools.png', 'Techtools', 350, 150], ['traumaserv.avif', 'Traumaserv', 290, 55], ['traumec.png', 'Traumec', 268, 62]];
-const AREAS = ['Campinas', 'Americana', 'Rio Claro', 'Jundiaí', 'São Paulo', 'Guarulhos', 'Sumaré', 'Hortolândia', 'Paulínia', 'Valinhos', 'Vinhedo', 'Indaiatuba', 'Jaguariúna', 'Limeira', 'Itupeva', 'Louveira', 'Piracicaba', 'São Carlos', 'Santos', 'Cajamar', 'Monte Mor', 'Nova Odessa'];
-const TODAY_BR = '04/12/2026'; // atualizar a cada publicação de conteúdo
+const AREAS = ['Campinas', 'Americana', 'Rio Claro', 'Jundiaí', 'São Paulo', 'Guarulhos', 'Sumaré', 'Hortolândia', 'Paulínia', 'Valinhos', 'Vinhedo', 'Indaiatuba', 'Jaguariúna', 'Limeira', 'Itupeva', 'Louveira', 'Piracicaba', 'São Carlos', 'Santos', 'Cajamar', 'Monte Mor', 'Nova Odessa', 'Barueri', 'Osasco', 'Santo André', 'São Bernardo do Campo'];
+const TODAY_BR = '18/12/2026'; // atualizar a cada publicação de conteúdo
 const MAPS_URL = 'https://share.google/IIk60kbvGERC0gdDN';
 const REVIEW_URL = 'https://g.page/r/CQULWsrKXCCKEBM/review';
 const BUSINESS = { '@type': 'LocalBusiness', '@id': SITE + '/#empresa', name: 'Brulezzi Transportes', hasMap: MAPS_URL, sameAs: [MAPS_URL], image: SITE + '/assets/logo.jpg', address: { '@type': 'PostalAddress', streetAddress: 'Avenida Andrade Neves, 365 - Centro', addressLocality: 'Campinas', addressRegion: 'SP', addressCountry: 'BR' }, telephone: '+5519992445953', email: 'brulezzitransportes00@gmail.com', url: SITE + '/', areaServed: [{ '@type': 'State', name: 'São Paulo' }, ...AREAS], openingHours: 'Mo-Su 00:00-23:59' };
@@ -80,7 +80,7 @@ function how(p) {
         <span class="dash-line"></span>
         <div style="margin-top:2rem">${btn(p, 'btn-gold', 'passos_whatsapp')}</div>
       </div>
-      <ol class="how-list reveal"><li><span class="how-n">01</span><div><h3>Chame no WhatsApp</h3><p>${p.home ? 'O botão abre a conversa com a mensagem pronta.' : 'O botão abre a conversa já com o serviço desta página.'} Atendemos a qualquer hora.</p></div></li><li><span class="how-n">02</span><div><h3>Responda o que o assistente pergunta</h3><p>Um assistente automático pede carga, peso, endereços com número e horário.</p></div></li><li><span class="how-n">03</span><div><h3>Receba o valor antes da coleta</h3><p>A equipe confere a rota e envia o valor. Você aprova, a coleta sai e, na entrega, fica o registro de quem recebeu.</p></div></li></ol>
+      <ol class="how-list reveal"><li><span class="how-n">01</span><div><h3>Chame no WhatsApp</h3><p>${p.home ? 'O botão abre a conversa com a mensagem pronta.' : 'O botão abre a conversa já com o serviço desta página.'} O pedido entra a qualquer hora; de madrugada, o horário da coleta é combinado.</p></div></li><li><span class="how-n">02</span><div><h3>Responda o que o assistente pergunta</h3><p>Um assistente automático pede carga, peso, endereços com número e horário.</p></div></li><li><span class="how-n">03</span><div><h3>Receba o valor antes da coleta</h3><p>A equipe confere a rota e envia o valor. Você aprova, a coleta sai e, na entrega, fica o registro de quem recebeu.</p></div></li></ol>
     </div>
   </section>`;
 }
@@ -127,7 +127,7 @@ function proof() {
       <div class="numbers"><div class="number"><strong>2018</strong><span>em operação desde 2018</span></div><div class="number"><strong data-count="500" data-prefix="+" data-suffix="">+500</strong><span>empresas atendidas</span></div><div class="number"><strong>24h</strong><span>todos os dias, no estado de São Paulo inteiro</span></div></div>
       <div class="logo-marquee" role="group" aria-label="Clientes atendidos"><div class="logo-track">${LOGOS.map(l => logo(l)).join('')}${LOGOS.map(l => logo(l, true)).join('')}</div></div>
       <p class="logos-cap">Algumas das empresas atendidas pela Brulezzi Transportes.</p>
-      <ul class="checks"><li>Valor confirmado com você antes de a coleta sair.</li><li>Comprovante com nome, documento e setor de quem recebeu.</li><li>Nota fiscal emitida para a sua empresa.</li><li>Rede de mais de 5.000 profissionais parceiros cadastrados.</li><li>CNPJ e endereço publicados: 40.767.846/0001-76, Avenida Andrade Neves, 365, Centro, Campinas-SP.</li></ul>
+      <ul class="checks"><li>Valor confirmado com você antes da coleta.</li><li>Comprovante com nome, documento e setor de quem recebeu.</li><li>Nota fiscal emitida para a sua empresa.</li><li>Rede de mais de 5.000 profissionais parceiros cadastrados.</li><li>CNPJ e endereço publicados: 40.767.846/0001-76, Avenida Andrade Neves, 365, Centro, Campinas-SP.</li></ul>
     </div>
   </section>`;
 }
@@ -189,7 +189,7 @@ function heroSection(p) {
       <p class="hero-lead">${p.lead}</p>
       ${cta}
       ${STATS}
-      <p class="fine">Atendimento exclusivo para empresas. Valor e previsão confirmados com você antes de a coleta sair.</p>
+      <p class="fine">Atendimento exclusivo para empresas. Valor e previsão confirmados com você antes da coleta.</p>
     </div>
   </section>`;
   return `<section class="page-hero">

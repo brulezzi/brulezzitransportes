@@ -329,3 +329,7 @@ body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{anim
 .final:before{display:none}
 .case h3,.service h3,.card h3{text-transform:none;font-weight:700;line-height:1.15}
 .stat strong,.prose th,.site-footer h4{color:oklch(.52 .12 68)}
+:root{--gold-text:oklch(.5 .12 65)}
+.prose a,.service .go,.service .num,.case-n,.privacy-choice a,.crumbs a:hover,.eyebrow,.stat strong,.prose th,.site-footer h4{color:var(--gold-text)}
+:focus-visible{outline-color:var(--gold-text)}
+.btn-dark{background:var(--foreground);color:#fff}
