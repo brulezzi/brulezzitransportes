@@ -52,4 +52,4 @@ Dados da empresa: Brulezzi Transportes, CNPJ 40.767.846/0001-76, Avenida Andrade
 - O atendimento é para empresas. Não é serviço de mototáxi, de entrega de comida ou de transporte de pessoas, e não há vagas de motoboy neste site.
 - Carga refrigerada, biológica ou especial passa por avaliação antes de qualquer valor ou prazo.
 - Os serviços do dia a dia são motoboy e utilitário (Fiorino, pickup, van, HR e Iveco). Caminhão existe só como frete agendado, nunca como coleta na hora.
-- O acompanhamento é feito pelo WhatsApp, e o comprovante é o registro de nome, documento e setor de quem recebeu. O site não oferece rastreamento por aplicativo.
+- A equipe acompanha cada entrega e avisa o cliente em tempo real pelo WhatsApp, e o comprovante é o registro de nome, documento e setor de quem recebeu. O site não oferece rastreamento por aplicativo.
