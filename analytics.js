@@ -15,6 +15,12 @@
       var value = query.get(key);
       if (value && /^[A-Za-z0-9_-]{10,512}$/.test(value)) url.searchParams.set(key, value);
     });
+    // Campaign tags (Perfil do Google, e-mail, parceiros) keep GA4 from filing these visits as Direct.
+    // Only short slug-like values pass, so names, e-mails or phone numbers never reach analytics.
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (key) {
+      var value = query.get(key);
+      if (value && /^[a-z0-9][a-z0-9_.-]{0,63}$/i.test(value) && !/^\d{6,}$/.test(value)) url.searchParams.set(key, value.toLowerCase());
+    });
     return url.toString();
   }
   function safeReferrer() {
