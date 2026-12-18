@@ -155,14 +155,14 @@ function homeExtras() {
   return `<section class="section section-card" id="servicos">
     <div class="wrap">
       <span class="eyebrow">SERVIÇOS</span>
-      <h2>Serviços para empresas</h2>
+      <h2>Serviço de motoboy e utilitário para empresas</h2>
       <div class="services">${SERVICE_LINKS.map(([href, label], i) => `<a class="service reveal" href="${href}"><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${label}</h3><p>${desc[href]}</p><span class="go">Ver ${label.toLowerCase()} →</span></a>`).join('')}</div>
     </div>
   </section>
   <section class="section" id="cobertura">
     <div class="wrap">
       <span class="eyebrow">COBERTURA</span>
-      <h2>Cidades com página própria</h2>
+      <h2>Motoboy em outras cidades de SP</h2>
       <p class="section-lead">Atendemos o estado de São Paulo inteiro. Estas cidades têm página própria:</p>
       <div class="cities">${CITY_LINKS.map(([href, label]) => href === '/' ? `<span>${label}</span>` : `<a href="${href}">Motoboy em ${label}</a>`).join('')}<span>Estado de SP inteiro</span></div>
     </div>
