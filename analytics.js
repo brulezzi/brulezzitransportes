@@ -19,7 +19,7 @@
     // Only short slug-like values pass, so names, e-mails or phone numbers never reach analytics.
     ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (key) {
       var value = query.get(key);
-      if (value && /^[a-z0-9][a-z0-9_.-]{0,63}$/i.test(value) && !/^\d{6,}$/.test(value)) url.searchParams.set(key, value.toLowerCase());
+      if (value && /^[a-z0-9][a-z0-9_.-]{0,63}$/i.test(value) && (value.match(/\d/g) || []).length < 8) url.searchParams.set(key, value.toLowerCase());
     });
     return url.toString();
   }
