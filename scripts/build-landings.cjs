@@ -33,7 +33,7 @@ function header(p) {
 function finalCta(p, title = 'Tem uma coleta para hoje?') {
   return `<section class="final" id="contato">
   <div class="wrap final-inner">
-    <div><h2>${title}</h2><p>Mesmo tempo de resposta, em qualquer horário e lugar. Chame no WhatsApp: a equipe confere a rota e envia o valor antes de a coleta sair.</p></div>
+    <div><h2>${title}</h2><p>Pedido 24 horas, todos os dias. Chame no WhatsApp: a equipe confere a rota, indica moto ou utilitário e envia o valor antes da coleta.</p></div>
     ${btn(p, 'btn-dark', 'final_whatsapp')}
   </div>
 </section>`;
@@ -45,7 +45,7 @@ function footer() {
   <div class="wrap footer-grid footer-grid-lp">
     <div>
       <a class="brand" href="/" aria-label="Brulezzi Transportes"><span class="brand-mark">B|T</span><span class="brand-text"><b>Brulezzi</b><small>Transportes · desde 2018</small></span></a>
-      <p class="foot-lead">Motoboy, pickup, van, HR e Iveco para empresas de Campinas, Santos, São Paulo e todo o estado, desde 2018. Atendimento 24h, todos os dias.</p>
+      <p class="foot-lead">Motoboy e utilitário (Fiorino, pickup, van, HR e Iveco) para empresas de Campinas e de todo o estado de São Paulo, desde 2018. Pedidos 24 horas, todos os dias.</p>
       <p class="muted" style="font-size:.9rem;margin-top:1rem">CNPJ 40.767.846/0001-76<br>Avenida Andrade Neves, 365, Centro, Campinas-SP<br><a href="mailto:brulezzitransportes00@gmail.com">brulezzitransportes00@gmail.com</a><br><a href="${MAPS_URL}" target="_blank" rel="noopener noreferrer">Ver no Google Maps</a> · <a href="${REVIEW_URL}" target="_blank" rel="noopener noreferrer">Avaliar no Google</a></p>
     </div>
     <div><h4>Serviços</h4>${links(SERVICE_LINKS)}</div>
@@ -92,6 +92,28 @@ function cases(p) {
       <span class="eyebrow">O QUE LEVAMOS</span>
       <h2>${p.casesTitle}</h2>
       <div class="cases">${items}</div>
+    </div>
+  </section>`;
+}
+
+// Guia de escolha de veículo (moto e utilitário), igual em todas as landings.
+const VEHICLES = [
+  ['Moto', 'Documento, envelope, malote, peça pequena, amostra e caixa pequena.'],
+  ['Fiorino', 'Caixas e volumes que não cabem na moto.'],
+  ['Pickup', 'Equipamento, peça grande e carga que vai melhor em caçamba.'],
+  ['Van', 'Lote com muitas caixas ou carga que precisa ir fechada.'],
+  ['HR', 'Carga média, como estoque, mercadoria em lote e equipamentos.'],
+  ['Iveco', 'Volume grande e pesado, no dia a dia.'],
+  ['Caminhão', 'Carga maior que um Iveco, só com frete combinado e agendado.']
+];
+function vehicles() {
+  const rows = VEHICLES.map(([v, d]) => `<tr><th scope="row">${v}</th><td>${d}</td></tr>`).join('');
+  return `<section class="section section-paper2" id="veiculos">
+    <div class="wrap">
+      <span class="eyebrow">MOTO OU UTILITÁRIO</span>
+      <h2>Qual veículo para a sua carga?</h2>
+      <table class="veh-table"><thead><tr><th scope="col">Veículo</th><th scope="col">Quando usar</th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="veh-note">Na dúvida, mande o peso e as medidas pelo WhatsApp. A equipe indica o veículo certo e passa o valor antes da coleta.</p>
     </div>
   </section>`;
 }
@@ -220,6 +242,7 @@ ${header(p)}
   ${answerSection(p)}
   ${how(p)}
   ${cases(p)}
+  ${vehicles()}
   ${proof()}
   ${p.home ? (p.local ? prose(p.local) : '') + homeExtras() : prose(p.local)}
   ${faq(p)}
