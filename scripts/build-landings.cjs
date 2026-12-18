@@ -111,7 +111,7 @@ function vehicles() {
   return `<section class="section section-paper2" id="veiculos">
     <div class="wrap">
       <span class="eyebrow">MOTO OU UTILITÁRIO</span>
-      <h2>Qual veículo para a sua carga?</h2>
+      <h2>Qual veículo leva a sua carga</h2>
       <table class="veh-table"><thead><tr><th scope="col">Veículo</th><th scope="col">Quando usar</th></tr></thead><tbody>${rows}</tbody></table>
       <p class="veh-note">Na dúvida, mande o peso e as medidas pelo WhatsApp. A equipe indica o veículo certo e passa o valor antes da coleta.</p>
     </div>
@@ -123,11 +123,11 @@ function proof() {
   return `<section class="section section-paper2" id="prova">
     <div class="wrap">
       <span class="eyebrow">QUEM CONFIA NA BRULEZZI</span>
-      <h2>Quais empresas já entregam com a Brulezzi?</h2>
+      <h2>Algumas empresas que atendemos</h2>
       <div class="numbers"><div class="number"><strong>2018</strong><span>em operação desde 2018</span></div><div class="number"><strong data-count="500" data-prefix="+" data-suffix="">+500</strong><span>empresas atendidas</span></div><div class="number"><strong>24h</strong><span>todos os dias, no estado de São Paulo inteiro</span></div></div>
       <div class="logo-marquee" role="group" aria-label="Clientes atendidos"><div class="logo-track">${LOGOS.map(l => logo(l)).join('')}${LOGOS.map(l => logo(l, true)).join('')}</div></div>
       <p class="logos-cap">Algumas das empresas atendidas pela Brulezzi Transportes.</p>
-      <ul class="checks"><li>Valor confirmado com você antes da coleta.</li><li>Comprovante com nome, documento e setor de quem recebeu.</li><li>Nota fiscal emitida para a sua empresa.</li><li>Rede de mais de 5.000 profissionais parceiros cadastrados.</li><li>CNPJ e endereço publicados: 40.767.846/0001-76, Avenida Andrade Neves, 365, Centro, Campinas-SP.</li></ul>
+      <ul class="checks"><li>Valor confirmado com você antes da coleta.</li><li>Comprovante com nome, documento e setor de quem recebeu.</li><li>Desde 2018, nenhuma carga foi perdida ou danificada.</li><li>Nota fiscal emitida para a sua empresa.</li><li>Rede de mais de 5.000 profissionais parceiros cadastrados.</li><li>CNPJ e endereço publicados: 40.767.846/0001-76, Avenida Andrade Neves, 365, Centro, Campinas-SP.</li></ul>
     </div>
   </section>`;
 }
@@ -145,7 +145,7 @@ function faq(p) {
   return `<section class="section section-paper" id="faq">
     <div class="wrap split split-faq">
       <div class="split-head"><span class="eyebrow">PERGUNTAS FREQUENTES</span>
-      <h2>${p.faqTitle || 'Quais as dúvidas mais comuns antes de pedir?'}</h2></div>
+      <h2>${p.faqTitle || 'Dúvidas antes de pedir'}</h2></div>
       <div class="faq-list">${p.faqs.map(f => `<details class="reveal"><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')}</div>
     </div>
   </section>`;
@@ -156,14 +156,14 @@ function homeExtras() {
   return `<section class="section section-card" id="servicos">
     <div class="wrap">
       <span class="eyebrow">SERVIÇOS</span>
-      <h2>Quais serviços a Brulezzi oferece, do envio avulso à rota recorrente?</h2>
+      <h2>Serviços para empresas</h2>
       <div class="services">${SERVICE_LINKS.map(([href, label], i) => `<a class="service reveal" href="${href}"><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${label}</h3><p>${desc[href]}</p><span class="go">Ver ${label.toLowerCase()} →</span></a>`).join('')}</div>
     </div>
   </section>
   <section class="section" id="cobertura">
     <div class="wrap">
       <span class="eyebrow">COBERTURA</span>
-      <h2>Em quais cidades a Brulezzi coleta?</h2>
+      <h2>Cidades com página própria</h2>
       <p class="section-lead">Atendemos o estado de São Paulo inteiro. Estas cidades têm página própria:</p>
       <div class="cities">${CITY_LINKS.map(([href, label]) => href === '/' ? `<span>${label}</span>` : `<a href="${href}">Motoboy em ${label}</a>`).join('')}<span>Estado de SP inteiro</span></div>
     </div>
@@ -327,7 +327,7 @@ ${header(x)}
     <div class="wrap how">
       <div class="how-head">
         <span class="eyebrow">QUATRO PASSOS</span>
-        <h2>Como pedir uma coleta expressa?</h2>
+        <h2>Quatro passos até a coleta</h2>
         <p class="section-lead">Sem formulário e sem cadastro. Tudo pela conversa.</p>
         <div style="margin-top:2rem">${btn(x, 'btn-gold', 'passos_whatsapp')}</div>
       </div>
@@ -344,16 +344,16 @@ ${header(x)}
   <section class="section section-paper2" id="prova">
     <div class="wrap">
       <span class="eyebrow">QUEM ESTÁ POR TRÁS</span>
-      <h2>Quem faz o motoboy expresso?</h2>
+      <h2>Quem está por trás</h2>
       <div class="numbers">${x.facts.map(f => `<div class="number"><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join('')}</div>
       <ul class="checks"><li>Brulezzi Transportes, CNPJ 40.767.846/0001-76.</li><li>Avenida Andrade Neves, 365, Centro, Campinas-SP.</li><li>Nota fiscal de serviço emitida para a sua empresa.</li><li>Site completo da empresa: ${ext('/', 'motoboycampinas24h.com')}.</li></ul>
     </div>
   </section>
-  <section class="prose-sec" id="cobertura"><div class="wrap"><div class="prose prose-split"><div class="prose-row"><h2>Onde o motoboy expresso coleta?</h2><div><p>${x.coverage}</p><p>Páginas por cidade no site da Brulezzi: ${x.cities.map(c => ext('/' + c[0] + '/', 'motoboy em ' + c[1])).join(', ')}.</p></div></div></div></div></section>
+  <section class="prose-sec" id="cobertura"><div class="wrap"><div class="prose prose-split"><div class="prose-row"><h2>Onde coletamos</h2><div><p>${x.coverage}</p><p>Páginas por cidade no site da Brulezzi: ${x.cities.map(c => ext('/' + c[0] + '/', 'motoboy em ' + c[1])).join(', ')}.</p></div></div></div></div></section>
   <section class="section section-paper" id="faq">
     <div class="wrap split split-faq">
       <div class="split-head"><span class="eyebrow">PERGUNTAS FREQUENTES</span>
-      <h2>O que as empresas perguntam antes de pedir?</h2></div>
+      <h2>Dúvidas antes de pedir</h2></div>
       <div class="faq-list">${x.faqs.map(f => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')}</div>
     </div>
   </section>
