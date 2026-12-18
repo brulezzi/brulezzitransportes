@@ -19,7 +19,7 @@ const AREAS = ['Campinas', 'Americana', 'Rio Claro', 'Jundiaí', 'São Paulo', '
 const TODAY_BR = '18/12/2026'; // atualizar a cada publicação de conteúdo
 const MAPS_URL = 'https://share.google/IIk60kbvGERC0gdDN';
 const REVIEW_URL = 'https://g.page/r/CQULWsrKXCCKEBM/review';
-const BUSINESS = { '@type': 'LocalBusiness', '@id': SITE + '/#empresa', name: 'Brulezzi Transportes', hasMap: MAPS_URL, sameAs: [MAPS_URL], image: SITE + '/assets/logo.jpg', address: { '@type': 'PostalAddress', streetAddress: 'Avenida Andrade Neves, 365 - Centro', addressLocality: 'Campinas', addressRegion: 'SP', addressCountry: 'BR' }, telephone: '+5519992445953', email: 'brulezzitransportes00@gmail.com', url: SITE + '/', areaServed: [{ '@type': 'State', name: 'São Paulo' }, ...AREAS], openingHours: 'Mo-Su 00:00-23:59' };
+const BUSINESS = { '@type': 'LocalBusiness', '@id': SITE + '/#empresa', name: 'Brulezzi Transportes', hasMap: MAPS_URL, sameAs: [MAPS_URL], image: SITE + '/assets/logo.jpg', address: { '@type': 'PostalAddress', streetAddress: 'Avenida Andrade Neves, 365 - Centro', addressLocality: 'Campinas', addressRegion: 'SP', addressCountry: 'BR' }, telephone: '+5519992445953', email: 'comercial@motoboycampinas24h.com', url: SITE + '/', areaServed: [{ '@type': 'State', name: 'São Paulo' }, ...AREAS], openingHours: 'Mo-Su 00:00-23:59' };
 
 function header(p) {
   return `<header class="site-header" id="siteHeader">
@@ -46,7 +46,7 @@ function footer() {
     <div>
       <a class="brand" href="/" aria-label="Brulezzi Transportes"><span class="brand-mark">B|T</span><span class="brand-text"><b>Brulezzi</b><small>Transportes · desde 2018</small></span></a>
       <p class="foot-lead">Motoboy e utilitário (Fiorino, pickup, van, HR e Iveco) para empresas de Campinas e de todo o estado de São Paulo, desde 2018. Pedidos 24 horas, todos os dias.</p>
-      <p class="muted" style="font-size:.9rem;margin-top:1rem">CNPJ 40.767.846/0001-76<br>Avenida Andrade Neves, 365, Centro, Campinas-SP<br><a href="mailto:brulezzitransportes00@gmail.com">brulezzitransportes00@gmail.com</a><br><a href="${MAPS_URL}" target="_blank" rel="noopener noreferrer">Ver no Google Maps</a> · <a href="${REVIEW_URL}" target="_blank" rel="noopener noreferrer">Avaliar no Google</a></p>
+      <p class="muted" style="font-size:.9rem;margin-top:1rem">CNPJ 40.767.846/0001-76<br>Avenida Andrade Neves, 365, Centro, Campinas-SP<br><a href="mailto:comercial@motoboycampinas24h.com">comercial@motoboycampinas24h.com</a><br><a href="${MAPS_URL}" target="_blank" rel="noopener noreferrer">Ver no Google Maps</a> · <a href="${REVIEW_URL}" target="_blank" rel="noopener noreferrer">Avaliar no Google</a></p>
     </div>
     <div><h4>Serviços</h4>${links(SERVICE_LINKS)}</div>
     <div><h4>Cidades</h4>${links(CITY_LINKS)}</div>
@@ -363,7 +363,7 @@ ${header(x)}
     <div>
       <a class="brand" href="/" aria-label="Brulezzi Transportes"><span class="brand-mark">B|T</span><span class="brand-text"><b>Brulezzi</b><small>Transportes · desde 2018</small></span></a>
       <p class="foot-lead">Motoboy expresso para empresas em Campinas, 24 horas, todos os dias. Um serviço da Brulezzi Transportes.</p>
-      <p class="muted" style="font-size:.9rem;margin-top:1rem">CNPJ 40.767.846/0001-76<br>Avenida Andrade Neves, 365, Centro, Campinas-SP<br><a href="mailto:brulezzitransportes00@gmail.com">brulezzitransportes00@gmail.com</a></p>
+      <p class="muted" style="font-size:.9rem;margin-top:1rem">CNPJ 40.767.846/0001-76<br>Avenida Andrade Neves, 365, Centro, Campinas-SP<br><a href="mailto:comercial@motoboycampinas24h.com">comercial@motoboycampinas24h.com</a></p>
     </div>
     <div><h4>Serviços</h4>${SERVICE_LINKS.map(([h, l]) => ext(h, l)).join('')}</div>
     <div><h4>Empresa</h4>${ext('/', 'Site da Brulezzi')}${ext('/sobre/', 'Sobre')}${ext('/perguntas-frequentes/', 'Perguntas frequentes')}<a href="${MAPS_URL}" target="_blank" rel="noopener noreferrer">Ver no Google Maps</a></div>
