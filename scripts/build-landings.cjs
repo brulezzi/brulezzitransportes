@@ -5,7 +5,7 @@ const { home, services, cities, content } = require('./landings-data.cjs');
 
 const root = path.join(__dirname, '..');
 const SITE = 'https://motoboycampinas24h.com';
-const V = '20261204-layout';
+const V = '20261218-claro';
 const PHONE = '5519992445953';
 const ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -15,11 +15,11 @@ const btn = (p, cls, id, label = 'Cotar no WhatsApp') => `<a class="btn ${cls}" 
 const SERVICE_LINKS = [['/motoboy-24h/', 'Motoboy urgente'], ['/veiculo-utilitario/', 'Utilitário'], ['/transporte-cargas-medicas/', 'Laboratório e clínica'], ['/malote-cartorio/', 'Malote e cartório'], ['/despacho-aeroportos/', 'Despacho em aeroportos'], ['/motoboy-para-empresas/', 'Contrato mensal']];
 const CITY_LINKS = [['/', 'Campinas'], ...cities.map(c => [c.path, c.areaServed[0]])];
 const LOGOS = [['kazulo.png', 'Kazulo', 222, 74], ['Ecoboxes.png', 'Ecoboxes', 350, 67], ['inbone.jpg', 'Inbone', 150, 150], ['airpro.png', 'Airpro', 260, 54], ['altecs.png', 'Altecs', 222, 74], ['bravo-montagens.png', 'Bravo Montagens', 260, 87], ['greycom.png', 'Greycom', 282, 89], ['indelbrom.png', 'Indelbrom', 299, 270], ['ineck.png', 'Ineck', 222, 78], ['lato.jpg', 'Lato', 150, 150], ['mayara-bozzato.avif', 'Mayara Bozzato', 410, 44], ['qualytec.png', 'Qualytec', 545, 159], ['techtools.png', 'Techtools', 350, 150], ['traumaserv.avif', 'Traumaserv', 290, 55], ['traumec.png', 'Traumec', 268, 62]];
-const AREAS = ['Campinas', 'Americana', 'Rio Claro', 'Jundiaí', 'São Paulo', 'Guarulhos', 'Sumaré', 'Hortolândia', 'Paulínia', 'Valinhos', 'Vinhedo', 'Indaiatuba', 'Jaguariúna', 'Limeira', 'Itupeva', 'Louveira', 'Piracicaba', 'São Carlos', 'Santos', 'Cajamar', 'Monte Mor', 'Nova Odessa'];
-const TODAY_BR = '04/12/2026'; // atualizar a cada publicação de conteúdo
+const AREAS = ['Campinas', 'Americana', 'Rio Claro', 'Jundiaí', 'São Paulo', 'Guarulhos', 'Sumaré', 'Hortolândia', 'Paulínia', 'Valinhos', 'Vinhedo', 'Indaiatuba', 'Jaguariúna', 'Limeira', 'Itupeva', 'Louveira', 'Piracicaba', 'São Carlos', 'Santos', 'Cajamar', 'Monte Mor', 'Nova Odessa', 'Barueri', 'Osasco', 'Santo André', 'São Bernardo do Campo'];
+const TODAY_BR = '18/12/2026'; // atualizar a cada publicação de conteúdo
 const MAPS_URL = 'https://share.google/IIk60kbvGERC0gdDN';
 const REVIEW_URL = 'https://g.page/r/CQULWsrKXCCKEBM/review';
-const BUSINESS = { '@type': 'LocalBusiness', '@id': SITE + '/#empresa', name: 'Brulezzi Transportes', hasMap: MAPS_URL, sameAs: [MAPS_URL], image: SITE + '/assets/logo.jpg', address: { '@type': 'PostalAddress', streetAddress: 'Avenida Andrade Neves, 365 - Centro', addressLocality: 'Campinas', addressRegion: 'SP', addressCountry: 'BR' }, telephone: '+5519992445953', email: 'brulezzitransportes00@gmail.com', url: SITE + '/', areaServed: [{ '@type': 'State', name: 'São Paulo' }, ...AREAS], openingHours: 'Mo-Su 00:00-23:59' };
+const BUSINESS = { '@type': 'LocalBusiness', '@id': SITE + '/#empresa', name: 'Brulezzi Transportes', hasMap: MAPS_URL, sameAs: [MAPS_URL], image: SITE + '/assets/logo.jpg', address: { '@type': 'PostalAddress', streetAddress: 'Avenida Andrade Neves, 365 - Centro', addressLocality: 'Campinas', addressRegion: 'SP', addressCountry: 'BR' }, telephone: '+5519992445953', email: 'comercial@motoboycampinas24h.com', url: SITE + '/', areaServed: [{ '@type': 'State', name: 'São Paulo' }, ...AREAS], openingHours: 'Mo-Su 00:00-23:59' };
 
 function header(p) {
   return `<header class="site-header" id="siteHeader">
@@ -33,7 +33,7 @@ function header(p) {
 function finalCta(p, title = 'Tem uma coleta para hoje?') {
   return `<section class="final" id="contato">
   <div class="wrap final-inner">
-    <div><h2>${title}</h2><p>Mesmo tempo de resposta, em qualquer horário e lugar. Chame no WhatsApp: a equipe confere a rota e envia o valor antes de a coleta sair.</p></div>
+    <div><h2>${title}</h2><p>Pedido 24 horas, todos os dias. Chame no WhatsApp: a equipe confere a rota, indica moto ou utilitário e envia o valor antes da coleta.</p></div>
     ${btn(p, 'btn-dark', 'final_whatsapp')}
   </div>
 </section>`;
@@ -45,8 +45,8 @@ function footer() {
   <div class="wrap footer-grid footer-grid-lp">
     <div>
       <a class="brand" href="/" aria-label="Brulezzi Transportes"><span class="brand-mark">B|T</span><span class="brand-text"><b>Brulezzi</b><small>Transportes · desde 2018</small></span></a>
-      <p class="foot-lead">Motoboy, pickup, van, HR e Iveco para empresas de Campinas, Santos, São Paulo e todo o estado, desde 2018. Atendimento 24h, todos os dias.</p>
-      <p class="muted" style="font-size:.9rem;margin-top:1rem">CNPJ 40.767.846/0001-76<br>Avenida Andrade Neves, 365, Centro, Campinas-SP<br><a href="mailto:brulezzitransportes00@gmail.com">brulezzitransportes00@gmail.com</a><br><a href="${MAPS_URL}" target="_blank" rel="noopener noreferrer">Ver no Google Maps</a> · <a href="${REVIEW_URL}" target="_blank" rel="noopener noreferrer">Avaliar no Google</a></p>
+      <p class="foot-lead">Motoboy e utilitário (Fiorino, pickup, van, HR e Iveco) para empresas de Campinas e de todo o estado de São Paulo, desde 2018. Pedidos 24 horas, todos os dias.</p>
+      <p class="muted" style="font-size:.9rem;margin-top:1rem">CNPJ 40.767.846/0001-76<br>Avenida Andrade Neves, 365, Centro, Campinas-SP<br><a href="mailto:comercial@motoboycampinas24h.com">comercial@motoboycampinas24h.com</a><br><a href="${MAPS_URL}" target="_blank" rel="noopener noreferrer">Ver no Google Maps</a> · <a href="${REVIEW_URL}" target="_blank" rel="noopener noreferrer">Avaliar no Google</a></p>
     </div>
     <div><h4>Serviços</h4>${links(SERVICE_LINKS)}</div>
     <div><h4>Cidades</h4>${links(CITY_LINKS)}</div>
@@ -80,7 +80,7 @@ function how(p) {
         <span class="dash-line"></span>
         <div style="margin-top:2rem">${btn(p, 'btn-gold', 'passos_whatsapp')}</div>
       </div>
-      <ol class="how-list reveal"><li><span class="how-n">01</span><div><h3>Chame no WhatsApp</h3><p>${p.home ? 'O botão abre a conversa com a mensagem pronta.' : 'O botão abre a conversa já com o serviço desta página.'} Atendemos a qualquer hora.</p></div></li><li><span class="how-n">02</span><div><h3>Responda o que o assistente pergunta</h3><p>Um assistente automático pede carga, peso, endereços com número e horário.</p></div></li><li><span class="how-n">03</span><div><h3>Receba o valor antes da coleta</h3><p>A equipe confere a rota e envia o valor. Você aprova, a coleta sai e, na entrega, fica o registro de quem recebeu.</p></div></li></ol>
+      <ol class="how-list reveal"><li><span class="how-n">01</span><div><h3>Chame no WhatsApp</h3><p>${p.home ? 'O botão abre a conversa com a mensagem pronta.' : 'O botão abre a conversa já com o serviço desta página.'} O pedido entra 24 horas; de madrugada, o horário da coleta é combinado.</p></div></li><li><span class="how-n">02</span><div><h3>Responda o que o assistente pergunta</h3><p>Um assistente automático pede carga, peso, endereços com número e horário.</p></div></li><li><span class="how-n">03</span><div><h3>Receba o valor antes da coleta</h3><p>A equipe confere a rota e envia o valor. Você aprova, a coleta sai e, na entrega, fica o registro de quem recebeu.</p></div></li></ol>
     </div>
   </section>`;
 }
@@ -96,16 +96,37 @@ function cases(p) {
   </section>`;
 }
 
+// Guia de escolha de veículo (moto e utilitário), igual em todas as landings.
+const VEHICLES = [
+  ['Moto', 'Moto', 'Documento, envelope, malote, amostra e peça ou caixa pequena.'],
+  ['Utilitário', 'Fiorino', 'Caixas e volumes que não cabem na moto.'],
+  ['Utilitário', 'Pickup', 'Equipamento e peça grande que vão melhor em caçamba.'],
+  ['Utilitário', 'Van', 'Lote com muitas caixas ou carga que precisa ir fechada.'],
+  ['Utilitário', 'HR', 'Estoque, mercadoria em lote e equipamentos.'],
+  ['Utilitário', 'Iveco', 'Volume grande e pesado, até 2.000 kg.'],
+  ['Agendado', 'Caminhão', 'Carga maior que um Iveco, com frete combinado e agendado.']
+];
+function vehicles() {
+  const cards = VEHICLES.map(([t, v, d]) => `<article class="veh-card reveal"><span class="veh-tag">${t}</span><h3>${v}</h3><p>${d}</p></article>`).join('');
+  return `<section class="section section-paper2" id="veiculos">
+    <div class="wrap">
+      <span class="eyebrow">MOTO OU UTILITÁRIO</span>
+      <h2>Qual veículo leva a sua carga</h2>
+      <div class="veh-grid">${cards}<article class="veh-card veh-help reveal"><span class="veh-tag">Na dúvida</span><h3>A equipe indica</h3><p>Mande o peso e as medidas pelo WhatsApp. O veículo e o valor vêm antes da coleta.</p></article></div>
+    </div>
+  </section>`;
+}
+
 function proof() {
   const logo = (l, hidden) => `<div class="logo"${hidden ? ' aria-hidden="true"' : ''}><img src="/assets/clientes/${l[0]}" alt="${l[1]}" loading="lazy" width="${l[2]}" height="${l[3]}" decoding="async"></div>`;
   return `<section class="section section-paper2" id="prova">
     <div class="wrap">
       <span class="eyebrow">QUEM CONFIA NA BRULEZZI</span>
-      <h2>Quais empresas já entregam com a Brulezzi?</h2>
+      <h2>Algumas empresas que atendemos</h2>
       <div class="numbers"><div class="number"><strong>2018</strong><span>em operação desde 2018</span></div><div class="number"><strong data-count="500" data-prefix="+" data-suffix="">+500</strong><span>empresas atendidas</span></div><div class="number"><strong>24h</strong><span>todos os dias, no estado de São Paulo inteiro</span></div></div>
       <div class="logo-marquee" role="group" aria-label="Clientes atendidos"><div class="logo-track">${LOGOS.map(l => logo(l)).join('')}${LOGOS.map(l => logo(l, true)).join('')}</div></div>
       <p class="logos-cap">Algumas das empresas atendidas pela Brulezzi Transportes.</p>
-      <ul class="checks"><li>Valor confirmado com você antes de a coleta sair.</li><li>Comprovante com nome, documento e setor de quem recebeu.</li><li>Nota fiscal emitida para a sua empresa.</li><li>Rede de mais de 5.000 profissionais parceiros cadastrados.</li><li>CNPJ e endereço publicados: 40.767.846/0001-76, Avenida Andrade Neves, 365, Centro, Campinas-SP.</li></ul>
+      <ul class="checks"><li>Valor confirmado por Kauê Brulezzi, dono da empresa, antes da coleta.</li><li>Acompanhamos cada entrega e avisamos você em tempo real pelo WhatsApp.</li><li>Comprovante com nome, documento e setor de quem recebeu.</li><li>Desde 2018, nenhuma carga foi perdida ou danificada.</li><li>Nota fiscal emitida para a sua empresa.</li><li>Rede de mais de 5.000 profissionais parceiros cadastrados.</li><li>CNPJ e endereço publicados: 40.767.846/0001-76, Avenida Andrade Neves, 365, Centro, Campinas-SP.</li></ul>
     </div>
   </section>`;
 }
@@ -123,7 +144,7 @@ function faq(p) {
   return `<section class="section section-paper" id="faq">
     <div class="wrap split split-faq">
       <div class="split-head"><span class="eyebrow">PERGUNTAS FREQUENTES</span>
-      <h2>${p.faqTitle || 'Quais as dúvidas mais comuns antes de pedir?'}</h2></div>
+      <h2>${p.faqTitle || 'Dúvidas antes de pedir'}</h2></div>
       <div class="faq-list">${p.faqs.map(f => `<details class="reveal"><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')}</div>
     </div>
   </section>`;
@@ -134,14 +155,14 @@ function homeExtras() {
   return `<section class="section section-card" id="servicos">
     <div class="wrap">
       <span class="eyebrow">SERVIÇOS</span>
-      <h2>Quais serviços a Brulezzi oferece, do envio avulso à rota recorrente?</h2>
+      <h2>Serviço de motoboy e utilitário para empresas</h2>
       <div class="services">${SERVICE_LINKS.map(([href, label], i) => `<a class="service reveal" href="${href}"><span class="num">${String(i + 1).padStart(2, '0')}</span><h3>${label}</h3><p>${desc[href]}</p><span class="go">Ver ${label.toLowerCase()} →</span></a>`).join('')}</div>
     </div>
   </section>
   <section class="section" id="cobertura">
     <div class="wrap">
       <span class="eyebrow">COBERTURA</span>
-      <h2>Em quais cidades a Brulezzi coleta?</h2>
+      <h2>Motoboy em outras cidades de SP</h2>
       <p class="section-lead">Atendemos o estado de São Paulo inteiro. Estas cidades têm página própria:</p>
       <div class="cities">${CITY_LINKS.map(([href, label]) => href === '/' ? `<span>${label}</span>` : `<a href="${href}">Motoboy em ${label}</a>`).join('')}<span>Estado de SP inteiro</span></div>
     </div>
@@ -167,7 +188,7 @@ function heroSection(p) {
       <p class="hero-lead">${p.lead}</p>
       ${cta}
       ${STATS}
-      <p class="fine">Atendimento exclusivo para empresas. Valor e previsão confirmados com você antes de a coleta sair.</p>
+      <p class="fine">Atendimento exclusivo para empresas. Valor e previsão confirmados com você antes da coleta.</p>
     </div>
   </section>`;
   return `<section class="page-hero">
@@ -220,6 +241,7 @@ ${header(p)}
   ${answerSection(p)}
   ${how(p)}
   ${cases(p)}
+  ${vehicles()}
   ${proof()}
   ${p.home ? (p.local ? prose(p.local) : '') + homeExtras() : prose(p.local)}
   ${faq(p)}
@@ -304,7 +326,7 @@ ${header(x)}
     <div class="wrap how">
       <div class="how-head">
         <span class="eyebrow">QUATRO PASSOS</span>
-        <h2>Como pedir uma coleta expressa?</h2>
+        <h2>Quatro passos até a coleta</h2>
         <p class="section-lead">Sem formulário e sem cadastro. Tudo pela conversa.</p>
         <div style="margin-top:2rem">${btn(x, 'btn-gold', 'passos_whatsapp')}</div>
       </div>
@@ -321,16 +343,16 @@ ${header(x)}
   <section class="section section-paper2" id="prova">
     <div class="wrap">
       <span class="eyebrow">QUEM ESTÁ POR TRÁS</span>
-      <h2>Quem faz o motoboy expresso?</h2>
+      <h2>Quem está por trás</h2>
       <div class="numbers">${x.facts.map(f => `<div class="number"><strong>${f[0]}</strong><span>${f[1]}</span></div>`).join('')}</div>
-      <ul class="checks"><li>Brulezzi Transportes, CNPJ 40.767.846/0001-76.</li><li>Avenida Andrade Neves, 365, Centro, Campinas-SP.</li><li>Nota fiscal de serviço emitida para a sua empresa.</li><li>Site completo da empresa: ${ext('/', 'motoboycampinas24h.com')}.</li></ul>
+      <ul class="checks"><li>Pedidos confirmados por Kauê Brulezzi, dono da empresa, pelo WhatsApp.</li><li>Brulezzi Transportes, CNPJ 40.767.846/0001-76.</li><li>Avenida Andrade Neves, 365, Centro, Campinas-SP.</li><li>Nota fiscal de serviço emitida para a sua empresa.</li><li>Site completo da empresa: ${ext('/', 'motoboycampinas24h.com')}.</li></ul>
     </div>
   </section>
-  <section class="prose-sec" id="cobertura"><div class="wrap"><div class="prose prose-split"><div class="prose-row"><h2>Onde o motoboy expresso coleta?</h2><div><p>${x.coverage}</p><p>Páginas por cidade no site da Brulezzi: ${x.cities.map(c => ext('/' + c[0] + '/', 'motoboy em ' + c[1])).join(', ')}.</p></div></div></div></div></section>
+  <section class="prose-sec" id="cobertura"><div class="wrap"><div class="prose prose-split"><div class="prose-row"><h2>Onde coletamos</h2><div><p>${x.coverage}</p><p>Páginas por cidade no site da Brulezzi: ${x.cities.map(c => ext('/' + c[0] + '/', 'motoboy em ' + c[1])).join(', ')}.</p></div></div></div></div></section>
   <section class="section section-paper" id="faq">
     <div class="wrap split split-faq">
       <div class="split-head"><span class="eyebrow">PERGUNTAS FREQUENTES</span>
-      <h2>O que as empresas perguntam antes de pedir?</h2></div>
+      <h2>Dúvidas antes de pedir</h2></div>
       <div class="faq-list">${x.faqs.map(f => `<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join('')}</div>
     </div>
   </section>
@@ -341,7 +363,7 @@ ${header(x)}
     <div>
       <a class="brand" href="/" aria-label="Brulezzi Transportes"><span class="brand-mark">B|T</span><span class="brand-text"><b>Brulezzi</b><small>Transportes · desde 2018</small></span></a>
       <p class="foot-lead">Motoboy expresso para empresas em Campinas, 24 horas, todos os dias. Um serviço da Brulezzi Transportes.</p>
-      <p class="muted" style="font-size:.9rem;margin-top:1rem">CNPJ 40.767.846/0001-76<br>Avenida Andrade Neves, 365, Centro, Campinas-SP<br><a href="mailto:brulezzitransportes00@gmail.com">brulezzitransportes00@gmail.com</a></p>
+      <p class="muted" style="font-size:.9rem;margin-top:1rem">CNPJ 40.767.846/0001-76<br>Avenida Andrade Neves, 365, Centro, Campinas-SP<br><a href="mailto:comercial@motoboycampinas24h.com">comercial@motoboycampinas24h.com</a></p>
     </div>
     <div><h4>Serviços</h4>${SERVICE_LINKS.map(([h, l]) => ext(h, l)).join('')}</div>
     <div><h4>Empresa</h4>${ext('/', 'Site da Brulezzi')}${ext('/sobre/', 'Sobre')}${ext('/perguntas-frequentes/', 'Perguntas frequentes')}<a href="${MAPS_URL}" target="_blank" rel="noopener noreferrer">Ver no Google Maps</a></div>
