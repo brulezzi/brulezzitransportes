@@ -93,7 +93,7 @@ const cities = withPolos([
   },
   {
     slug: 'motoboy-paulinia', cidade: 'Paulínia', img: IMG.central,
-    title: 'Motoboy e Utilitário em Paulínia 24h para Empresas',
+    title: 'Motoboy em Paulínia para Empresas 24h',
     description: 'Motoboy e utilitário em Paulínia para empresas: documentos, peças, caixas e lotes entre o polo industrial, Campinas e SP. 24h; valor antes da coleta.',
     h1: 'Motoboy e utilitário para empresas em Paulínia',
     lead: 'Laudo para o laboratório, peça de reposição para a planta, lote de embalagem para o depósito. Em Paulínia, a Brulezzi Transportes leva o laudo e a peça de moto, e o lote de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias, avulso ou em rota fixa.',
@@ -106,7 +106,7 @@ const cities = withPolos([
   },
   {
     slug: 'motoboy-rio-claro', cidade: 'Rio Claro', img: IMG.mapa,
-    title: 'Motoboy e Utilitário em Rio Claro 24h para Empresas',
+    title: 'Motoboy em Rio Claro: Entrega para Empresas 24h',
     description: 'Motoboy e utilitário em Rio Claro para empresas: documentos, peças e material técnico, com rota para Campinas. Pedido 24h; valor antes da coleta.',
     h1: 'Motoboy e utilitário para empresas em Rio Claro',
     lead: 'O documento precisa estar em Campinas hoje. O lote de material vai para outra unidade amanhã cedo. Em Rio Claro, a Brulezzi Transportes leva o primeiro de moto e o segundo de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias.',
@@ -160,7 +160,7 @@ const cities = withPolos([
   },
   {
     slug: 'motoboy-valinhos', cidade: 'Valinhos', img: IMG.semaforo,
-    title: 'Motoboy e Utilitário em Valinhos 24h para Empresas',
+    title: 'Motoboy em Valinhos para Empresas: Entrega 24h',
     description: 'Motoboy e utilitário em Valinhos para empresas: documentos, malotes e caixas entre Valinhos, Campinas e Vinhedo, avulso ou em rota fixa. Pedido 24h.',
     h1: 'Motoboy e utilitário para empresas em Valinhos',
     lead: 'O malote sai de Valinhos para Campinas toda manhã. As caixas precisam chegar a Vinhedo à tarde. A Brulezzi Transportes leva o malote de moto e as caixas de utilitário, da Fiorino ao Iveco, avulso ou em rota fixa. O pedido entra 24 horas, todos os dias.',
@@ -173,7 +173,7 @@ const cities = withPolos([
   },
   {
     slug: 'motoboy-vinhedo', cidade: 'Vinhedo', img: IMG.empresas,
-    title: 'Motoboy e Utilitário em Vinhedo 24h para Empresas',
+    title: 'Motoboy em Vinhedo para Empresas: Entrega 24h',
     description: 'Motoboy e utilitário em Vinhedo para empresas: documentos, peças e caixas entre Vinhedo, Valinhos, Campinas e Jundiaí. Pedido 24h; valor antes da coleta.',
     h1: 'Motoboy e utilitário para empresas em Vinhedo',
     lead: 'A fábrica na beira da Anhanguera precisa mandar uma peça para Jundiaí e um contrato para Campinas antes das cinco. Em Vinhedo, a Brulezzi Transportes leva o envelope e a peça pequena de moto, e caixas e lotes de utilitário, da Fiorino ao Iveco. O pedido entra a qualquer hora; de madrugada, o horário da coleta é combinado.',
