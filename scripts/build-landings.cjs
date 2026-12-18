@@ -80,7 +80,7 @@ function how(p) {
         <span class="dash-line"></span>
         <div style="margin-top:2rem">${btn(p, 'btn-gold', 'passos_whatsapp')}</div>
       </div>
-      <ol class="how-list reveal"><li><span class="how-n">01</span><div><h3>Chame no WhatsApp</h3><p>${p.home ? 'O botão abre a conversa com a mensagem pronta.' : 'O botão abre a conversa já com o serviço desta página.'} O pedido entra a qualquer hora; de madrugada, o horário da coleta é combinado.</p></div></li><li><span class="how-n">02</span><div><h3>Responda o que o assistente pergunta</h3><p>Um assistente automático pede carga, peso, endereços com número e horário.</p></div></li><li><span class="how-n">03</span><div><h3>Receba o valor antes da coleta</h3><p>A equipe confere a rota e envia o valor. Você aprova, a coleta sai e, na entrega, fica o registro de quem recebeu.</p></div></li></ol>
+      <ol class="how-list reveal"><li><span class="how-n">01</span><div><h3>Chame no WhatsApp</h3><p>${p.home ? 'O botão abre a conversa com a mensagem pronta.' : 'O botão abre a conversa já com o serviço desta página.'} O pedido entra 24 horas; de madrugada, o horário da coleta é combinado.</p></div></li><li><span class="how-n">02</span><div><h3>Responda o que o assistente pergunta</h3><p>Um assistente automático pede carga, peso, endereços com número e horário.</p></div></li><li><span class="how-n">03</span><div><h3>Receba o valor antes da coleta</h3><p>A equipe confere a rota e envia o valor. Você aprova, a coleta sai e, na entrega, fica o registro de quem recebeu.</p></div></li></ol>
     </div>
   </section>`;
 }
