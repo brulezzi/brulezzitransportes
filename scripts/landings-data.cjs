@@ -24,13 +24,18 @@ const FAQ = {
   contrato: { q: 'Preciso de contrato?', a: 'Não. O pedido avulso dispensa contrato. O contrato mensal é para empresas com entregas recorrentes.' }
 };
 
-// Cidades: [slug, nome, imagem, título SEO, descrição, h1, lead, casos, texto local, pergunta da cidade]
-const CITY_CASES = (cidade, extra) => [
-  { h: 'Documento com hora marcada', p: `Contrato, nota fiscal ou malote que precisa chegar hoje a um escritório, cartório ou unidade em ${cidade}. Vai de moto.` },
-  { h: 'Peça parada na operação', p: 'Falta uma peça e a linha está parada. Se cabe na moto, vai de moto. Se não cabe, vai de utilitário.' },
-  extra,
-  { h: 'Caixas, lotes e equipamentos', p: 'O que não cabe na moto vai de utilitário: Fiorino, pickup, van, HR ou Iveco, com ajudante quando a empresa pedir. A equipe indica o veículo pelo peso e pelas medidas.' }
-];
+// Entregas reais do CRM (pedidos fechados), sem nome de cliente. Não inventar: cidade sem pedido fechado fica sem o bloco.
+const REAL = {
+  'motoboy-jundiai': [['Campinas para o Centro de Jundiaí', '10 kg de fitilho para costura de colchão, de moto.'], ['Campinas para Itupeva', 'Uma peça automotiva de 7 kg, de moto, de uma empresa para outra.']],
+  'motoboy-sao-paulo': [['Do Paraíso à Vila Andrade', 'Um livro, de moto, sem sair da capital.'], ['São Paulo para Campinas', 'Um teclado, de moto.'], ['Americana para Higienópolis', 'Uma peça de roupa, de moto.']],
+  'motoboy-guarulhos': [['Campinas para o Aeroporto de Guarulhos', 'Um volume pequeno até o Terminal 3, de moto.']],
+  'motoboy-santos': [['Campinas para o Centro de Santos', 'Um rastreador de carga, de moto.']],
+  'motoboy-indaiatuba': [['Campinas para Indaiatuba', 'Duas câmeras, de moto.']],
+  'motoboy-valinhos': [['Campinas para Valinhos', 'Uma caixa de 30 x 30 x 10 cm, do Taquaral ao Vale Verde, de moto.']],
+  'motoboy-vinhedo': [['Campinas para Vinhedo', '300 discos de corte e um balde de óleo hidráulico, retirados em dois fornecedores e levados de carro para uma indústria.']]
+};
+// Assunto extra que só existe naquela cidade (vira um bloco no texto local).
+const KEEP_EXTRA = ['motoboy-rio-claro', 'motoboy-guarulhos', 'motoboy-santos', 'motoboy-santo-andre', 'motoboy-sao-bernardo-do-campo'];
 
 // Conteúdo local por cidade: bairros e distritos (b), cidades da região (r), texto próprio (html), pergunta local (faq) e páginas vizinhas (near; '/' = Campinas).
 const LOCAL = {
@@ -73,7 +78,7 @@ function localExtra(c, all) {
   let out = x.html || '';
   const fecho = ['Mande o endereço com número, e a equipe responde com valor e previsão.', 'Com o endereço completo, a equipe já passa valor e previsão na conversa.', 'Mande o endereço com número e receba o valor na conversa.'][c.cidade.length % 3];
   if (x.b) out += `<h2>Bairros atendidos em ${c.cidade}</h2><p>As coletas saem de empresas de toda a cidade, como ${x.b}.${x.r ? ` Também atendemos ${x.r}.` : ''} ${fecho}</p>`;
-  if (x.near) out += `<h2>Cidades perto de ${c.cidade}</h2><p>Veja também ${joinE(x.near.map(s => `<a href="${s === '/' ? '/' : '/' + s + '/'}">motoboy em ${name(s)}</a>`))}. A mesma equipe atende todas essas cidades, com um contato e um faturamento para as unidades da empresa. O atendimento cobre o estado de São Paulo inteiro.</p>`;
+  if (x.near) out += `<h2>Cidades perto de ${c.cidade}</h2><p>Veja também ${joinE(x.near.map(s => `<a href="${s === '/' ? '/' : '/' + s + '/'}">motoboy em ${name(s)}</a>`))}.</p>`;
   return out;
 }
 
@@ -82,8 +87,8 @@ const cities = withPolos([
     slug: 'motoboy-hortolandia', cidade: 'Hortolândia', img: IMG.deposito,
     title: 'Motoboy em Hortolândia para Empresas 24h',
     description: 'Motoboy e utilitário em Hortolândia para empresas: peça, documento e malote de moto; caixas e lotes de utilitário. Pedido 24h; valor antes da coleta.',
-    h1: 'Motoboy para empresas em Hortolândia',
-    lead: 'Motoboy em Hortolândia para empresas, com pedido 24 horas, todos os dias. O fornecedor de Sumaré separou a peça, e a fábrica espera por ela antes do próximo turno. A Brulezzi Transportes coleta de moto e entrega na portaria. Caixas, lotes e equipamentos vão de utilitário, da Fiorino ao Iveco.',
+    h1: 'Motoboy em Hortolândia para empresas',
+    lead: 'Motoboy em Hortolândia para empresas, com pedido 24 horas, todos os dias. Peça, ferramenta e documento vão de moto entre as indústrias da cidade, Campinas e Sumaré. Caixas, lotes e equipamentos vão de utilitário, da Fiorino ao Iveco.',
     extra: { h: 'Indústrias e galpões', p: 'Ferramenta que ficou na outra unidade, documento para assinar na fábrica vizinha. Vai de moto no mesmo dia.' },
     local: '<h2>Empresa de motoboy em Hortolândia</h2><p>Hortolândia faz divisa com Campinas e Sumaré e concentra indústrias e galpões. A SP-101 liga a cidade a Campinas, e é por ela que passam as coletas entre as fábricas e os escritórios da região. Nas entregas rápidas entre fábricas, a chegada à coleta fica em geral entre 15 e 40 minutos.</p><p>Peça avulsa, ferramenta e documento vão de moto. Lote de peças, caixas e equipamento seguem no <a href="/veiculo-utilitario/">frete com utilitário</a>, com ajudante quando a empresa pedir. Na conversa, informe peso, medidas, regras de acesso e horário de recebimento da portaria. Para rota fixa, veja o <a href="/motoboy-para-empresas/">contrato mensal de motoboy</a>. Do outro lado da divisa, a mesma equipe atende <a href="/motoboy-sumare/">Sumaré</a>.</p>',
     faq: { q: 'Quanto custa um motoboy em Hortolândia?', a: 'Não há tabela fixa. Entram na conta a distância, o veículo, as paradas, a espera, o retorno, o pedágio e o horário. Uma peça entre dois bairros de Hortolândia custa menos que uma rota até São Paulo. O valor chega por escrito no WhatsApp antes da coleta.' },
@@ -95,8 +100,8 @@ const cities = withPolos([
     slug: 'motoboy-paulinia', cidade: 'Paulínia', img: IMG.central,
     title: 'Motoboy em Paulínia para Empresas 24h',
     description: 'Motoboy e utilitário em Paulínia para empresas: documentos, peças, caixas e lotes entre o polo industrial, Campinas e SP. 24h; valor antes da coleta.',
-    h1: 'Motoboy para empresas em Paulínia',
-    lead: 'Motoboy em Paulínia para empresas do polo industrial e da cidade. Laudo para o laboratório, peça de reposição para a planta, lote de embalagem para o depósito: a Brulezzi Transportes leva o laudo e a peça de moto, e o lote de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias, avulso ou em rota fixa.',
+    h1: 'Motoboy em Paulínia para empresas',
+    lead: 'Motoboy em Paulínia para empresas do polo industrial e da cidade, com pedido 24 horas, todos os dias. Laudo, contrato e peça de reposição vão de moto. Material em volume vai de utilitário, da Fiorino ao Iveco, avulso ou em rota fixa.',
     extra: { h: 'Polo industrial', p: 'Laudos, contratos, malotes e peças de reposição entre empresas do polo industrial e Campinas.' },
     local: '<h2>Motoboy para o polo industrial de Paulínia</h2><p>Paulínia abriga um polo industrial e fica ao lado de Campinas pela SP-332. É uma cidade de empresas grandes, fornecedores e prestadores de serviço, que pedem coleta e entrega de documentos no mesmo dia: contrato, laudo e peça de reposição. Documento e peça vão de moto; caixas e material em volume vão de <a href="/veiculo-utilitario/">utilitário</a>.</p><p>A chegada à coleta fica em geral entre 15 e 40 minutos. Para rota fixa, veja o <a href="/motoboy-para-empresas/">contrato mensal de motoboy</a>. Para malote com protocolo, veja <a href="/malote-cartorio/">malote e cartório</a>.</p>',
     faq: { q: 'Vocês entram em área industrial?', a: 'Sim, conforme as regras de acesso de cada local. Área industrial exige autorização, então informe na conversa a portaria, os documentos exigidos para entrar e o horário de recebimento.' },
@@ -108,8 +113,8 @@ const cities = withPolos([
     slug: 'motoboy-rio-claro', cidade: 'Rio Claro', img: IMG.mapa,
     title: 'Motoboy em Rio Claro: Entrega para Empresas 24h',
     description: 'Motoboy e utilitário em Rio Claro para empresas: documentos, peças e material técnico, com rota para Campinas. Pedido 24h; valor antes da coleta.',
-    h1: 'Motoboy para empresas em Rio Claro',
-    lead: 'Motoboy em Rio Claro para empresas, com entregas rápidas para Campinas e região. O documento precisa estar em Campinas hoje, e o lote de material vai para outra unidade amanhã cedo. A Brulezzi Transportes leva o primeiro de moto e o segundo de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias.',
+    h1: 'Motoboy em Rio Claro para empresas',
+    lead: 'Motoboy em Rio Claro para empresas, com entregas rápidas na cidade e rota para Campinas. Documento e instrumental vão de moto, e lote de material vai de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias.',
     extra: { h: 'Material cirúrgico e laboratorial', p: 'Documento e instrumental entre empresas do setor em Rio Claro e Campinas. O que pede cuidado especial é avaliado antes.' },
     local: '<h2>Entregas rápidas em Rio Claro</h2><p>Rio Claro fica na Washington Luís (SP-310), que liga a cidade à Anhanguera e a Campinas. A coleta é feita por um parceiro que já está na cidade, perto da sua empresa, e a chegada fica em geral entre 15 e 40 minutos, confirmada por endereço.</p><p>Indústrias, comércio e empresas de material cirúrgico e laboratorial pedem o serviço com mais frequência. Documento e instrumental vão de moto; caixas maiores vão de <a href="/veiculo-utilitario/">utilitário</a>. Veja também <a href="/transporte-cargas-medicas/">transporte de material de laboratório</a>. Quem tem rota semanal pode fechar o <a href="/motoboy-para-empresas/">contrato mensal de motoboy</a>.</p>',
     faq: { q: 'Levam material cirúrgico e laboratorial?', a: 'Sim, para documentos, instrumentais e material comum, com avaliação prévia dos requisitos de cada carga. Itens com exigência especial, como temperatura controlada, só são aceitos depois dessa avaliação.' },
@@ -122,9 +127,9 @@ const cities = withPolos([
     title: 'Motoboy em Jundiaí 24h para Empresas e Entregas Rápidas',
     description: 'Motoboy em Jundiaí para empresas, 24h: entregas rápidas, coleta programada e rota para Campinas e São Paulo, de moto ou utilitário. Valor antes da coleta.',
     h1: 'Motoboy em Jundiaí para empresas',
-    lead: 'Motoboy em Jundiaí para empresas, com entregas rápidas e coleta programada. O lote sai de um centro de distribuição na Anhanguera e precisa chegar à loja da capital até o fim da tarde, e o contrato vai para a matriz em Campinas. A Brulezzi Transportes leva o contrato de moto e o lote de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias.',
+    lead: 'Motoboy em Jundiaí para empresas, com entregas rápidas e coleta programada para São Paulo e Campinas. Documento e peça vão de moto. Lote de centro de distribuição vai de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias.',
     extra: { h: 'Centros de distribuição', p: 'Lote que troca de unidade, reposição para a loja, documento urgente para a matriz.' },
-    local: '<h2>Motoboy em Jundiaí para São Paulo e Campinas</h2><p>Jundiaí fica no meio do caminho entre São Paulo e Campinas, com acesso à Anhanguera e à Bandeirantes. Centros de distribuição, indústrias e transportadoras da cidade pedem coleta programada, lote maior e entrega entre unidades.</p><p>Documento e peça vão de moto. Caixas e lotes seguem no <a href="/veiculo-utilitario/">frete com utilitário</a>. Para coleta que se repete toda semana, veja o <a href="/motoboy-para-empresas/">contrato mensal de motoboy</a>. Na mesma rodovia, veja também <a href="/motoboy-vinhedo/">Vinhedo</a> e <a href="/motoboy-sao-paulo/">São Paulo</a>.</p><h2>Serviço de motoboy em Jundiaí: entregas que já fizemos</h2><p>Dois pedidos de dezembro de 2026, sem o nome do cliente:</p><ul><li>Campinas para o Centro de Jundiaí: 10 kg de fitilho para costura de colchão, de moto.</li><li>Campinas para Itupeva: uma peça automotiva de 7 kg, de moto, de uma empresa para outra.</li></ul><h2>Entregas rápidas em Jundiaí</h2><p>Nem toda coleta sai da cidade. O motoboy leva contrato ao escritório de contabilidade, nota fiscal ao cliente, peça de reposição à unidade do outro lado da cidade ou documento ao cartório no mesmo dia. O pedido dentro de Jundiaí segue o mesmo fluxo: você chama no WhatsApp, informa os dois endereços e o horário-limite, e recebe o valor antes da coleta.</p><p>Para fora da cidade, as rotas seguem para Campinas e para a capital. A <a href="/">sede da Brulezzi fica em Campinas</a>, e o mesmo contato atende as duas pontas, com uma nota fiscal para a empresa contratante.</p>',
+    local: '<h2>Motoboy em Jundiaí para São Paulo e Campinas</h2><p>Jundiaí fica no meio do caminho entre São Paulo e Campinas, com acesso à Anhanguera e à Bandeirantes. Centros de distribuição, indústrias e transportadoras da cidade pedem coleta programada, lote maior e entrega entre unidades.</p><p>Documento e peça vão de moto. Caixas e lotes seguem no <a href="/veiculo-utilitario/">frete com utilitário</a>. Para coleta que se repete toda semana, veja o <a href="/motoboy-para-empresas/">contrato mensal de motoboy</a>. Na mesma rodovia, veja também <a href="/motoboy-vinhedo/">Vinhedo</a> e <a href="/motoboy-sao-paulo/">São Paulo</a>.</p><h2>Entregas rápidas em Jundiaí</h2><p>Nem toda coleta sai da cidade. O motoboy leva contrato ao escritório de contabilidade, nota fiscal ao cliente, peça de reposição à unidade do outro lado da cidade ou documento ao cartório no mesmo dia. O pedido dentro de Jundiaí segue o mesmo fluxo: você chama no WhatsApp, informa os dois endereços e o horário-limite, e recebe o valor antes da coleta.</p><p>Para fora da cidade, as rotas seguem para Campinas e para a capital. A <a href="/">sede da Brulezzi fica em Campinas</a>, e o mesmo contato atende as duas pontas, com uma nota fiscal para a empresa contratante.</p>',
     faq: { q: 'Atendem centro de distribuição?', a: 'Sim. Atendemos coleta programada entre unidades, lotes e documento urgente, de moto ou de utilitário conforme o volume.' },
     faq2: { q: 'Fazem entrega fora do horário comercial?', a: 'Sim. Recebemos pedidos 24 horas, todos os dias, inclusive à noite e em feriados. A equipe confirma valor e previsão antes da coleta, pelo WhatsApp.' },
     answer: { q: 'Empresa de motoboy em Jundiaí', a: 'A Brulezzi Transportes atende empresas de Jundiaí com moto para documento e peça, e com utilitário para caixas e lotes. A chegada à coleta fica em geral entre 15 e 40 minutos, e a coleta pode ser programada entre unidades. Os pedidos entram 24 horas, e a equipe confirma o valor antes.' },
@@ -149,8 +154,8 @@ const cities = withPolos([
     slug: 'motoboy-sumare', cidade: 'Sumaré', img: IMG.frota,
     title: 'Motoboy em Sumaré: Empresa de Entrega 24h',
     description: 'Empresa de motoboy e utilitário em Sumaré: peça e documento de moto, caixas e lotes de utilitário, com rota para Campinas e Hortolândia. Pedido 24h.',
-    h1: 'Motoboy para empresas em Sumaré',
-    lead: 'Empresa de motoboy em Sumaré para indústrias, galpões e escritórios. A nota fiscal precisa chegar ao cliente em Campinas antes do fechamento, e três caixas de reposição vão para a unidade de Hortolândia. Com a Brulezzi Transportes, a nota vai de motoboy e as caixas vão de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias.',
+    h1: 'Motoboy em Sumaré para empresas',
+    lead: 'Empresa de motoboy em Sumaré para indústrias, galpões e escritórios. Nota fiscal, contrato e peça de linha vão de moto para Campinas e Hortolândia, e caixas vão de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias.',
     extra: { h: 'Coletas entre indústrias', p: 'Peça de linha, nota fiscal e contrato entre indústrias e galpões de Sumaré, Campinas e Hortolândia.' },
     local: '<h2>Coleta e entrega entre Sumaré e Campinas</h2><p>A Anhanguera corta Sumaré, e a cidade faz divisa com Campinas e Hortolândia. As indústrias e os galpões daqui trocam material com as vizinhas várias vezes por dia. A chegada à coleta fica em geral entre 15 e 40 minutos.</p><p>Peça e documento vão de moto; lote e equipamento vão de <a href="/veiculo-utilitario/">utilitário</a>, com ajudante quando a empresa pedir. Informe na conversa o endereço, o setor que recebe e o horário. Para rota fixa, veja o <a href="/motoboy-para-empresas/">contrato mensal de motoboy</a>. Quem opera também em <a href="/motoboy-hortolandia/">Hortolândia</a> usa o mesmo contato.</p>',
     faq: { q: 'Levam documentos e peças entre Sumaré e Campinas?', a: 'Sim. Documento e peça vão de moto, e caixas vão de utilitário, entre Sumaré, Campinas e Hortolândia, em entrega avulsa ou rota recorrente. A equipe confirma valor e previsão antes da coleta.' },
@@ -162,8 +167,8 @@ const cities = withPolos([
     slug: 'motoboy-valinhos', cidade: 'Valinhos', img: IMG.semaforo,
     title: 'Motoboy em Valinhos para Empresas: Entrega 24h',
     description: 'Motoboy e utilitário em Valinhos para empresas: documentos, malotes e caixas entre Valinhos, Campinas e Vinhedo, avulso ou em rota fixa. Pedido 24h.',
-    h1: 'Motoboy para empresas em Valinhos',
-    lead: 'Motoboy em Valinhos para empresas, avulso ou em rota fixa. O malote sai para Campinas toda manhã, e as caixas precisam chegar a Vinhedo à tarde. A Brulezzi Transportes leva o malote de moto e as caixas de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias.',
+    h1: 'Motoboy em Valinhos para empresas',
+    lead: 'Motoboy em Valinhos para empresas, avulso ou em rota fixa para Campinas e Vinhedo. Malote e documento vão de moto, e caixas vão de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias.',
     extra: { h: 'Rotina entre unidades', p: 'Documentos e malotes entre unidades de Valinhos, Campinas e Vinhedo, em horário combinado.' },
     local: '<h2>Entregas rápidas em Valinhos</h2><p>Valinhos fica entre Campinas e Vinhedo, com acesso pela Anhanguera e pela Rodovia Flávio de Carvalho, onde ficam indústrias e comércio da cidade. Para a empresa daqui, quase tudo é rotina curta: o documento do dia, o malote da unidade vizinha, a peça que sai de manhã. Quando a carga não cabe na moto, vai de <a href="/veiculo-utilitario/">utilitário</a>. A chegada à coleta fica em geral entre 15 e 40 minutos.</p><p>Combine frequência, paradas e janela de coleta na conversa. Para rota repetida, o <a href="/motoboy-para-empresas/">contrato mensal</a> evita pedir toda vez. Para o que não pode esperar, veja o <a href="/motoboy-24h/">motoboy urgente 24 horas</a>.</p>',
     faq: { q: 'Dá para ter rota fixa?', a: 'Dá. Para demanda recorrente, combinamos rota fixa ou sob demanda, ajustada à rotina da sua empresa.' },
@@ -175,8 +180,8 @@ const cities = withPolos([
     slug: 'motoboy-vinhedo', cidade: 'Vinhedo', img: IMG.empresas,
     title: 'Motoboy em Vinhedo para Empresas: Entrega 24h',
     description: 'Motoboy e utilitário em Vinhedo para empresas: documentos, peças e caixas entre Vinhedo, Valinhos, Campinas e Jundiaí. Pedido 24h; valor antes da coleta.',
-    h1: 'Motoboy para empresas em Vinhedo',
-    lead: 'Motoboy em Vinhedo para empresas da cidade e da Anhanguera. A fábrica na beira da pista precisa mandar uma peça para Jundiaí e um contrato para Campinas antes das cinco. A Brulezzi Transportes leva o envelope e a peça pequena de moto, e caixas e lotes de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas; de madrugada, o horário da coleta é combinado.',
+    h1: 'Motoboy em Vinhedo para empresas',
+    lead: 'Motoboy em Vinhedo para empresas da cidade e da Anhanguera, com rota para Valinhos, Campinas e Jundiaí. Documento e peça pequena vão de moto, e caixas e lotes vão de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas; de madrugada, o horário da coleta é combinado.',
     extra: { h: 'Indústrias nas rodovias', p: 'Documentos e peças entre empresas da Anhanguera e da Bandeirantes e as cidades de Valinhos e Campinas.' },
     local: '<h2>Empresa de motoboy em Vinhedo</h2><p>Vinhedo fica na Anhanguera, entre Valinhos e Jundiaí, com acesso à Bandeirantes. Muitas empresas ficam à beira da pista, com saída para Campinas de um lado e para Jundiaí e a capital do outro. A chegada à coleta fica em geral entre 15 e 40 minutos.</p><p>Documento e peça avulsa vão de moto. Caixas, lotes e equipamentos vão de <a href="/veiculo-utilitario/">utilitário</a>, com ajudante quando a empresa pedir. Informe o volume e as regras de recebimento na conversa. Para as cidades vizinhas, veja <a href="/motoboy-jundiai/">Jundiaí</a> e <a href="/motoboy-valinhos/">Valinhos</a>.</p>',
     faq: { q: 'Levam documentos entre Vinhedo, Valinhos e Campinas?', a: 'Sim. Documento e peça vão de moto, e caixas vão de utilitário, em entrega avulsa ou rota recorrente. A equipe confirma valor e previsão antes da coleta.' },
@@ -192,13 +197,12 @@ const cities = withPolos([
   crumb: 'Motoboy para empresas em ' + c.cidade,
   eyebrow: 'Coletas para empresas · ' + c.cidade,
   h1: c.h1, lead: c.lead, img: c.img,
-  casesTitle: ['Pedidos do dia a dia', 'O que as empresas mandam', 'Envios mais comuns'][i % 3],
-  howTitle: ['Como pedir pelo WhatsApp', 'Pedido em três passos', 'Como fazer o pedido'][(i + 1) % 3],
+  city: true, real: REAL[c.slug], realTitle: `Motoboy em ${c.cidade}: entregas que já fizemos`,
+  howTitle: `Como pedir motoboy em ${c.cidade}`,
   faqTitle: ['Dúvidas antes de pedir', 'O que as empresas perguntam', 'Antes do primeiro pedido'][(i + 2) % 3],
   answer: c.answer,
-  cases: CITY_CASES(c.cidade, c.extra),
-  local: c.local + localExtra(c, all),
-  faqs: [c.faq, c.faq2, c.faqPrice, c.faqExtra, (LOCAL[c.slug] || {}).faq, FAQ.como, FAQ.horario, FAQ.comprovante].filter(Boolean),
+  local: c.local + (KEEP_EXTRA.includes(c.slug) ? `<h2>${c.extra.h}</h2><p>${c.extra.p}</p>` : '') + localExtra(c, all),
+  faqs: [c.faq, c.faq2, c.faqPrice, c.faqExtra, (LOCAL[c.slug] || {}).faq].filter(Boolean),
   finalTitle: [`Coleta em ${c.cidade} hoje?`, `Precisa de coleta em ${c.cidade}?`, `Tem envio saindo de ${c.cidade}?`][i % 3],
   serviceType: 'Motoboy e utilitário para empresas',
   areaServed: [c.cidade, 'Campinas']

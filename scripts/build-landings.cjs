@@ -131,6 +131,32 @@ function proof() {
   </section>`;
 }
 
+// Páginas de cidade: um bloco curto no lugar dos três blocos iguais (passos, veículos e prova), que ficam na home e em /veiculo-utilitario/.
+function cityHow(p) {
+  const logo = (l, hidden) => `<div class="logo"${hidden ? ' aria-hidden="true"' : ''}><img src="/assets/clientes/${l[0]}" alt="${l[1]}" loading="lazy" width="${l[2]}" height="${l[3]}" decoding="async"></div>`;
+  return `<section class="section section-paper2" id="como-funciona">
+    <div class="wrap">
+      <h2>${p.howTitle}</h2>
+      <p class="section-lead">Mande a carga, o peso e os dois endereços. A equipe indica moto ou <a href="/veiculo-utilitario/">utilitário</a> e envia o valor antes da coleta. Na entrega, fica o registro de quem recebeu, e a nota fiscal sai para a empresa.</p>
+      <div class="logo-marquee" role="group" aria-label="Clientes atendidos"><div class="logo-track">${LOGOS.map(l => logo(l)).join('')}${LOGOS.map(l => logo(l, true)).join('')}</div></div>
+      <p class="logos-cap">Algumas das empresas atendidas desde 2018.</p>
+    </div>
+  </section>`;
+}
+
+// Só aparece na cidade que tem entrega real registrada no CRM.
+function realJobs(p) {
+  if (!p.real) return '';
+  const items = p.real.map(([h, t], i) => `<article class="case case-plain reveal"><span class="case-n">${String(i + 1).padStart(2, '0')}</span><div><h3>${h}</h3><p>${t}</p></div></article>`).join('');
+  return `<section class="section" id="entregas-feitas">
+    <div class="wrap">
+      <h2>${p.realTitle}</h2>
+      <p class="section-lead">${p.real.length > 1 ? 'Pedidos' : 'Pedido'} de dezembro de 2026, sem o nome do cliente.</p>
+      <div class="cases">${items}</div>
+    </div>
+  </section>`;
+}
+
 function prose(html) {
   const rows = html.split(/(?=<h2>)/).filter(Boolean).map(b => {
     const end = b.indexOf('</h2>') + 5;
@@ -239,11 +265,9 @@ ${header(p)}
 <main id="conteudo">
   ${heroSection(p)}
   ${answerSection(p)}
-  ${how(p)}
-  ${cases(p)}
-  ${vehicles()}
-  ${proof()}
+  ${p.city ? realJobs(p) : how(p) + '\n  ' + cases(p) + '\n  ' + vehicles() + '\n  ' + proof()}
   ${p.home ? (p.local ? prose(p.local) : '') + homeExtras() : prose(p.local)}
+  ${p.city ? cityHow(p) : ''}
   ${faq(p)}
   ${finalCta(p, p.finalTitle)}
 </main>
