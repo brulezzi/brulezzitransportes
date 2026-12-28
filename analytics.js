@@ -106,7 +106,7 @@
     panel.className = "privacy-choice";
     panel.setAttribute("aria-label", "Preferências de privacidade");
     var text = document.createElement("p");
-    text.textContent = "Usamos o Google Analytics para entender as visitas e os cliques de contato. Você pode recusar a qualquer momento.";
+    text.textContent = "Usamos o Google Analytics para medir visitas e cliques de contato. Você pode recusar.";
     panel.appendChild(text);
     [["Entendi", "accepted"], ["Recusar", "rejected"]].forEach(function (item) {
       var button = document.createElement("button");
