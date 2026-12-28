@@ -45,7 +45,7 @@ const LOCAL = {
     near: ['motoboy-guarulhos', 'motoboy-jundiai', 'motoboy-santos', '/']
   },
   'motoboy-guarulhos': { near: ['motoboy-sao-paulo', 'motoboy-jundiai', '/'] },
-  'motoboy-hortolandia': { b: 'Jardim Amanda, Jardim Rosolém, Remanso Campineiro, Jardim Nova Hortolândia e Centro', near: ['motoboy-sumare', 'motoboy-paulinia', '/'] },
+  'motoboy-hortolandia': { faq: { q: 'Qual o número de um motoboy perto de mim em Hortolândia?', a: 'O WhatsApp da Brulezzi Transportes é (19) 99244-5953. Mande o endereço da coleta, e a equipe procura o motoboy disponível mais perto dele. O atendimento é para empresas, 24 horas.' }, b: 'Jardim Amanda, Jardim Rosolém, Remanso Campineiro, Jardim Nova Hortolândia e Centro', near: ['motoboy-sumare', 'motoboy-paulinia', '/'] },
   'motoboy-paulinia': { b: 'Betel, João Aranha, Morumbi, Monte Alegre e Centro', near: ['motoboy-sumare', 'motoboy-hortolandia', '/'] },
   'motoboy-rio-claro': { b: 'Distrito Industrial, Cidade Jardim e Centro', r: 'Santa Gertrudes, Cordeirópolis, Limeira e Piracicaba', near: ['/', 'motoboy-sumare', 'motoboy-sao-paulo'] },
   'motoboy-jundiai': {
@@ -71,6 +71,17 @@ function withPolos(list) {
   const out = list.map(c => polos.find(p => p.slug === c.slug) || c);
   return [...polos.filter(p => !out.includes(p)), ...out];
 }
+// Distâncias pela rota do Google Maps, de prefeitura a prefeitura (Viracopos: até o aeroporto), consultadas em 28/12/2026. Arredondadas. Cada cidade tem texto próprio.
+const ROTAS = {
+  'motoboy-indaiatuba': '<h2>De Indaiatuba para Salto, Viracopos e Campinas</h2><p>A distância é o que mais pesa no valor. Pela rota do Google Maps, saindo da prefeitura de Indaiatuba:</p><ul><li>Salto: 12 km</li><li>Aeroporto de Viracopos: 19 km</li><li>Campinas: 33 km</li><li>Itu: 33 km</li><li>São Paulo: 108 km</li></ul>',
+  'motoboy-jundiai': '<h2>Distância de Jundiaí até as cidades vizinhas</h2><p>Quem envia de Jundiaí está mais perto de Louveira e Itupeva do que da capital. Pelo Google Maps, a partir da prefeitura:</p><ul><li>Louveira: 16 km</li><li>Itupeva: 18 km</li><li>Campinas: 39 km</li><li>São Paulo: 64 km</li></ul>',
+  'motoboy-hortolandia': '<h2>Sumaré e Campinas ficam a menos de 15 km</h2><p>De prefeitura a prefeitura, o Google Maps marca 14 km de Hortolândia a Sumaré e 15 km até Campinas. Monte Mor fica a 20 km, e o Aeroporto de Viracopos, a 28 km. São rotas curtas, que costumam caber no mesmo dia. Já a capital fica a 110 km, então avise o horário-limite logo no começo da conversa.</p>',
+  'motoboy-sumare': '<h2>Motoboy de Sumaré para Nova Odessa e Americana</h2><p>Além de Campinas e Hortolândia, Sumaré tem outras vizinhas por perto. Nova Odessa está a 7 km e Americana a 13 km, a mesma distância de Hortolândia. Paulínia fica a 18 km e Campinas a 30 km. As medidas são da rota do Google Maps, de uma prefeitura à outra.</p><p>Se a mesma coleta precisa passar em duas dessas cidades, mande todas as paradas de uma vez. O valor já sai para a rota inteira.</p>',
+  'motoboy-valinhos': '<h2>Quanto Valinhos fica de Campinas, Vinhedo e Itatiba</h2><p>Vinhedo está a 8 km, e Campinas, a 11 km. Itatiba fica a 20 km, e o Aeroporto de Viracopos, a 23 km. Para São Paulo são 88 km. É a rota do Google Maps entre as prefeituras; do seu endereço, a equipe confere na hora de passar o valor.</p>',
+  'motoboy-vinhedo': '<h2>Valinhos e Louveira a menos de 10 km de Vinhedo</h2><p>No Google Maps, de prefeitura a prefeitura, Valinhos fica a 7 km e Louveira a 9 km. Depois vêm Viracopos, com 21 km, Jundiaí, com 23 km, e Campinas, com 25 km. São Paulo está a 79 km.</p><p>Na hora de pedir, diga em qual lado da Anhanguera fica a empresa. O retorno da rodovia muda o caminho e pode mudar o valor.</p>',
+  'motoboy-paulinia': '<h2>Rotas saindo de Paulínia</h2><ul><li>Sumaré: 17 km</li><li>Campinas: 19 km</li><li>Cosmópolis: 24 km</li><li>Aeroporto de Viracopos: 36 km</li><li>São Paulo: 118 km</li></ul><p>Distâncias do Google Maps, contadas da prefeitura. Para quem está no polo, o que mais segura a coleta costuma ser a portaria, e não a estrada. Deixe o nome do motoboy liberado antes.</p>',
+  'motoboy-rio-claro': '<h2>Araras, Limeira e Piracicaba a partir de Rio Claro</h2><p>As três ficam a até 40 km: Araras a 25 km, Limeira a 30 km e Piracicaba a 40 km. Campinas está a 86 km e São Paulo a 178 km, pela rota do Google Maps entre as prefeituras. Nas viagens mais longas, vale combinar a coleta para o começo da manhã.</p>'
+};
 const joinE = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0];
 function localExtra(c, all) {
   const x = LOCAL[c.slug] || {};
@@ -78,6 +89,7 @@ function localExtra(c, all) {
   let out = x.html || '';
   const fecho = ['Mande o endereço com número, e a equipe responde com valor e previsão.', 'Com o endereço completo, a equipe já passa valor e previsão na conversa.', 'Mande o endereço com número e receba o valor na conversa.'][c.cidade.length % 3];
   if (x.b) out += `<h2>Bairros atendidos em ${c.cidade}</h2><p>As coletas saem de empresas de toda a cidade, como ${x.b}.${x.r ? ` Também atendemos ${x.r}.` : ''} ${fecho}</p>`;
+  out += ROTAS[c.slug] || '';
   if (x.near) out += `<h2>Cidades perto de ${c.cidade}</h2><p>Veja também ${joinE(x.near.map(s => `<a href="${s === '/' ? '/' : '/' + s + '/'}">motoboy em ${name(s)}</a>`))}.</p>`;
   return out;
 }
@@ -86,7 +98,7 @@ const cities = withPolos([
   {
     slug: 'motoboy-hortolandia', cidade: 'Hortolândia', img: IMG.deposito,
     title: 'Motoboy em Hortolândia para Empresas 24h',
-    description: 'Motoboy e utilitário em Hortolândia para empresas: peça, documento e malote de moto; caixas e lotes de utilitário. Pedido 24h; valor antes da coleta.',
+    description: 'Motoboy em Hortolândia 24h para empresas: peça, documento e malote de moto; caixas de utilitário. Valor antes da coleta. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Hortolândia para empresas',
     lead: 'Motoboy em Hortolândia para empresas, com pedido 24 horas, todos os dias. Peça, ferramenta e documento vão de moto entre as indústrias da cidade, Campinas e Sumaré. Caixas, lotes e equipamentos vão de utilitário, da Fiorino ao Iveco.',
     extra: { h: 'Indústrias e galpões', p: 'Ferramenta que ficou na outra unidade, documento para assinar na fábrica vizinha. Vai de moto no mesmo dia.' },
@@ -99,7 +111,7 @@ const cities = withPolos([
   {
     slug: 'motoboy-paulinia', cidade: 'Paulínia', img: IMG.central,
     title: 'Motoboy em Paulínia para Empresas 24h',
-    description: 'Motoboy e utilitário em Paulínia para empresas: documentos, peças, caixas e lotes entre o polo industrial, Campinas e SP. 24h; valor antes da coleta.',
+    description: 'Motoboy em Paulínia 24h para empresas do polo industrial: laudo, contrato e peça até Campinas. Valor antes da coleta. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Paulínia para empresas',
     lead: 'Motoboy em Paulínia para empresas do polo industrial e da cidade, com pedido 24 horas, todos os dias. Laudo, contrato e peça de reposição vão de moto. Material em volume vai de utilitário, da Fiorino ao Iveco, avulso ou em rota fixa.',
     extra: { h: 'Polo industrial', p: 'Laudos, contratos, malotes e peças de reposição entre empresas do polo industrial e Campinas.' },
@@ -112,7 +124,7 @@ const cities = withPolos([
   {
     slug: 'motoboy-rio-claro', cidade: 'Rio Claro', img: IMG.mapa,
     title: 'Motoboy em Rio Claro: Entrega para Empresas 24h',
-    description: 'Motoboy e utilitário em Rio Claro para empresas: documentos, peças e material técnico, com rota para Campinas. Pedido 24h; valor antes da coleta.',
+    description: 'Motoboy em Rio Claro 24h para empresas: entregas rápidas na cidade, em Limeira, Piracicaba e Campinas. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Rio Claro para empresas',
     lead: 'Motoboy em Rio Claro para empresas, com entregas rápidas na cidade e rota para Campinas. Documento e instrumental vão de moto, e lote de material vai de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias.',
     extra: { h: 'Material cirúrgico e laboratorial', p: 'Documento e instrumental entre empresas do setor em Rio Claro e Campinas. O que pede cuidado especial é avaliado antes.' },
@@ -125,7 +137,7 @@ const cities = withPolos([
   {
     slug: 'motoboy-jundiai', cidade: 'Jundiaí', img: IMG.deposito,
     title: 'Motoboy em Jundiaí 24h para Empresas e Entregas Rápidas',
-    description: 'Motoboy em Jundiaí para empresas, 24h: entregas rápidas, coleta programada e rota para Campinas e São Paulo, de moto ou utilitário. Valor antes da coleta.',
+    description: 'Motoboy em Jundiaí 24h para empresas: entregas rápidas na cidade, coleta programada e rota para Campinas e São Paulo. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Jundiaí para empresas',
     lead: 'Motoboy em Jundiaí para empresas, com entregas rápidas e coleta programada para São Paulo e Campinas. Documento e peça vão de moto. Lote de centro de distribuição vai de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias.',
     extra: { h: 'Centros de distribuição', p: 'Lote que troca de unidade, reposição para a loja, documento urgente para a matriz.' },
@@ -139,9 +151,9 @@ const cities = withPolos([
   {
     slug: 'motoboy-indaiatuba', cidade: 'Indaiatuba', img: IMG.frota,
     title: 'Motoboy em Indaiatuba 24h para Empresas e Entregas Rápidas',
-    description: 'Motoboy e utilitário em Indaiatuba para empresas, 24h: entregas rápidas de documento, peça e caixas para Campinas e Viracopos. Valor antes da coleta.',
+    description: 'Motoboy em Indaiatuba 24h para empresas: documento, peça e caixa na cidade, para Campinas e Viracopos. Valor antes da coleta. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Indaiatuba para empresas',
-    lead: 'Motoboy em Indaiatuba para empresas, com entregas rápidas para Campinas e Viracopos. O documento de embarque precisa chegar ao aeroporto antes do fechamento, e a peça de reposição vai para uma fábrica em Campinas. A Brulezzi Transportes leva documento e peça de motoboy; caixas e lotes vão de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias.',
+    lead: 'Precisa de motoboy em Indaiatuba? Mande os dois endereços no WhatsApp e receba o valor antes da coleta. Documento e peça vão de moto; caixas e lotes vão de utilitário, da Fiorino ao Iveco. Para empresas, 24 horas, todos os dias.',
     extra: { h: 'Distritos industriais e Viracopos', p: 'Documentos e peças entre os distritos industriais, Campinas e a região do Aeroporto de Viracopos.' },
     local: '<h2>Empresa de motoboy em Indaiatuba</h2><p>Ao longo da SP-75, que liga Indaiatuba a Campinas e passa perto de Viracopos, ficam os distritos industriais da cidade, com fábricas, fornecedores e operações de logística que pedem serviço de motoboy para peça, contrato e malote no mesmo dia.</p><p>Na conversa, informe as regras de acesso do local e o horário de recebimento. Quem despacha carga ou documento pelo aeroporto pode ver a página de <a href="/despacho-aeroportos/">despacho em aeroportos</a>. Para volume maior, veja o <a href="/veiculo-utilitario/">frete com utilitário</a>. Para rota fixa, veja o <a href="/motoboy-para-empresas/">contrato mensal de motoboy</a>.</p>',
     faq: { q: 'Preciso de contrato para pedir?', a: 'Não. O pedido avulso dispensa contrato. Clique em Cotar no WhatsApp e informe carga, endereços e horário. A equipe indica moto ou utilitário, confere a rota e confirma valor e previsão antes da coleta.' },
@@ -153,11 +165,11 @@ const cities = withPolos([
   {
     slug: 'motoboy-sumare', cidade: 'Sumaré', img: IMG.frota,
     title: 'Motoboy em Sumaré: Empresa de Entrega 24h',
-    description: 'Empresa de motoboy e utilitário em Sumaré: peça e documento de moto, caixas e lotes de utilitário, com rota para Campinas e Hortolândia. Pedido 24h.',
+    description: 'Empresa de motoboy em Sumaré, 24h: peça e documento de moto, caixas de utilitário, até Campinas, Hortolândia e Americana. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Sumaré para empresas',
     lead: 'Empresa de motoboy em Sumaré para indústrias, galpões e escritórios. Nota fiscal, contrato e peça de linha vão de moto para Campinas e Hortolândia, e caixas vão de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias.',
     extra: { h: 'Coletas entre indústrias', p: 'Peça de linha, nota fiscal e contrato entre indústrias e galpões de Sumaré, Campinas e Hortolândia.' },
-    local: '<h2>Coleta e entrega entre Sumaré e Campinas</h2><p>A Anhanguera corta Sumaré, e a cidade faz divisa com Campinas e Hortolândia. As indústrias e os galpões daqui trocam material com as vizinhas várias vezes por dia. A chegada à coleta fica em geral entre 15 e 40 minutos.</p><p>Peça e documento vão de moto; lote e equipamento vão de <a href="/veiculo-utilitario/">utilitário</a>, com ajudante quando a empresa pedir. Informe na conversa o endereço, o setor que recebe e o horário. Para rota fixa, veja o <a href="/motoboy-para-empresas/">contrato mensal de motoboy</a>. Quem opera também em <a href="/motoboy-hortolandia/">Hortolândia</a> usa o mesmo contato.</p>',
+    local: '<h2>Coleta e entrega entre Sumaré e Campinas</h2><p>A Anhanguera corta Sumaré, e a cidade faz divisa com Campinas e Hortolândia. As indústrias e os galpões daqui trocam material com as vizinhas várias vezes por dia: a peça que falta na linha, a nota que tem de acompanhar a carga, o contrato para assinar.</p><p>Diga o setor que recebe e até que horas a portaria funciona. O que não cabe na moto vai no <a href="/veiculo-utilitario/">frete com utilitário</a>, e a rota de toda semana pode virar <a href="/motoboy-para-empresas/">contrato mensal</a>. Quem opera também em <a href="/motoboy-hortolandia/">Hortolândia</a> usa o mesmo contato.</p>',
     faq: { q: 'Levam documentos e peças entre Sumaré e Campinas?', a: 'Sim. Documento e peça vão de moto, e caixas vão de utilitário, entre Sumaré, Campinas e Hortolândia, em entrega avulsa ou rota recorrente. A equipe confirma valor e previsão antes da coleta.' },
     faq2: { q: 'Atendem todo dia, inclusive à noite?', a: 'Sim. A Brulezzi Transportes recebe pedidos 24 horas, todos os dias, inclusive à noite e em feriados. De madrugada, o horário da coleta é combinado à parte antes de ela sair.' },
     answer: { q: 'Motoboy em Sumaré para empresas', a: 'A Brulezzi Transportes manda moto ou utilitário para indústrias e galpões de Sumaré, com pedido 24 horas, todos os dias. Documento e peça vão de moto; caixas e lotes vão de utilitário. O valor chega pelo WhatsApp antes da coleta.' },
@@ -166,7 +178,7 @@ const cities = withPolos([
   {
     slug: 'motoboy-valinhos', cidade: 'Valinhos', img: IMG.semaforo,
     title: 'Motoboy em Valinhos para Empresas: Entrega 24h',
-    description: 'Motoboy e utilitário em Valinhos para empresas: documentos, malotes e caixas entre Valinhos, Campinas e Vinhedo, avulso ou em rota fixa. Pedido 24h.',
+    description: 'Motoboy em Valinhos 24h para empresas: documento, malote e caixa para Campinas e Vinhedo, avulso ou em rota fixa. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Valinhos para empresas',
     lead: 'Motoboy em Valinhos para empresas, avulso ou em rota fixa para Campinas e Vinhedo. Malote e documento vão de moto, e caixas vão de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias.',
     extra: { h: 'Rotina entre unidades', p: 'Documentos e malotes entre unidades de Valinhos, Campinas e Vinhedo, em horário combinado.' },
@@ -179,7 +191,7 @@ const cities = withPolos([
   {
     slug: 'motoboy-vinhedo', cidade: 'Vinhedo', img: IMG.empresas,
     title: 'Motoboy em Vinhedo para Empresas: Entrega 24h',
-    description: 'Motoboy e utilitário em Vinhedo para empresas: documentos, peças e caixas entre Vinhedo, Valinhos, Campinas e Jundiaí. Pedido 24h; valor antes da coleta.',
+    description: 'Motoboy em Vinhedo 24h para empresas: documento, peça e caixa para Valinhos, Jundiaí e Campinas. Valor antes da coleta. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Vinhedo para empresas',
     lead: 'Motoboy em Vinhedo para empresas da cidade e da Anhanguera, com rota para Valinhos, Campinas e Jundiaí. Documento e peça pequena vão de moto, e caixas e lotes vão de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas; de madrugada, o horário da coleta é combinado.',
     extra: { h: 'Indústrias nas rodovias', p: 'Documentos e peças entre empresas da Anhanguera e da Bandeirantes e as cidades de Valinhos e Campinas.' },
