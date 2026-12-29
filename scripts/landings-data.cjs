@@ -224,12 +224,12 @@ const services = [
   {
     path: '/motoboy-24h/', code: 'site-motoboy-urgente',
     waText: 'Olá! Preciso de um motoboy urgente para minha empresa.',
-    title: 'Motoboy e Utilitário Urgentes 24h para Empresas',
-    description: 'Motoboy e utilitário urgentes para empresas em Campinas e SP: documento, peça, caixas e lotes que precisam sair hoje. Pedido 24h, valor antes da coleta.',
-    crumb: 'Motoboy urgente em Campinas', eyebrow: 'Coleta urgente · Campinas e todo o estado de SP',
-    h1: 'Motoboy e utilitário urgentes 24 horas para empresas em Campinas',
-    lead: 'Precisa de motoboy urgente? Documento, peça ou lote de caixas que não pode esperar sai hoje. O envelope vai de moto, e a carga maior vai de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias; de madrugada, o horário da coleta é combinado. O valor chega antes da coleta.',
-    answer: { q: 'Motoboy 24 horas em Campinas', a: 'A Brulezzi Transportes recebe pedidos de empresas 24 horas, todos os dias, de moto e de utilitário. Em Campinas, a chegada à coleta fica entre 15 e 30 minutos; nas outras cidades do corredor, em geral entre 15 e 40. De madrugada, o horário é combinado à parte. O assistente do WhatsApp responde 24 horas, e a equipe manda o valor antes da coleta.' },
+    title: 'Motoboy 24 Horas e Entrega Urgente para Empresas',
+    description: 'Precisa de motoboy urgente? Documento e peça vão de moto, caixa e lote vão de utilitário. Pedido 24 horas, todos os dias. WhatsApp (19) 99244-5953.',
+    crumb: 'Motoboy 24 horas e urgente', eyebrow: 'Coleta urgente · Campinas e todo o estado de SP',
+    h1: 'Motoboy 24 horas e entrega urgente para empresas, de moto ou utilitário',
+    lead: 'Precisa de motoboy urgente? Mande no WhatsApp a coleta, a entrega e o que vai ser levado. A equipe confere quem está perto e passa o valor antes de sair. Documento e peça vão de moto; caixa e lote vão de utilitário, da Fiorino ao Iveco. O pedido entra 24 horas, todos os dias.',
+    answer: { q: 'Tem motoboy à noite e de madrugada?', a: 'Tem. A Brulezzi Transportes recebe pedidos de empresas 24 horas, todos os dias, de moto e de utilitário. À noite, a equipe procura quem está disponível mais perto da coleta. De madrugada, o horário é combinado antes de sair. Em Campinas, a chegada à coleta fica entre 15 e 30 minutos; nas cidades vizinhas, em geral entre 15 e 40.' },
     howTitle: 'Pedido urgente pelo WhatsApp',
     faqTitle: 'Dúvidas sobre coleta urgente',
     img: IMG.semaforo,
@@ -240,7 +240,7 @@ const services = [
       { h: 'Lote para hoje', p: 'Caixas, estoque ou equipamento que precisa trocar de unidade no mesmo dia. Vai de Fiorino, pickup, van, HR ou Iveco, com ajudante quando a empresa pedir. Para HR e Iveco, a equipe confirma a disponibilidade e o horário junto com o valor.' },
       { h: 'Pedido fora do expediente', p: 'À noite, no sábado, no domingo ou no feriado, o assistente do WhatsApp recebe o pedido. De madrugada, a equipe combina o horário da coleta.' }
     ],
-    local: '<h2>Como evitar atraso na portaria</h2><p>A coleta e entrega no mesmo dia costuma travar na portaria. Se o prédio pede cadastro, se a doca fecha às 17h ou se só um setor pode receber, avise na conversa. Assim o motoboy ou o motorista não perde tempo na porta.</p><p>Para conhecer cada veículo, veja o <a href="/veiculo-utilitario/">frete com utilitário</a>. Quando a urgência vira rotina, o <a href="/motoboy-para-empresas/">contrato mensal de motoboy</a> fixa rota e horário. Para entender o que entra no valor, leia <a href="/blog/quanto-custa-motoboy-campinas/">quanto custa um motoboy em Campinas</a>.</p>',
+    local: '<h2>O que mandar para a entrega urgente sair logo</h2><p>O que mais atrasa uma urgência é informação faltando. Mande tudo na primeira mensagem:</p><ul><li>endereço da coleta e da entrega, com número;</li><li>o que é, com tamanho e peso;</li><li>até que horas precisa chegar;</li><li>nome de quem entrega e de quem recebe;</li><li>se o prédio pede cadastro ou se a doca tem hora para fechar.</li></ul><p>Se a coleta é na cidade, veja também o <a href="/">motoboy em Campinas</a>. Para carga maior, veja o <a href="/veiculo-utilitario/">frete com utilitário</a>. Quando a urgência vira rotina, o <a href="/motoboy-para-empresas/">contrato mensal de motoboy</a> fixa rota e horário. E para saber o que entra no valor, leia <a href="/blog/quanto-custa-motoboy-campinas/">quanto custa um motoboy</a>.</p>',
     faqs: [
       { q: 'Como peço uma coleta urgente?', a: 'Clique em Cotar no WhatsApp. A conversa abre com o serviço desta página, e o assistente pergunta carga, peso, endereços e horário. A equipe confere a rota e envia o valor.' },
       { q: 'Tem motoboy 24 horas no fim de semana?', a: 'Tem. O pedido entra 24 horas, todos os dias, inclusive no fim de semana e no feriado. De madrugada, o horário da coleta é combinado à parte, antes de ela sair.' },
