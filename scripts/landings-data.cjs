@@ -433,7 +433,7 @@ const home = {
     { q: 'Tem motoboy perto de mim?', a: 'Tem. A Brulezzi cobre Campinas e o estado de São Paulo inteiro, com coleta feita por um parceiro que já está na cidade da sua empresa. Rio de Janeiro, Paraná e Santa Catarina são combinados à parte.' },
     { q: 'Tem nota fiscal e comprovante?', a: 'Sim. A Brulezzi Transportes emite nota fiscal de serviço para a empresa contratante (CNPJ 40.767.846/0001-76). Na entrega, o motoboy ou o motorista do utilitário registra nome, documento e setor de quem recebeu. Desde 2018, nenhuma carga foi perdida ou danificada.' },
     { q: 'Em quanto tempo o motoboy chega?', a: 'Em Campinas, de 15 a 30 minutos. Nas outras cidades do corredor, como São Paulo, Guarulhos, Santos, Jundiaí, Limeira e Rio Claro, em geral de 15 a 40 minutos. De madrugada, em cidade distante ou fora de rota, o horário é combinado à parte. O tempo de entrega depende da rota.' },
-    { q: 'Onde fica a empresa e qual é o CNPJ?', a: 'Na Avenida Andrade Neves, 365, Centro, Campinas-SP. O CNPJ da Brulezzi Transportes é 40.767.846/0001-76. A nota fiscal é emitida para a empresa contratante, e a cotação sai pelo WhatsApp (19) 99244-5953, com valor confirmado antes da coleta.' }
+    { q: 'Onde fica a empresa e qual é o CNPJ?', a: 'A Brulezzi Transportes é de Campinas-SP, e a coleta é feita no endereço da sua empresa. O CNPJ é 40.767.846/0001-76. A nota fiscal é emitida para a empresa contratante, e a cotação sai pelo WhatsApp (19) 99244-5953, com valor confirmado antes da coleta.' }
   ],
   finalTitle: 'Tem uma coleta para hoje?'
 };

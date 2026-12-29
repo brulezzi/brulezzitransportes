@@ -80,7 +80,7 @@ Todos precisam passar. O GitHub roda os mesmos comandos antes de publicar.
 | CNPJ | 40.767.846/0001-76 |
 | WhatsApp | (19) 99244-5953 |
 | E-mail público | comercial@motoboycampinas24h.com |
-| Endereço | Avenida Andrade Neves, 365 - Centro, Campinas - SP |
+| Endereço | Não publicar rua (o antigo saiu do site em 29/12/2026). Usar só Campinas-SP |
 | Cobertura | Campinas, Americana, Rio Claro, Jundiaí, São Paulo + região metropolitana e interior |
 
 ## Pendências importantes (ver Cockpit completo pra detalhe)
