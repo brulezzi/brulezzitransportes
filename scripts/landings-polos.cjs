@@ -19,7 +19,7 @@ module.exports = {
       faqExtra: { q: 'Atendem confecção no Brás e no Bom Retiro?', a: 'Atendemos. A amostra de tecido e a peça piloto vão de moto até o comprador ou a oficina. Fardos de roupa, caixas de mostruário e reposição de loja vão de Fiorino, pickup, van, HR ou Iveco, conforme o volume. Informe o endereço com número e o horário de fechamento da loja de destino.' }
     },
     {
-      slug: 'motoboy-guarulhos', cidade: 'Guarulhos', imgKey: 'aeroportos',
+      slug: 'motoboy-guarulhos', cidade: 'Guarulhos', imgKey: 'cargaAerea',
       title: 'Motoboy em Guarulhos 24h: Empresas e Despacho no Aeroporto',
       description: 'Motoboy em Guarulhos 24h para empresas: documento e amostra até o terminal de cargas do GRU, e utilitário até Iveco para caixas e lotes. Nota fiscal.',
       h1: 'Motoboy em Guarulhos para empresas e despacho no aeroporto',
@@ -33,7 +33,7 @@ module.exports = {
       faqExtra: { q: 'Carga maior vai até o terminal do GRU?', a: 'Vai. Caixas e volumes que vão embarcar seguem de Fiorino, pickup, van, HR ou Iveco até o terminal, conforme peso e medidas. A entrada depende da liberação do local, então informe a companhia aérea ou o agente de carga, o horário-limite e o nome de quem recebe.' }
     },
     {
-      slug: 'motoboy-santos', cidade: 'Santos', imgKey: 'mapa',
+      slug: 'motoboy-santos', cidade: 'Santos', imgKey: 'porto',
       title: 'Motoboy em Santos 24h para Empresas e Entregas no Porto',
       description: 'Motoboy em Santos 24h para empresas e despachantes, com entregas no porto, e utilitário até Iveco para caixas e lotes. Nota fiscal para a empresa.',
       h1: 'Motoboy em Santos para empresas e entregas no porto',
@@ -47,7 +47,7 @@ module.exports = {
       faqExtra: { q: 'O utilitário coleta na retroárea?', a: 'Coleta. Fiorino, pickup, van, HR ou Iveco carregam em armazém ou pátio da retroárea, conforme peso e medidas, e levam para a capital, para Campinas ou para outra cidade do estado. A entrada depende da liberação do local, então informe o armazém, a carga e quem libera.' }
     },
     {
-      slug: 'motoboy-barueri', cidade: 'Barueri', imgKey: 'empresas',
+      slug: 'motoboy-barueri', cidade: 'Barueri', imgKey: 'torres',
       title: 'Motoboy e Utilitário em Barueri 24h para Empresas',
       description: 'Motoboy e utilitário para empresas em Barueri, Alphaville e Tamboré, 24h. Envelope vai de moto; caixas e lotes, de Fiorino a Iveco. Nota fiscal.',
       h1: 'Motoboy em Barueri e Alphaville para empresas',
@@ -61,7 +61,7 @@ module.exports = {
       faqExtra: { q: 'Dá para ter rota fixa até a capital?', a: 'Dá. Malote toda manhã de moto, reposição semanal de utilitário: dias, horários e destinos ficam no contrato mensal, que é opcional. O pedido avulso continua sem contrato.' }
     },
     {
-      slug: 'motoboy-osasco', cidade: 'Osasco', imgKey: 'semaforo',
+      slug: 'motoboy-osasco', cidade: 'Osasco', imgKey: 'marginal',
       title: 'Motoboy e Utilitário em Osasco 24h para Empresas',
       description: 'Motoboy e utilitário para empresas em Osasco, 24h. Malote e peça vão de moto; caixas e estoque, de Fiorino a Iveco. Valor antes e nota fiscal.',
       h1: 'Motoboy em Osasco para empresas',
@@ -75,7 +75,7 @@ module.exports = {
       faqExtra: { q: 'Levam documento ao cartório?', a: 'Levamos. Procuração, contrato e documento com prazo vão de moto do escritório ao balcão do cartório, em Osasco ou na capital. Informe o cartório, o horário de fechamento e o que precisa voltar com o motoboy.' }
     },
     {
-      slug: 'motoboy-santo-andre', cidade: 'Santo André', imgKey: 'deposito',
+      slug: 'motoboy-santo-andre', cidade: 'Santo André', imgKey: 'portaria',
       title: 'Motoboy em Santo André 24h para Empresas e Coleta Urgente',
       description: 'Motoboy em Santo André 24h para coleta urgente de peça e documento, e utilitário até Iveco para lotes da indústria do ABC. Valor antes da coleta.',
       h1: 'Motoboy em Santo André para coleta urgente em indústria e escritório',
@@ -89,7 +89,7 @@ module.exports = {
       faqExtra: { q: 'Entregam em portaria de fábrica?', a: 'Entregamos, de moto ou de utilitário. Informe o nome de quem recebe, o setor, o número do pedido ou da nota fiscal e o horário em que a portaria recebe carga. Para utilitário, diga também se a fábrica tem doca.' }
     },
     {
-      slug: 'motoboy-sao-bernardo-do-campo', cidade: 'São Bernardo do Campo', imgKey: 'frota',
+      slug: 'motoboy-sao-bernardo-do-campo', cidade: 'São Bernardo do Campo', imgKey: 'autopecas',
       title: 'Motoboy em São Bernardo do Campo 24h: Coleta Urgente',
       description: 'Motoboy em São Bernardo do Campo 24h para coleta urgente de peça e documento. Lotes da indústria vão de utilitário, até Iveco. Valor antes da coleta.',
       h1: 'Motoboy em São Bernardo do Campo para coleta urgente de peça e documento',

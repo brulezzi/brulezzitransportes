@@ -5,7 +5,7 @@ const { home, services, cities, content } = require('./landings-data.cjs');
 
 const root = path.join(__dirname, '..');
 const SITE = 'https://motoboycampinas24h.com';
-const V = '20261228-celular';
+const V = '20261229-limpo';
 const PHONE = '5519992445953';
 const ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -33,7 +33,7 @@ function header(p) {
 function finalCta(p, title = 'Tem uma coleta para hoje?') {
   return `<section class="final" id="contato">
   <div class="wrap final-inner">
-    <div><h2>${title}</h2><p>Pedido 24 horas, todos os dias. Chame no WhatsApp: a equipe confere a rota, indica moto ou utilitário e envia o valor antes da coleta.</p></div>
+    <div><h2>${title}</h2><p>${p.finalText || 'Pedido 24 horas, todos os dias. Chame no WhatsApp: a equipe confere a rota, indica moto ou utilitário e envia o valor antes da coleta.'}</p></div>
     ${btn(p, 'btn-dark', 'final_whatsapp')}
   </div>
 </section>`;
@@ -206,9 +206,9 @@ function jsonLd(p) {
 }
 
 function heroSection(p) {
-  const cta = `<div class="lp-cta">${btn(p, 'btn-gold btn-lg', 'topo_whatsapp')}<span class="lp-cta-note">${p.home ? '' : 'A conversa abre com o serviço desta página. '}Valor confirmado antes da coleta.</span></div>`;
+  const cta = `<div class="lp-cta">${btn(p, 'btn-gold btn-lg', 'topo_whatsapp')}<span class="lp-cta-note">${p.home || p.solto ? '' : 'A conversa abre com o serviço desta página. '}Valor confirmado antes da coleta.</span></div>`;
   if (p.home) return `<section class="hero" id="home">
-    <img class="hero-img" src="/assets/hero-noite.webp" alt="Motoboy com baú em avenida ao anoitecer, com prédios iluminados ao fundo" width="1344" height="752" decoding="async" fetchpriority="high">
+    <img class="hero-img" src="/assets/hero-dia.webp" srcset="/assets/hero-dia-800.webp 800w, /assets/hero-dia.webp 1280w" sizes="100vw" alt="Motoboy com baú em uma avenida arborizada de cidade do interior, de dia" width="1280" height="720" decoding="async" fetchpriority="high">
     <div class="wrap hero-body">
       <h1>${p.h1}</h1>
       <p class="hero-lead">${p.lead}</p>
@@ -226,7 +226,7 @@ function heroSection(p) {
         <p class="page-lead">${p.lead}</p>
         ${cta}
       </div>
-      <figure class="page-photo"><img src="/assets/paginas/${p.img[0]}" alt="${p.img[1]}" width="1100" height="733" decoding="async" fetchpriority="high"></figure>
+      <figure class="page-photo"><img src="/assets/paginas/${p.img[0]}" srcset="/assets/paginas/${p.img[0].replace('.webp', '-720.webp')} 720w, /assets/paginas/${p.img[0]} 1100w" sizes="(max-width: 960px) 92vw, 44vw" alt="${p.img[1]}" width="1100" height="733" decoding="async" fetchpriority="high"></figure>
     </div>
     <div class="wrap">${STATS}</div>
   </section>`;
@@ -244,9 +244,7 @@ function landing(p) {
 <meta name="description" content="${p.description}">
 <link rel="canonical" href="${url}">
 <link rel="icon" href="/assets/logo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:title" content="${p.title}">
 <meta property="og:description" content="${ogDesc}">
 <meta property="og:image" content="${SITE}/assets/og-capa.jpg">
@@ -293,6 +291,7 @@ for (const c of content) {
   html = replaceOnce(html, /<section class="final"[\s\S]*?<\/section>/, finalCta(c), c.file, 'chamada final');
   html = replaceOnce(html, /<footer class="site-footer">[\s\S]*?<\/footer>/, footer(), c.file, 'rodapé');
   html = replaceOnce(html, /<div class="mobile-bar"[\s\S]*?<\/div>/, mobileBar(c), c.file, 'barra do celular');
+  html = html.replace(/<link rel="preconnect" href="https:\/\/fonts\.googleapis[\s\S]*?family=JetBrains[^>]*>/, '<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>');
   html = html.replace(/<script src="\/quote-quiz\.js[^"]*"[^>]*><\/script>\n?/, '');
   html = html.replace(/\/(analytics\.js|site\.css|script\.js|site\.js)\?v=[\w-]+/g, (_, f) => `/${f}?v=${V}`);
   fs.writeFileSync(file, html);
@@ -318,9 +317,7 @@ console.log(`${1 + services.length + cities.length} landings geradas; ${content.
 <meta name="description" content="${x.description}">
 <link rel="canonical" href="${B}/">
 <link rel="icon" href="/assets/logo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:title" content="${x.title}">
 <meta property="og:description" content="${x.description}">
 <meta property="og:image" content="${SITE}/assets/og-capa.jpg">
@@ -338,7 +335,7 @@ ${header(x)}
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <main id="conteudo">
   <section class="hero" id="home">
-    <img class="hero-img" src="/assets/paginas/semaforo-noite.webp" alt="Motoboy parado em um semáforo em rua molhada à noite" width="1100" height="733" decoding="async" fetchpriority="high">
+    <img class="hero-img" src="/assets/paginas/motoboy-comeco-noite.webp" alt="Motoboy com baú em um cruzamento no começo da noite" width="1100" height="733" decoding="async" fetchpriority="high">
     <div class="wrap hero-body">
       <h1>${x.h1}</h1>
       <p class="hero-lead">${x.lead}</p>

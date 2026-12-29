@@ -1,19 +1,20 @@
-/* Brulezzi Transportes — sistema visual "Asfalto & Ouro" (todas as paginas).
-   Azul-noite de asfalto, ouro do B|T, papel quente nas secoes claras. Cores em oklch. */
+/* Brulezzi Transportes: sistema visual de todas as paginas.
+   Dois fundos (azul-noite e branco), um ouro liso e uma fonte so. Sem brilho, listra ou textura. Cores em oklch. */
+@font-face{font-family:"Archivo";src:url("/assets/archivo.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
 :root{
   --radius:.75rem;
   --background:oklch(.165 .03 262); --foreground:oklch(.965 .012 85);
   --card:oklch(.21 .035 262); --muted:oklch(.24 .035 262); --muted-foreground:oklch(.72 .03 258);
   --primary:oklch(.81 .145 80); --primary-glow:oklch(.88 .13 92); --primary-foreground:oklch(.17 .03 262);
   --border:oklch(1 0 0/10%); --input:oklch(1 0 0/14%);
-  --paper:oklch(.97 .012 85); --paper-fg:oklch(.2 .035 262); --paper-muted:oklch(.45 .03 258); --paper-border:oklch(.2 .035 262/12%);
+  --paper:#fff; --paper-fg:oklch(.2 .035 262); --paper-muted:oklch(.45 .03 258); --paper-border:oklch(.2 .035 262/12%);
   --signal:oklch(.78 .17 150);
-  --gold:linear-gradient(135deg,var(--primary-glow),var(--primary) 55%,oklch(.68 .13 65));
-  --shadow-gold:0 18px 50px -18px color-mix(in oklab,var(--primary) 60%,transparent);
-  --shadow-card:0 30px 60px -30px oklch(0 0 0/60%);
-  --display:"Big Shoulders Display","Archivo",system-ui,sans-serif;
+  --gold:var(--primary);
+  --shadow-gold:none;
+  --shadow-card:none;
+  --display:"Archivo",system-ui,sans-serif;
   --sans:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --mono:"Archivo",system-ui,sans-serif;
 }
 *{box-sizing:border-box;border-color:var(--border)}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
@@ -22,9 +23,9 @@ body{margin:0;background:var(--background);color:var(--foreground);font:400 1rem
 img,video,svg{max-width:100%}img{display:block}
 a{color:inherit}p{margin:0}
 h1,h2,h3,h4{margin:0;font-weight:700}
-.font-display,h1,h2{font-family:var(--display);letter-spacing:-.01em;line-height:.92;text-transform:uppercase;font-weight:800}
+.font-display,h1,h2{font-family:var(--display);letter-spacing:-.02em;line-height:1.12;font-weight:700;text-wrap:balance}
 h3{font-family:var(--sans);letter-spacing:-.01em;line-height:1.2}
-.text-gold{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.text-gold{color:var(--primary)}
 .wrap{width:min(80rem,100% - 2.5rem);margin-inline:auto}
 @media(min-width:1024px){.wrap{width:min(80rem,100% - 4rem)}}
 .eyebrow{font:500 .72rem/1.3 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--primary)}
@@ -45,7 +46,7 @@ h3{font-family:var(--sans);letter-spacing:-.01em;line-height:1.2}
 .site-header.scrolled{background:oklch(.165 .03 262/82%);backdrop-filter:blur(16px);border-bottom-color:var(--border)}
 .header-inner{display:flex;align-items:center;gap:2rem;height:4.5rem}
 .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none}
-.brand-mark{font:800 2rem/1 var(--display);background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+.brand-mark{font:800 2rem/1 var(--display);color:var(--primary);letter-spacing:-.02em}
 .brand-text{display:flex;flex-direction:column;line-height:1.05}
 .brand-text b{font:800 1.05rem var(--display);letter-spacing:.04em;text-transform:uppercase}
 .brand-text small{font:500 .58rem var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--muted-foreground);margin-top:3px}
@@ -304,3 +305,51 @@ body.motion-paused *,body.motion-paused *:before,body.motion-paused *:after{anim
 @media(max-width:520px){.veh-grid{gap:.6rem}.veh-card{padding:1rem;gap:.4rem}.veh-card h3{font-size:1.3rem}.veh-card p{font-size:.88rem}}
 /* Celular: o botão do WhatsApp vem logo depois do título, antes do texto. */
 @media(max-width:760px){.page-hero .hero-split>div,.hero-body{display:flex;flex-direction:column;align-items:flex-start}.page-hero .page-lead,.hero-body .hero-lead{order:1}.hero-body .stats,.hero-body .fine{order:2}.hero-body .stats{width:100%}.lp-cta{margin-block:1.2rem .4rem}}
+
+
+/* limpeza visual: titulos em frase normal, menos rotulos, menos caixas, menos altura */
+.eyebrow,.crumbs,.meta,.veh-tag,.prose th,.site-footer h4,.hero-urgency{letter-spacing:0;text-transform:none;font-size:.86rem}
+.section>.wrap>.eyebrow,.section .how-head>.eyebrow,.section .split-head>.eyebrow{display:none}
+.page-hero .eyebrow{display:none!important}
+.case h3,.service h3,.card h3,.veh-card h3,.stat strong,.brand-text b{text-transform:none;letter-spacing:-.01em;line-height:1.2;font-weight:700}
+.hero h1,.page-hero h1{font-size:clamp(2.15rem,4.6vw,3.7rem);max-width:18ch}
+.section{padding:clamp(3.2rem,6vw,5.5rem) 0}
+.section h2,.split-faq h2{font-size:clamp(1.65rem,3vw,2.5rem);margin-top:0;max-width:24ch}
+.prose h2,.prose-row h2,.answer-sec h2,.answer-sec .split h2{font-size:clamp(1.4rem,2.2vw,1.9rem)}
+.final h2{font-size:clamp(1.8rem,3.4vw,2.8rem);max-width:20ch}
+.case h3,.service h3,.card h3,.veh-card h3{font-size:1.15rem;margin-bottom:.35rem}
+.page-hero{padding:7.5rem 0 3rem}.page-hero:before{display:none}
+.hero-body{min-height:min(88svh,46rem)}
+.page-photo{border:0;border-radius:1rem}
+.dash-line,.service .num,.service:before,.veh-tag,.numbers{display:none}
+.stats,.page-hero .stats{margin-top:2.2rem;border:0;border-top:1px solid var(--border);border-radius:0;background:none;backdrop-filter:none}
+.stat{padding:1.2rem 1.4rem 0 0}.stat+.stat{border-left:0}.stat strong{font-size:1.35rem;color:var(--foreground)}.stat span{margin-top:.25rem}
+.how-list,.cases,.checks{border:0;margin-top:1.6rem}.how-list{margin-top:0}
+.how-list li,.case,.case-plain{grid-template-columns:2rem 1fr;gap:.8rem;padding:1rem 0;border-top:0;align-items:start}
+.how-n,.case-n{font-size:1.05rem;line-height:1.45;font-weight:700}
+.how-list h3{font-size:1.15rem;margin-bottom:.25rem}
+.case:hover{padding-left:0;background:none!important}
+.checks li{border:0;padding:.45rem 0;font-weight:400}.checks li:before{border-radius:50%;width:.4rem;height:.4rem;margin-top:.62rem}
+.service,.card{border-radius:1rem;padding:1.4rem}.service h3{margin-top:0}.service .go{margin-top:.8rem}
+.service:hover,.card:hover{transform:none}
+.veh-card{background:none;border-radius:1rem;padding:1.2rem}.veh-help{background:none;border-color:var(--primary)}
+.section-card{background:var(--background)}
+.section-paper2{border-block:0}.section-paper+.section-paper2,.section-paper2+.section-paper2,.section-paper2+.section-paper,.section-card+.section{padding-top:0}
+.logo{border:0;width:9rem;height:4.5rem;padding:.5rem}.logos-cap{margin-top:.4rem}
+.cities{gap:.2rem 1.4rem}.cities a,.cities span{padding:.45rem 0;border:0;border-radius:0}
+.cities a{text-decoration:underline;text-decoration-color:var(--input);text-underline-offset:4px}.cities a:hover{background:none;color:var(--primary)}
+.prose-row{border-top:0;padding-block:1.4rem}
+.final,.final .btn-dark{color:var(--foreground)}.final{background:var(--card)}.final:before{display:none}.final .btn-dark{background:var(--primary);color:var(--primary-foreground)}
+.site-footer{padding-top:3.5rem}.site-footer h4{color:var(--foreground);font-weight:600;margin-bottom:.6rem}
+@media(min-width:900px){.how-list li,.case{padding:.9rem 0}.cases{display:grid;grid-template-columns:1fr 1fr;column-gap:3rem}.checks{display:grid;grid-template-columns:1fr 1fr;column-gap:3rem}}
+@media(max-width:760px){
+.page-hero{padding:6rem 0 2rem}.hero-body{min-height:0;padding:6rem 0 2.2rem}
+.stats{grid-template-columns:1fr}.stat{display:grid;grid-template-columns:7.2rem 1fr;gap:.6rem;align-items:baseline;padding:.75rem 0}.stat strong{font-size:1.02rem}.stat span{margin:0}
+.stat+.stat{border-top:1px solid var(--border)}
+.services{gap:0}.service{border:0;border-bottom:1px solid var(--border);border-radius:0;padding:1.1rem 0;background:none}
+.faq-list summary{padding:1.05rem 0;font-size:1.02rem;font-weight:600}
+.site-footer .footer-grid>div:nth-child(3){columns:2}.site-footer .footer-grid>div:nth-child(3) h4{column-span:all}
+}
+.prose-sec{padding:clamp(3.2rem,6vw,5.5rem) 0}.prose-sec+.section-card{padding-top:0}
+.site-footer p.muted a{display:inline}
+@media(max-width:760px){.hero:before{background:linear-gradient(180deg,oklch(.165 .03 262/62%),oklch(.165 .03 262/86%) 45%,var(--background))}}

@@ -2,18 +2,35 @@
 // Regras: sempre B2B; nada de vaga de motoboy, mototáxi, comida ou flores; sem preço; sem "&" ou aspas nas perguntas (vão para o JSON-LD).
 
 const IMG = {
-  aeroportos: ['aeroportos.webp', 'Utilitário branco ao lado de um terminal de carga de aeroporto à noite'],
-  amostras: ['amostras.webp', 'Mãos enluvadas colocando tubos de amostra em uma maleta térmica'],
-  avenida: ['avenida-noite.webp', 'Avenida movimentada à noite com rastros de luz do trânsito'],
-  medicas: ['cargas-medicas.webp', 'Entrega de maleta térmica de transporte na recepção de uma clínica'],
-  central: ['central-operacao.webp', 'Mesa de operação com dois monitores mostrando rotas no mapa e fone de atendimento'],
-  deposito: ['deposito-frota.webp', 'Moto, van e caminhão baú estacionados na doca de um galpão ao amanhecer'],
-  empresas: ['empresas.webp', 'Motoboy com baú na entrada de um edifício comercial ao anoitecer'],
-  frota: ['frota.webp', 'Moto e utilitário estacionados em uma rua ao amanhecer'],
-  malote: ['malote-cartorio.webp', 'Envelopes lacrados e pasta de documentos sobre o balcão de um cartório'],
-  mapa: ['mapa-rota.webp', 'Mapa de cidade com uma rota traçada em dourado'],
-  semaforo: ['semaforo-noite.webp', 'Motoboy parado em um semáforo em rua molhada à noite'],
-  utilitario: ['veiculo-utilitario.webp', 'Utilitário branco sendo carregado com caixas em uma doca ao entardecer']
+  aeroportos: ['van-carga-aerea.webp', 'Van branca aberta com duas caixas ao lado do pátio de cargas de um aeroporto'],
+  amostras: ['tubos-caixa-termica.webp', 'Mãos enluvadas colocando tubos de amostra em uma caixa térmica'],
+  avenida: ['avenida-dia.webp', 'Motoboy com baú entre carros e ônibus em uma avenida movimentada, de dia'],
+  medicas: ['entrega-clinica.webp', 'Motoboy entregando uma bolsa térmica na recepção de uma clínica'],
+  central: ['mesa-operacao.webp', 'Pessoa consultando um mapa no notebook, com celular, caderno e chaves da moto na mesa'],
+  deposito: ['moto-utilitario-caminhao.webp', 'Moto, utilitário pequeno e caminhão baú lado a lado na frente de um galpão'],
+  empresas: ['coleta-escritorio.webp', 'Motoboy recebendo envelopes e uma caixa na porta de uma empresa'],
+  frota: ['motos-rua-centro.webp', 'Três motos com baú e um utilitário branco estacionados em uma rua de centro'],
+  malote: ['balcao-cartorio.webp', 'Atendente carimbando documentos enquanto o motoboy espera com a pasta no balcão'],
+  mapa: ['planejar-rota.webp', 'Duas pessoas conferindo uma rota no mapa impresso, com uma caixa pronta na mesa'],
+  semaforo: ['motoboy-comeco-noite.webp', 'Motoboy com baú em um cruzamento no começo da noite'],
+  utilitario: ['carregar-maquina.webp', 'Dois homens carregando uma máquina presa com cintas em uma van branca'],
+  // Uma foto por página de cidade. São cenas ilustrativas do tipo de carga: o alt descreve a cena e não diz que é a cidade.
+  tecidos: ['balcao-tecidos.webp', 'Motoboy retirando um pacote de tecido no balcão de uma loja de atacado'],
+  porto: ['porto-dia.webp', 'Mão com envelope de documentos e moto com baú em frente a um terminal de contêineres'],
+  cargaAerea: ['guiche-carga-aerea.webp', 'Motoboy entregando documentos no guichê de um terminal de carga aérea'],
+  peca: ['engrenagem-embalada.webp', 'Engrenagem sendo embalada em plástico bolha em uma oficina, com uma moto na porta'],
+  marginal: ['via-expressa-dia.webp', 'Van branca em via expressa ao lado de um rio, de dia'],
+  montagem: ['linha-montagem.webp', 'Mão com luva retirando uma caixa pequena da bancada de uma fábrica'],
+  cd: ['centro-distribuicao.webp', 'Lote de caixas sendo levado até a doca em um centro de distribuição'],
+  portaria: ['portaria-dia.webp', 'Motoboy entregando um pacote na portaria de uma fábrica'],
+  rodovia: ['rodovia-dia.webp', 'Motoboy com baú em uma rodovia de pista dupla, de dia'],
+  galpoes: ['galpoes-rodovia.webp', 'Vista aérea de galpões industriais ao lado de uma rodovia'],
+  autopecas: ['empilhadeira-autopecas.webp', 'Empilhadeira colocando peças de carro em um caminhão baú no pátio de uma fábrica'],
+  instrumental: ['caixa-instrumental.webp', 'Caixa de instrumental cirúrgico no balcão de um hospital, ao lado de um capacete'],
+  torres: ['torres-empresariais.webp', 'Motoboy com envelope na mão entrando em um prédio de escritórios'],
+  polo: ['portaria-polo.webp', 'Motoboy na portaria de uma indústria com tanques ao fundo'],
+  furgao: ['furgao-caixas.webp', 'Furgão branco aberto com caixas e um balde de óleo na porta de uma indústria'],
+  rua: ['motoboy-rua-comercial.webp', 'Motoboy guardando uma caixa pequena no baú da moto em uma rua comercial']
 };
 
 const FAQ = {
@@ -87,6 +104,24 @@ const ROTAS = {
   'motoboy-americana': '<h2>De Americana para Santa Bárbara, Nova Odessa e Campinas</h2><p>Nova Odessa está a 7 km e Santa Bárbara d’Oeste a 12 km, rotas curtas para uma moto. Limeira fica a 28 km, Campinas a 38 km e o Aeroporto de Viracopos a 48 km. Até a capital são cerca de 130 km. As distâncias são do Google Maps, contadas da prefeitura.</p>',
   'motoboy-piracicaba': '<h2>Quantos quilômetros de Piracicaba até Campinas e São Paulo</h2><p>Da prefeitura, o Google Maps marca:</p><ul><li>Rio das Pedras: 18 km</li><li>Santa Bárbara d’Oeste: 31 km</li><li>Limeira: 37 km</li><li>Americana e Rio Claro: 40 km</li><li>Campinas: 73 km</li><li>Aeroporto de Viracopos: 77 km</li><li>São Paulo: 159 km</li></ul><p>São Paulo dá mais de duas horas de estrada. Para chegar à capital de manhã, peça a coleta na véspera.</p>'
 };
+// Como pedir e chamada final próprios de cada cidade, para as páginas não repetirem o mesmo parágrafo.
+// São Paulo, Guarulhos e Indaiatuba ficam com o texto antigo até a comparação de 12/01/2027.
+const PEDIDO = {
+  'motoboy-santos': ['Documento de terminal pede nome do navio ou da agência, número do processo e quem recebe no balcão. Para o resto, bastam os dois endereços, o peso e as medidas. O valor chega pelo WhatsApp antes de alguém sair para a coleta.', 'Diga se vai para o porto, para a retroárea ou para outra cidade da Baixada, e até que horas precisa chegar.'],
+  'motoboy-barueri': ['Em prédio de Alphaville, mande a torre, o andar e o nome de quem entrega o envelope na recepção. Em galpão de Tamboré, mande o número da doca e as medidas do lote. Com isso o valor já sai fechado.', 'Mande a torre ou a doca, o destino e o horário. O valor volta na mesma conversa.'],
+  'motoboy-osasco': ['Conte o que é, quanto pesa e para onde vai. Se a entrega for na capital, diga a zona e o horário-limite, porque a Marginal cheia muda a previsão. A moto leva até 25 kg; acima disso, segue de <a href="/veiculo-utilitario/">utilitário</a>.', 'Diga o endereço em Osasco, o destino e a hora em que a loja ou o escritório fecha.'],
+  'motoboy-santo-andre': ['Para peça, mande o código ou uma foto, o fornecedor e quem libera a retirada. Para nota fiscal, o nome do setor que recebe na portaria. A resposta vem com valor, e a coleta só sai depois do seu ok.', 'Se a máquina está parada, comece a mensagem por isso e mande onde a peça está.'],
+  'motoboy-sao-bernardo-do-campo': ['Diga se a carga é uma peça avulsa ou um lote, se precisa de nota na mão do motorista e se a embalagem volta para o fornecedor. Se tiver volta, avise no pedido, para ela já sair na conta.', 'Mande o fornecedor, a doca da fábrica e o horário da linha. Se tiver retorno de embalagem, avise já.'],
+  'motoboy-hortolandia': ['Mande o nome da empresa, a portaria certa e o que vai ser retirado. Peça e ferramenta de até 25 kg vão de moto. Caixa grande ou equipamento vai de <a href="/veiculo-utilitario/">utilitário</a>, e a equipe confirma isso antes do valor.', 'Fábrica ou escritório, mande a portaria e o destino. O valor vem antes de o motoboy sair.'],
+  'motoboy-paulinia': ['No polo, a entrada depende de cadastro. Pergunte à portaria o que ela exige e mande junto com o pedido; a equipe devolve nome, placa e documento do motoboy para você liberar. Para endereço na cidade, bastam coleta, entrega e peso.', 'Vai entrar no polo? Mande o nome da portaria junto com o endereço, e a liberação começa antes da coleta.'],
+  'motoboy-rio-claro': ['Escreva o que é o material, sem dados de pacientes, o peso e quem recebe. Para hospital, diga o setor e o horário da cirurgia ou da coleta. Se for para outra cidade, a equipe já passa a previsão da estrada junto com o valor.', 'Com hora marcada em hospital ou laboratório, mande o horário na primeira mensagem.'],
+  'motoboy-jundiai': ['Se a carga sai de centro de distribuição, mande a doca, o horário do agendamento e quantos volumes são. Se é documento ou peça, só os dois endereços e o peso. A equipe responde com o veículo certo e o valor.', 'Vai para São Paulo ou para Campinas? Mande a doca ou a recepção de saída e o horário do destino.'],
+  'motoboy-sumare': ['Diga de qual galpão sai, para qual cidade vai e se há mais de uma parada. Campinas, Hortolândia e Nova Odessa podem entrar no mesmo pedido. O valor vem com todas as paradas na conta.', 'Mande a lista de endereços do dia, na ordem que preferir, e receba o valor do trajeto inteiro.'],
+  'motoboy-valinhos': ['Uma foto da caixa com as medidas já ajuda. Se a entrega se repete, conte em quais dias: a rota fixa para Campinas ou Vinhedo sai com valor combinado antes da primeira coleta.', 'Entrega de uma vez ou rota da semana, mande os endereços e veja o valor antes de decidir.'],
+  'motoboy-vinhedo': ['Se for buscar em mais de um fornecedor, mande a lista com endereço, o que retirar em cada um e em nome de quem. Foi assim que levamos discos de corte e óleo hidráulico para uma indústria da cidade.', 'Mande os fornecedores e o endereço em Vinhedo. O valor já vem com todas as retiradas.'],
+  'motoboy-americana': ['Para retirar material em São Paulo, mande o nome da loja, o número do pedido e se já está pago. Confira com o vendedor até que horas ele libera a mercadoria. Para sair de Americana, bastam os dois endereços e o peso.', 'Pedido pronto no Brás ou no Bom Retiro? Mande a loja, o número do pedido e o endereço em Americana.'],
+  'motoboy-piracicaba': ['Peça de oficina ou de indústria: mande foto, peso e o nome de quem entrega. Para Campinas e São Paulo, diga o horário-limite do destino, porque a estrada pesa na previsão. O que passa de 25 kg vai de <a href="/veiculo-utilitario/">utilitário</a>.', 'Mande a oficina ou a fábrica de saída, o destino e o horário. O valor chega antes de qualquer coleta.']
+};
 const joinE = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0];
 function localExtra(c, all) {
   const x = LOCAL[c.slug] || {};
@@ -101,7 +136,7 @@ function localExtra(c, all) {
 
 const cities = withPolos([
   {
-    slug: 'motoboy-hortolandia', cidade: 'Hortolândia', img: IMG.deposito,
+    slug: 'motoboy-hortolandia', cidade: 'Hortolândia', img: IMG.montagem,
     title: 'Motoboy em Hortolândia para Empresas 24h',
     description: 'Motoboy em Hortolândia 24h para empresas: peça, documento e malote de moto; caixas de utilitário. Valor antes da coleta. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Hortolândia para empresas',
@@ -114,7 +149,7 @@ const cities = withPolos([
     faqExtra: { q: 'Dá para ter rota fixa até Campinas?', a: 'Dá. Quem leva peça ou documento toda semana pode combinar rota fixa ou sob demanda no contrato mensal, que é opcional. Informe na conversa o dia, o horário e as regras da portaria. O pedido avulso continua sem contrato.' }
   },
   {
-    slug: 'motoboy-paulinia', cidade: 'Paulínia', img: IMG.central,
+    slug: 'motoboy-paulinia', cidade: 'Paulínia', img: IMG.polo,
     title: 'Motoboy em Paulínia para Empresas 24h',
     description: 'Motoboy em Paulínia 24h para empresas do polo industrial: laudo, contrato e peça até Campinas. Valor antes da coleta. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Paulínia para empresas',
@@ -127,7 +162,7 @@ const cities = withPolos([
     faqExtra: { q: 'Levam laudo com protocolo?', a: 'Levamos. Laudo, contrato e documento com protocolo seguem entre Paulínia e Campinas, com registro de nome, documento e setor de quem recebeu. Informe o destino e o horário-limite na conversa, e a equipe confirma o valor.' }
   },
   {
-    slug: 'motoboy-rio-claro', cidade: 'Rio Claro', img: IMG.mapa,
+    slug: 'motoboy-rio-claro', cidade: 'Rio Claro', img: IMG.instrumental,
     title: 'Motoboy em Rio Claro: Entrega para Empresas 24h',
     description: 'Motoboy em Rio Claro 24h para empresas: entregas rápidas na cidade, em Limeira, Piracicaba e Campinas. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Rio Claro para empresas',
@@ -140,7 +175,7 @@ const cities = withPolos([
     faqExtra: { q: 'Qual o prazo de entrega?', a: 'Depende do destino. A equipe confere o endereço e informa a previsão de entrega junto com o valor. Você aprova, e só então a coleta sai.' }
   },
   {
-    slug: 'motoboy-jundiai', cidade: 'Jundiaí', img: IMG.deposito,
+    slug: 'motoboy-jundiai', cidade: 'Jundiaí', img: IMG.cd,
     title: 'Motoboy em Jundiaí 24h para Empresas e Entregas Rápidas',
     description: 'Motoboy em Jundiaí 24h para empresas: entregas rápidas na cidade, coleta programada e rota para Campinas e São Paulo. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Jundiaí para empresas',
@@ -154,7 +189,7 @@ const cities = withPolos([
     faqExtra: { q: 'Como agendo coleta entre unidades?', a: 'Pelo WhatsApp. Informe as unidades de origem e destino, o dia, o horário e o volume. A equipe indica moto ou utilitário pelo peso e pelas medidas e confirma o valor antes da coleta. Quem repete a rota toda semana pode fechar o contrato mensal, opcional.' }
   },
   {
-    slug: 'motoboy-indaiatuba', cidade: 'Indaiatuba', img: IMG.frota,
+    slug: 'motoboy-indaiatuba', cidade: 'Indaiatuba', img: IMG.rodovia,
     title: 'Motoboy em Indaiatuba 24h para Empresas e Entregas Rápidas',
     description: 'Motoboy em Indaiatuba 24h para empresas: documento, peça e caixa na cidade, para Campinas e Viracopos. Valor antes da coleta. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Indaiatuba para empresas',
@@ -168,7 +203,7 @@ const cities = withPolos([
     faqExtra: { q: 'Tem rota fixa para Campinas?', a: 'Tem. Para envio toda semana, o contrato mensal fixa dia, horário e paradas, com uma nota fiscal por mês. É opcional: o pedido avulso segue sem contrato.' }
   },
   {
-    slug: 'motoboy-sumare', cidade: 'Sumaré', img: IMG.frota,
+    slug: 'motoboy-sumare', cidade: 'Sumaré', img: IMG.galpoes,
     title: 'Motoboy em Sumaré: Empresa de Entrega 24h',
     description: 'Empresa de motoboy em Sumaré, 24h: peça e documento de moto, caixas de utilitário, até Campinas, Hortolândia e Americana. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Sumaré para empresas',
@@ -181,7 +216,7 @@ const cities = withPolos([
     faqExtra: { q: 'Dá para pedir sem contrato?', a: 'Dá. O pedido avulso não exige contrato: a empresa chama no WhatsApp, recebe o valor e aprova. Quem envia toda semana pode combinar o contrato mensal, que é opcional. A nota fiscal sai para a empresa contratante.' }
   },
   {
-    slug: 'motoboy-valinhos', cidade: 'Valinhos', img: IMG.semaforo,
+    slug: 'motoboy-valinhos', cidade: 'Valinhos', img: IMG.rua,
     title: 'Motoboy em Valinhos para Empresas: Entrega 24h',
     description: 'Motoboy em Valinhos 24h para empresas: documento, malote e caixa para Campinas e Vinhedo, avulso ou em rota fixa. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Valinhos para empresas',
@@ -194,7 +229,7 @@ const cities = withPolos([
     faqExtra: { q: 'Qual veículo leva a minha caixa?', a: 'Depende de peso e medidas. A moto leva até 25 kg, em caixa de até 45 x 30 x 70 cm. Acima disso, vai utilitário: Fiorino ou pickup até 550 kg, van ou HR até 1.500 kg e Iveco até 2.000 kg. A equipe indica o veículo pelo WhatsApp antes de confirmar o valor.' }
   },
   {
-    slug: 'motoboy-vinhedo', cidade: 'Vinhedo', img: IMG.empresas,
+    slug: 'motoboy-vinhedo', cidade: 'Vinhedo', img: IMG.furgao,
     title: 'Motoboy em Vinhedo para Empresas: Entrega 24h',
     description: 'Motoboy em Vinhedo 24h para empresas: documento, peça e caixa para Valinhos, Jundiaí e Campinas. Valor antes da coleta. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Vinhedo para empresas',
@@ -207,7 +242,7 @@ const cities = withPolos([
     faqExtra: { q: 'Dá para mandar algo para a capital?', a: 'Dá. A Brulezzi atende todo o estado de São Paulo, e a rota para a capital segue pela Anhanguera ou pela Bandeirantes. A equipe confirma rota, valor e previsão por endereço antes da coleta.' }
   },
   {
-    slug: 'motoboy-americana', cidade: 'Americana', img: IMG.utilitario,
+    slug: 'motoboy-americana', cidade: 'Americana', img: IMG.tecidos,
     title: 'Motoboy em Americana SP para Empresas 24h',
     description: 'Motoboy em Americana 24h para empresas: coleta no Brás e no Bom Retiro, peça e documento na região. Valor antes da coleta. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Americana para empresas',
@@ -221,7 +256,7 @@ const cities = withPolos([
     faqExtra: { q: 'Atendem Santa Bárbara d’Oeste e Nova Odessa?', a: 'Atendemos as duas. A coleta pode ser em uma cidade e a entrega em outra, no mesmo pedido. Se forem várias paradas, mande todas de uma vez para o valor sair fechado.' }
   },
   {
-    slug: 'motoboy-piracicaba', cidade: 'Piracicaba', img: IMG.semaforo,
+    slug: 'motoboy-piracicaba', cidade: 'Piracicaba', img: IMG.peca,
     title: 'Motoboy em Piracicaba para Empresas 24h',
     description: 'Motoboy em Piracicaba 24h para empresas: peça, documento e malote na cidade, em Limeira e em Campinas. Valor antes da coleta. WhatsApp (19) 99244-5953.',
     h1: 'Motoboy em Piracicaba para empresas',
@@ -242,6 +277,7 @@ const cities = withPolos([
   crumb: 'Motoboy para empresas em ' + c.cidade,
   eyebrow: 'Coletas para empresas · ' + c.cidade,
   h1: c.h1, lead: c.lead, img: c.img,
+  howText: (PEDIDO[c.slug] || [])[0], finalText: (PEDIDO[c.slug] || [])[1], solto: !!PEDIDO[c.slug],
   city: true, real: REAL[c.slug], realTitle: `Motoboy em ${c.cidade}: entregas que já fizemos`,
   howTitle: `Como pedir motoboy em ${c.cidade}`,
   faqTitle: ['Dúvidas antes de pedir', 'O que as empresas perguntam', 'Antes do primeiro pedido'][(i + 2) % 3],
@@ -282,7 +318,7 @@ const services = [
       FAQ.comprovante,
       { q: 'Preciso de contrato?', a: 'Não. O pedido avulso não exige contrato. Quem tem urgência recorrente pode combinar o contrato mensal, que é opcional, com rota e horário fixos.' }
     ],
-    finalTitle: 'Tem uma coleta urgente agora?',
+    finalTitle: 'Tem uma coleta urgente agora?', finalText: 'Mande os dois endereços e o que vai ser levado. A resposta vem com o valor, e o motoboy só sai depois do seu ok.', solto: true,
     serviceType: 'Motoboy e utilitário urgente para empresas', areaServed: ['Campinas', 'São Paulo']
   },
   {
@@ -356,7 +392,7 @@ const services = [
       { q: 'Atendem fora do horário comercial?', a: 'Sim. Recebemos pedidos 24 horas, todos os dias. Carga que exige avaliação só tem valor e prazo confirmados depois dela.' },
       { q: 'Posso mandar dados de paciente no WhatsApp?', a: 'Não. Descreva só o tipo de material, os endereços e o horário. A conversa não precisa de nome nem de dado de paciente. A equipe avalia a carga e informa se ela pode ser aceita.' }
     ],
-    finalTitle: 'Material para levar hoje?',
+    finalTitle: 'Material para levar hoje?', finalText: 'Diga o tipo de material e o horário do laboratório ou da clínica, sem dados de pacientes.', solto: true,
     serviceType: 'Transporte de material de laboratório e clínica', areaServed: ['Campinas', 'Rio Claro', 'São Paulo']
   },
   {
@@ -388,7 +424,7 @@ const services = [
       { q: 'Como peço a cotação?', a: 'Clique em Cotar no WhatsApp. O assistente pergunta o que será levado, endereços e horário, e a equipe envia o valor antes da coleta.' },
       { q: 'Preciso mostrar o conteúdo do documento?', a: 'Não. Informe só o tipo de documento, o destino, os endereços e o horário. A equipe confirma o valor antes da coleta.' }
     ],
-    finalTitle: 'Documento para protocolar hoje?',
+    finalTitle: 'Documento para protocolar hoje?', finalText: 'Mande o cartório ou o fórum, o horário em que ele fecha e se o documento precisa voltar.', solto: true,
     serviceType: 'Malote e entrega de documentos em cartório', areaServed: ['Campinas', 'São Paulo']
   },
   {
@@ -425,7 +461,7 @@ const services = [
       { q: 'Atendem à noite, perto do embarque?', a: 'Sim. Recebemos pedidos 24 horas, todos os dias. Informe o horário-limite do embarque, e a equipe confirma a coleta antes de ela sair.' },
       { q: 'Carga maior vai até o aeroporto?', a: 'Vai, conforme o peso. A moto leva até 25 kg. Acima disso, Fiorino ou pickup levam até 550 kg, van ou HR até 1.500 kg e o Iveco até 2.000 kg. Informe medidas, endereço e horário-limite do embarque, e a equipe confirma o valor antes da coleta.' }
     ],
-    finalTitle: 'Embarque com hora marcada?',
+    finalTitle: 'Embarque com hora marcada?', finalText: 'Mande o aeroporto, o terminal e o horário-limite. Quanto antes chegar o pedido, mais folga no trânsito.', solto: true,
     serviceType: 'Coleta e despacho de carga em aeroportos', areaServed: ['Campinas', 'Indaiatuba', 'São Paulo', 'Guarulhos']
   },
   {
@@ -461,7 +497,7 @@ const services = [
       { q: 'O contrato mensal inclui utilitário?', a: 'Inclui. A mesma rotina pode usar moto para documento e utilitário para caixas e lotes, e tudo entra na nota fiscal do mês.' },
       { q: 'Vale para unidades em cidades diferentes?', a: 'Vale. A Brulezzi atende Campinas e todo o estado de São Paulo, 24 horas, todos os dias, e o contrato pode ligar unidades de cidades diferentes, como a capital e Campinas, com um contato e um faturamento. A equipe confirma rota e valor pelo WhatsApp antes da coleta.' }
     ],
-    finalTitle: 'Sua empresa entrega toda semana?',
+    finalTitle: 'Sua empresa entrega toda semana?', finalText: 'Conte quantas entregas são e em quais dias. O valor do mês vem por escrito, antes da primeira coleta.', solto: true,
     serviceType: 'Contrato mensal de motoboy e utilitário para empresas', areaServed: ['Campinas', 'São Paulo']
   }
 ];
