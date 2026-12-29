@@ -260,7 +260,12 @@ const services = [
     crumb: 'Veículo utilitário', eyebrow: 'Fiorino · pickup · van · HR · Iveco',
     h1: 'Frete com Fiorino, van e utilitário para empresas em Campinas e SP',
     lead: 'Frete com utilitário para quando a carga não cabe na moto. A Brulezzi Transportes manda Fiorino, pickup, van, HR ou Iveco para caixas, lotes e equipamentos, com ajudante quando a empresa pedir. Atende Campinas e todo o estado de São Paulo, com pedido 24 horas e valor antes da coleta.',
-    answer: { q: 'Frete com utilitário em Campinas e SP', a: 'A Brulezzi Transportes faz frete com Fiorino, pickup, van, HR e Iveco para empresas em Campinas e no estado de SP. A equipe indica o veículo pelo peso e pelas medidas e confirma o valor antes da coleta.' },
+    answer: { q: 'Frete e transporte de carga em Campinas', a: 'A Brulezzi Transportes faz frete e transporte de carga para empresas em Campinas e no estado de SP, com Fiorino, pickup, van, HR e Iveco. A equipe indica o veículo pelo peso e pelas medidas e confirma o valor antes da coleta.' },
+    realTitle: 'Cargas que já levamos',
+    real: [
+      ['Caixa de 1,10 m, de Valinhos a Santo André', 'Uma caixa comprida, de 20 kg, que não cabia na moto. Foi de carro, com coleta na doca do galpão.'],
+      ['Óleo e discos de corte, de Campinas a Vinhedo', 'Um balde de 20 litros de óleo hidráulico e 300 discos de corte, retirados em dois fornecedores e entregues na mesma indústria.']
+    ],
     howTitle: 'Como pedir o utilitário',
     faqTitle: 'Dúvidas sobre frete com utilitário',
     img: IMG.utilitario,
@@ -273,6 +278,8 @@ const services = [
     ],
     local: '<h2>Quanto cada utilitário carrega?</h2><p>Peso e medidas definem o veículo. A moto leva até 25 kg, em caixa de até 45 x 30 x 70 cm. Acima disso, vai utilitário:</p><ul><li>Fiorino ou pickup: até 550 kg, para algumas caixas ou um equipamento.</li><li>Van ou HR: até 1.500 kg, para lote de mercadoria e transferência entre unidades.</li><li>Iveco: até 2.000 kg, para a carga maior do dia a dia.</li></ul><p>Fiorino, picape (pickup) e van atendem caixas e lotes menores; HR e Iveco entram quando o lote é maior. Passou do Iveco, a Brulezzi faz caminhão com frete agendado. Data, rota e valor são combinados antes, e esse frete não sai como coleta na hora. O guia <a href="/blog/motoboy-utilitario-ou-caminhao/">moto ou utilitário: qual escolher</a> explica a diferença, incluindo quando a carga já pede caminhão.</p><h2>O que mandar na conversa</h2><p>Na conversa, diga o peso aproximado, as medidas, o número de volumes, os dois endereços com número, o horário de recebimento e se há escada, doca ou portaria. Avise também se precisa de ajudante. Com isso, a equipe escolhe o veículo e envia o valor do frete, de Fiorino ou de Iveco, antes da coleta.</p><p>A coleta é feita por um parceiro que já está na cidade. O horário da coleta é confirmado depois da sua aprovação, conforme o veículo e o endereço. O utilitário atende o estado de São Paulo inteiro, como <a href="/motoboy-sao-paulo/">São Paulo</a>, <a href="/motoboy-jundiai/">Jundiaí</a> e <a href="/motoboy-indaiatuba/">Indaiatuba</a>. Se a empresa carrega toda semana, veja o <a href="/motoboy-para-empresas/">contrato mensal</a>.</p>',
     faqs: [
+      { q: 'Fazem fretes pequenos em Campinas?', a: 'Fazemos, para empresas. Uma caixa ou um equipamento já pode ir de Fiorino ou pickup. Mande peso, medidas e os dois endereços, e o valor chega antes da coleta.' },
+      { q: 'A Brulezzi é transportadora em Campinas?', a: 'Sim. A empresa fica no Centro de Campinas e faz coleta e entrega para empresas desde 2018, de moto e de utilitário, com nota fiscal.' },
       { q: 'Tem tabela de frete para utilitário?', a: 'Não. O valor do frete com Fiorino, pickup, van, HR ou Iveco depende da distância, do veículo, das paradas, da espera, do ajudante, do pedágio e do horário. Mande peso, medidas e endereços pelo WhatsApp, e o valor chega por escrito antes da coleta.' },
       { q: 'Qual a diferença entre Fiorino e van?', a: 'O tamanho do lote. A Fiorino serve para algumas caixas ou um equipamento. A van vai fechada e leva um lote com muitas caixas. Mande peso e medidas, e a equipe indica o veículo.' },
       { q: 'Vai ajudante para carregar?', a: 'Tem, quando a empresa pede. Normalmente o utilitário vai só com o motorista; o ajudante é cobrado à parte. Diga na conversa que precisa de ajudante, e a equipe informa o valor dele junto com o frete.' },
@@ -293,7 +300,11 @@ const services = [
     h1: 'Transporte de material de laboratório e clínica em Campinas',
     lead: 'Transporte de material de laboratório e clínica para empresas: documentos, instrumentais e material comum entre clínicas, laboratórios, centros de diagnóstico e empresas de material cirúrgico e hospitalar. Volume pequeno vai de moto; caixas de material vão de utilitário. Amostra, exame e carga especial passam por avaliação antes de qualquer valor ou previsão.',
     answer: { q: 'Transporte de material de laboratório', a: 'A Brulezzi Transportes leva documentos e material cirúrgico e hospitalar comum entre clínicas, laboratórios, centros de diagnóstico e fornecedores de material hospitalar, em Campinas e no estado de SP. Amostra, exame e carga refrigerada, biológica ou especial passam por avaliação antes. Os pedidos chegam 24 horas, todos os dias, e valor e previsão saem depois da avaliação.' },
+    compact: true,
     howTitle: 'Como pedir o transporte',
+    howText: 'Diga o tipo de material, sem dados de pacientes, o peso e os dois endereços. A equipe avalia a carga e, se for aceita, envia o valor antes da coleta. Na entrega ficam nome, documento e setor de quem recebeu.',
+    realTitle: 'Uma entrega que já fizemos',
+    real: [['Documento de hospital, de Itu a Campinas', 'Um envelope retirado em um hospital de Itu e levado de moto até Campinas, a 60 km.']],
     faqTitle: 'Dúvidas de clínicas e laboratórios',
     img: IMG.medicas,
     casesTitle: 'Quem usa o serviço',
@@ -324,6 +335,9 @@ const services = [
     h1: 'Malote e motoboy para cartório, com comprovante de entrega',
     lead: 'Malote e coleta e entrega de documentos entre escritório, cartório e unidades. Petições, procurações e contratos vão de moto; caixas de arquivo e documentação em volume vão de utilitário, com horário combinado e registro de quem recebeu.',
     answer: { q: 'Malote entre Campinas e São Paulo', a: 'Escritórios de advocacia e de contabilidade usam a Brulezzi Transportes para malote e cartório entre Campinas e São Paulo, com petição, procuração, contrato e documento fiscal. O horário é combinado, e na entrega fica o registro de nome, documento e setor de quem recebeu. A equipe confirma o valor antes da coleta.' },
+    compact: true,
+    howTitle: 'Como pedir a entrega do documento',
+    howText: 'Diga o tipo de documento, os dois endereços e o horário-limite. Se o papel tem que voltar assinado, avise já no pedido. O valor chega antes da coleta, e na entrega ficam nome, documento e setor de quem recebeu.',
     img: IMG.malote,
     casesTitle: 'Escritórios e rotas de cartório',
     cases: [
@@ -353,6 +367,14 @@ const services = [
     h1: 'Motoboy para despacho em Viracopos, Congonhas e Guarulhos',
     lead: 'Motoboy para despacho em aeroporto: documento de desembaraço, nota fiscal, amostra ou peça que precisa chegar antes do fechamento de um embarque. O que cabe na moto vai de moto; volume maior vai de utilitário, da Fiorino ao Iveco, até o terminal.',
     answer: { q: 'Despacho em aeroporto com motoboy', a: 'Para despacho perto de Viracopos, Congonhas e Guarulhos, a Brulezzi Transportes leva documento de desembaraço, nota fiscal de importação e exportação, amostra e peça antes do fechamento do embarque. A equipe confirma a previsão por endereço antes da coleta. Os pedidos entram 24 horas, todos os dias.' },
+    compact: true,
+    howTitle: 'O que mandar para despachar no horário',
+    howText: 'Mande o aeroporto, o terminal, o horário-limite e o nome de quem vai receber. Com peso e medidas, a equipe indica moto ou <a href="/veiculo-utilitario/">utilitário</a> e envia o valor antes da coleta.',
+    realTitle: 'Entregas em aeroporto que já fizemos',
+    real: [
+      ['De Campinas ao aeroporto de Guarulhos', 'Um volume pequeno levado de moto até o balcão de check-in do Terminal 3.'],
+      ['Material para o Campo de Marte', 'Entrega em uma empresa de aviação dentro do aeroporto da zona norte de São Paulo.']
+    ],
     img: IMG.aeroportos,
     casesTitle: 'O que levamos aos aeroportos',
     cases: [
@@ -382,6 +404,11 @@ const services = [
     h1: 'Motoboy empresarial com contrato mensal',
     lead: 'Serviços de motoboy para empresas em rota fixa ou sob demanda, de moto e de utilitário, com uma nota fiscal por mês e planilha de todas as entregas do período. Sem motoboy na folha e sem contrato longo para começar.',
     answer: { q: 'Contrato mensal de motoboy em Campinas', a: 'A Brulezzi Transportes oferece contrato mensal de motoboy e utilitário em Campinas e no estado de SP. É opcional: o pedido avulso não exige contrato. Quem entrega toda semana combina rota fixa ou sob demanda, recebe uma nota fiscal por mês com planilha das entregas, e o valor é confirmado antes da coleta.' },
+    compact: true,
+    howTitle: 'Como começar o contrato mensal',
+    howText: 'Conte quantas entregas a empresa faz por semana, de onde saem e para onde vão. A equipe faz a conta e mostra o valor antes da primeira coleta.',
+    realTitle: 'Dá para começar sem contrato',
+    real: [['Confecção de Americana, cinco pedidos em doze dias', 'Entre 17 e 28 de dezembro, a empresa chamou em cinco dias diferentes, com coletas e entregas entre Americana e São Paulo. Cada pedido foi combinado à parte, sem contrato.']],
     img: IMG.empresas,
     casesTitle: 'Para quem o mensal faz sentido',
     cases: [
@@ -393,6 +420,7 @@ const services = [
     local: '<h2>Motoboy na folha ou contrato mensal</h2><p>Um motoboy contratado pela empresa traz salário, encargos, manutenção da moto e combustível. Um utilitário próprio soma motorista, veículo parado e manutenção. No contrato de motoboy empresarial, esse custo sai da sua folha, e a Brulezzi organiza a operação com a rede de parceiros. Se a entrega é todo dia no mesmo horário, fechamos uma rota fixa. Se varia, a corrida sai sob demanda, quando a empresa chama.</p><p>Nos dois modelos, a empresa recebe uma nota fiscal por mês, com planilha de todas as entregas, e comprovante com nome, documento e setor de quem recebeu. Urgência pontual é atendida como corrida avulsa, com o <a href="/motoboy-24h/">motoboy urgente</a>. Carga maior vai de <a href="/veiculo-utilitario/">utilitário</a>, e a rotina de escritório está em <a href="/malote-cartorio/">malote e cartório</a>.</p>',
     faqs: [
       { q: 'Como funciona o contrato mensal?', a: 'Você chama no WhatsApp e informa o volume médio de entregas. Com ele, definimos se rota fixa ou sob demanda faz mais sentido. Não tem contrato longo para assinar antes de começar.' },
+      { q: 'O motoboy fica fixo dentro da empresa?', a: 'Não. Ele vai até a empresa em cada coleta combinada e segue para a entrega. Rota fixa quer dizer dia, horário e trajeto combinados, não um motoboy parado no local.' },
       { q: 'Tem volume mínimo?', a: 'Não. A equipe faz a conta com o seu volume real e mostra se o mensal sai mais em conta que o avulso.' },
       { q: 'Posso mudar o contrato depois?', a: 'Pode. Se o volume da empresa mudar, rota fixa e sob demanda podem ser ajustadas. O contrato acompanha a operação.' },
       { q: 'Quem é o motoboy que vai à minha empresa?', a: 'Um motoboy com cadastro completo na Brulezzi, feito antes da primeira coleta. No dia, ele informa nome, placa e documento para a sua recepção.' },
