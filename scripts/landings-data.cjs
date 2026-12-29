@@ -32,7 +32,8 @@ const REAL = {
   'motoboy-santos': [['Campinas para o Centro de Santos', 'Um rastreador de carga, de moto.']],
   'motoboy-indaiatuba': [['Campinas para Indaiatuba', 'Duas câmeras, de moto.']],
   'motoboy-valinhos': [['Campinas para Valinhos', 'Uma caixa de 30 x 30 x 10 cm, do Taquaral ao Vale Verde, de moto.']],
-  'motoboy-vinhedo': [['Campinas para Vinhedo', '300 discos de corte e um balde de óleo hidráulico, retirados em dois fornecedores e levados de carro para uma indústria.']]
+  'motoboy-vinhedo': [['Campinas para Vinhedo', '300 discos de corte e um balde de óleo hidráulico, retirados em dois fornecedores e levados de carro para uma indústria.']],
+  'motoboy-americana': [['Do Brás para Americana', 'Coleta urgente em uma loja da capital, pedida de última hora, de moto.'], ['Fornecedores de São Paulo para Americana', 'Material de confecção retirado na capital, de moto.'], ['Americana para Higienópolis', 'Uma peça de roupa, de moto.']]
 };
 // Assunto extra que só existe naquela cidade (vira um bloco no texto local).
 const KEEP_EXTRA = ['motoboy-rio-claro', 'motoboy-guarulhos', 'motoboy-santos', 'motoboy-santo-andre', 'motoboy-sao-bernardo-do-campo'];
@@ -47,7 +48,7 @@ const LOCAL = {
   'motoboy-guarulhos': { near: ['motoboy-sao-paulo', 'motoboy-jundiai', '/'] },
   'motoboy-hortolandia': { faq: { q: 'Qual o número de um motoboy perto de mim em Hortolândia?', a: 'O WhatsApp da Brulezzi Transportes é (19) 99244-5953. Mande o endereço da coleta, e a equipe procura o motoboy disponível mais perto dele. O atendimento é para empresas, 24 horas.' }, b: 'Jardim Amanda, Jardim Rosolém, Remanso Campineiro, Jardim Nova Hortolândia e Centro', near: ['motoboy-sumare', 'motoboy-paulinia', '/'] },
   'motoboy-paulinia': { b: 'Betel, João Aranha, Morumbi, Monte Alegre e Centro', near: ['motoboy-sumare', 'motoboy-hortolandia', '/'] },
-  'motoboy-rio-claro': { b: 'Distrito Industrial, Cidade Jardim e Centro', r: 'Santa Gertrudes, Cordeirópolis, Limeira e Piracicaba', near: ['/', 'motoboy-sumare', 'motoboy-sao-paulo'] },
+  'motoboy-rio-claro': { b: 'Distrito Industrial, Cidade Jardim e Centro', r: 'Santa Gertrudes, Cordeirópolis, Limeira e Piracicaba', near: ['motoboy-piracicaba', '/', 'motoboy-sumare', 'motoboy-sao-paulo'] },
   'motoboy-jundiai': {
     b: 'Distrito Industrial, Eloy Chaves, Vila Arens, Anhangabaú e Centro', r: 'Várzea Paulista, Campo Limpo Paulista, Itupeva, Louveira e Cabreúva',
     faq: { q: 'Atendem Itupeva, Louveira e Várzea Paulista?', a: 'Sim. Além de Jundiaí, a Brulezzi Transportes coleta em empresas de Itupeva, Louveira, Várzea Paulista, Campo Limpo Paulista e Cabreúva, de moto ou de utilitário, com pedido 24 horas, todos os dias. A equipe confirma rota, valor e previsão pelo WhatsApp, e a nota fiscal vai para a empresa contratante.' },
@@ -59,9 +60,11 @@ const LOCAL = {
     near: ['/', 'motoboy-valinhos', 'motoboy-vinhedo', 'motoboy-jundiai']
   },
   'motoboy-santos': { b: 'Centro, Valongo, Paquetá, Macuco, Alemoa, Gonzaga e Ponta da Praia', r: 'São Vicente, Guarujá, Cubatão e Praia Grande', near: ['motoboy-sao-paulo', 'motoboy-guarulhos', '/'] },
-  'motoboy-sumare': { b: 'Nova Veneza, Matão, Área Cura, Jardim Picerno e Centro', near: ['motoboy-hortolandia', 'motoboy-paulinia', '/'] },
+  'motoboy-sumare': { b: 'Nova Veneza, Matão, Área Cura, Jardim Picerno e Centro', near: ['motoboy-hortolandia', 'motoboy-paulinia', 'motoboy-americana', '/'] },
   'motoboy-valinhos': { b: 'Capuava, Joapiranga, Vila Santana, Dois Córregos e Centro', near: ['motoboy-vinhedo', 'motoboy-jundiai', '/'] },
-  'motoboy-vinhedo': { b: 'o Distrito Industrial, Capela, Pinheirinho e o Centro', near: ['motoboy-valinhos', 'motoboy-jundiai', '/'] }
+  'motoboy-vinhedo': { b: 'o Distrito Industrial, Capela, Pinheirinho e o Centro', near: ['motoboy-valinhos', 'motoboy-jundiai', '/'] },
+  'motoboy-americana': { b: 'o Distrito Industrial, Jardim Ipiranga, Cidade Jardim, Praia Azul e o Centro', r: 'Nova Odessa e Santa Bárbara d’Oeste', near: ['motoboy-sumare', 'motoboy-piracicaba', 'motoboy-sao-paulo', '/'] },
+  'motoboy-piracicaba': { b: 'Unileste, Uninorte, Santa Terezinha, Paulista e Centro', r: 'Rio das Pedras', near: ['motoboy-rio-claro', 'motoboy-americana', '/'] }
 };
 // Polos (SP capital e Grande SP, Guarulhos, Santos, ABC): textos em landings-polos.cjs
 const POLOS = require('./landings-polos.cjs');
@@ -80,7 +83,9 @@ const ROTAS = {
   'motoboy-valinhos': '<h2>Quanto Valinhos fica de Campinas, Vinhedo e Itatiba</h2><p>Vinhedo está a 8 km, e Campinas, a 11 km. Itatiba fica a 20 km, e o Aeroporto de Viracopos, a 23 km. Para São Paulo são 88 km. É a rota do Google Maps entre as prefeituras; do seu endereço, a equipe confere na hora de passar o valor.</p>',
   'motoboy-vinhedo': '<h2>Valinhos e Louveira a menos de 10 km de Vinhedo</h2><p>No Google Maps, de prefeitura a prefeitura, Valinhos fica a 7 km e Louveira a 9 km. Depois vêm Viracopos, com 21 km, Jundiaí, com 23 km, e Campinas, com 25 km. São Paulo está a 79 km.</p><p>Na hora de pedir, diga em qual lado da Anhanguera fica a empresa. O retorno da rodovia muda o caminho e pode mudar o valor.</p>',
   'motoboy-paulinia': '<h2>Rotas saindo de Paulínia</h2><ul><li>Sumaré: 17 km</li><li>Campinas: 19 km</li><li>Cosmópolis: 24 km</li><li>Aeroporto de Viracopos: 36 km</li><li>São Paulo: 118 km</li></ul><p>Distâncias do Google Maps, contadas da prefeitura. Para quem está no polo, o que mais segura a coleta costuma ser a portaria, e não a estrada. Deixe o nome do motoboy liberado antes.</p>',
-  'motoboy-rio-claro': '<h2>Araras, Limeira e Piracicaba a partir de Rio Claro</h2><p>As três ficam a até 40 km: Araras a 25 km, Limeira a 30 km e Piracicaba a 40 km. Campinas está a 86 km e São Paulo a 178 km, pela rota do Google Maps entre as prefeituras. Nas viagens mais longas, vale combinar a coleta para o começo da manhã.</p>'
+  'motoboy-rio-claro': '<h2>Araras, Limeira e Piracicaba a partir de Rio Claro</h2><p>As três ficam a até 40 km: Araras a 25 km, Limeira a 30 km e Piracicaba a 40 km. Campinas está a 86 km e São Paulo a 178 km, pela rota do Google Maps entre as prefeituras. Nas viagens mais longas, vale combinar a coleta para o começo da manhã.</p>',
+  'motoboy-americana': '<h2>De Americana para Santa Bárbara, Nova Odessa e Campinas</h2><p>Nova Odessa está a 7 km e Santa Bárbara d’Oeste a 12 km, rotas curtas para uma moto. Limeira fica a 28 km, Campinas a 38 km e o Aeroporto de Viracopos a 48 km. Até a capital são cerca de 130 km. As distâncias são do Google Maps, contadas da prefeitura.</p>',
+  'motoboy-piracicaba': '<h2>Quantos quilômetros de Piracicaba até Campinas e São Paulo</h2><p>Da prefeitura, o Google Maps marca:</p><ul><li>Rio das Pedras: 18 km</li><li>Santa Bárbara d’Oeste: 31 km</li><li>Limeira: 37 km</li><li>Americana e Rio Claro: 40 km</li><li>Campinas: 73 km</li><li>Aeroporto de Viracopos: 77 km</li><li>São Paulo: 159 km</li></ul><p>São Paulo dá mais de duas horas de estrada. Para chegar à capital de manhã, peça a coleta na véspera.</p>'
 };
 const joinE = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' e ' + a[a.length - 1] : a[0];
 function localExtra(c, all) {
@@ -200,6 +205,34 @@ const cities = withPolos([
     faq2: { q: 'Quanto custa um motoboy em Vinhedo?', a: 'Depende de distância, veículo, paradas, espera, retorno, pedágio e horário. A equipe confirma o valor por escrito na conversa, antes da coleta, e a Brulezzi emite nota fiscal para a empresa contratante.' },
     answer: { q: 'Serviço de motoboy 24 horas em Vinhedo', a: 'O pedido entra 24 horas, todos os dias; de madrugada, o horário da coleta é combinado. Documento e peça vão de moto para Valinhos, Campinas ou Jundiaí. Carga mais pesada vai de utilitário. Você recebe o valor antes da coleta.' },
     faqExtra: { q: 'Dá para mandar algo para a capital?', a: 'Dá. A Brulezzi atende todo o estado de São Paulo, e a rota para a capital segue pela Anhanguera ou pela Bandeirantes. A equipe confirma rota, valor e previsão por endereço antes da coleta.' }
+  },
+  {
+    slug: 'motoboy-americana', cidade: 'Americana', img: IMG.utilitario,
+    title: 'Motoboy em Americana SP para Empresas 24h',
+    description: 'Motoboy em Americana 24h para empresas: coleta no Brás e no Bom Retiro, peça e documento na região. Valor antes da coleta. WhatsApp (19) 99244-5953.',
+    h1: 'Motoboy em Americana para empresas',
+    lead: 'Motoboy em Americana para confecções, indústrias e escritórios, com pedido 24 horas, todos os dias. Buscamos material em fornecedor de São Paulo, levamos peça pronta para a capital e fazemos entregas em Santa Bárbara d’Oeste e Nova Odessa.',
+    extra: { h: 'Confecções', p: 'Tecido, aviamento e peça pronta entre Americana e a capital.' },
+    local: '<h2>Coleta no Brás e no Bom Retiro com entrega em Americana</h2><p>Foi a rota que mais fizemos para Americana em dezembro. O fornecedor separa o material, o motoboy retira no balcão em nome da empresa e traz para a oficina. Dá para passar em mais de uma loja na mesma viagem, desde que os endereços venham no pedido.</p><p>Antes de chamar, confira com a loja se o pacote está pronto, em nome de quem está e até que horas ela entrega. São cerca de 130 km até a capital, então perder o horário da loja custa o dia. No sentido contrário, a peça pronta sai de Americana para o cliente em São Paulo.</p><h2>Frete em Americana com utilitário</h2><p>A moto leva até 25 kg, numa caixa de até 45 x 30 x 70 cm. Rolo de tecido, fardo e lote de caixas passam disso e vão de <a href="/veiculo-utilitario/">utilitário</a>, da Fiorino ao Iveco. Mande a medida do rolo ou o número de caixas, e a equipe indica o veículo.</p><p>Fiorino e pickup costumam sair no mesmo dia. Van, HR e Iveco pedem mais antecedência.</p>',
+    faq: { q: 'Vocês retiram mercadoria em loja de São Paulo e trazem para Americana?', a: 'Sim. O motoboy retira no Brás, no Bom Retiro ou em outro bairro da capital e entrega na sua empresa em Americana. Mande o endereço da loja, o nome em que o pacote está e o horário em que ela fecha.' },
+    faq2: { q: 'Em quanto tempo o motoboy chega em Americana?', a: 'Em horário comercial, de 20 a 40 minutos depois da sua aprovação. Fora desse horário e em feriado, a equipe confirma o tempo depois do seu ok.' },
+    faqPrice: { q: 'Quanto custa um motoboy em Americana?', a: 'Depende da distância, do veículo, das paradas e do horário. Ir até Nova Odessa, a 7 km, custa bem menos que buscar material na capital, a 130 km. O valor chega por escrito no WhatsApp antes da coleta.' },
+    answer: { q: 'Tem motoboy para empresas em Americana SP?', a: 'Tem. A Brulezzi Transportes atende empresas de Americana com motoboy e utilitário, e o pedido entra 24 horas, todos os dias. Em dezembro de 2026, fizemos coletas em São Paulo para uma confecção da cidade e levamos peça pronta para a capital. O valor sai antes da coleta, com nota fiscal.' },
+    faqExtra: { q: 'Atendem Santa Bárbara d’Oeste e Nova Odessa?', a: 'Atendemos as duas. A coleta pode ser em uma cidade e a entrega em outra, no mesmo pedido. Se forem várias paradas, mande todas de uma vez para o valor sair fechado.' }
+  },
+  {
+    slug: 'motoboy-piracicaba', cidade: 'Piracicaba', img: IMG.semaforo,
+    title: 'Motoboy em Piracicaba para Empresas 24h',
+    description: 'Motoboy em Piracicaba 24h para empresas: peça, documento e malote na cidade, em Limeira e em Campinas. Valor antes da coleta. WhatsApp (19) 99244-5953.',
+    h1: 'Motoboy em Piracicaba para empresas',
+    lead: 'Motoboy em Piracicaba para indústrias, oficinas e escritórios, com pedido 24 horas, todos os dias. Peça, documento e malote vão de moto pela cidade ou até Limeira, Campinas e São Paulo. O que não cabe na moto vai de utilitário.',
+    extra: { h: 'Indústria', p: 'Peça e documento entre fábrica e fornecedor.' },
+    local: '<h2>Entrega de peça e documento nos distritos industriais</h2><p>A coleta pode sair do Unileste, do Uninorte ou de um fornecedor no Centro. Peça pequena, amostra, contrato e nota fiscal vão de moto de um portão ao outro.</p><p>Na primeira mensagem, diga qual é a portaria, o setor e o nome de quem recebe. O motoboy informa nome, placa e documento para o cadastro na entrada.</p><h2>Frete em Piracicaba: quando a moto não serve</h2><p>Passou de 25 kg ou não cabe numa caixa de 45 x 30 x 70 cm, vai de <a href="/veiculo-utilitario/">utilitário</a>. Fiorino e pickup atendem caixas e equipamento menor. Van, HR e Iveco levam lote maior, até 2.000 kg no Iveco, e precisam ser pedidos com mais antecedência. Peso, medidas e uma foto da carga já bastam para a equipe indicar o veículo.</p>',
+    faq: { q: 'Fazem entrega de Piracicaba para Campinas no mesmo dia?', a: 'Fazemos, conforme o horário do pedido. São 73 km entre as prefeituras, pouco mais de uma hora de estrada sem trânsito. Diga até que horas o destino recebe, e a equipe confirma se dá tempo antes de você aprovar.' },
+    faq2: { q: 'Quanto tempo leva para o motoboy chegar em Piracicaba?', a: 'A partir de 25 minutos depois da sua aprovação, em horário comercial. O tempo muda com o endereço, e a equipe confirma na conversa. À noite e em feriado, a confirmação vem depois do seu ok.' },
+    faqPrice: { q: 'Qual o valor de um motoboy em Piracicaba?', a: 'O que mais pesa é a distância. Veículo, paradas, espera, pedágio e horário também entram na conta. Mande os dois endereços pelo WhatsApp e receba o valor por escrito antes da coleta.' },
+    answer: { q: 'Motoboy em Piracicaba 24 horas', a: 'A Brulezzi Transportes atende empresas em Piracicaba com motoboy e utilitário, e o pedido entra 24 horas, todos os dias. A sede fica em Campinas, e a equipe procura o motoboy disponível mais perto da sua coleta. O valor sai antes, e a nota fiscal vai para a empresa contratante.' },
+    faqExtra: { q: 'Preciso de contrato para pedir uma entrega?', a: 'Não. Você pode pedir uma entrega só. Se a rota se repete toda semana, existe o contrato mensal, que é opcional.' }
   }
 ]).map((c, i, all) => ({
   path: '/' + c.slug + '/',

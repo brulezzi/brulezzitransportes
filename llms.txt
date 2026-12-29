@@ -31,6 +31,8 @@ Dados da empresa: Brulezzi Transportes, CNPJ 40.767.846/0001-76, Avenida Andrade
 - [Sumaré](https://motoboycampinas24h.com/motoboy-sumare/)
 - [Valinhos](https://motoboycampinas24h.com/motoboy-valinhos/)
 - [Vinhedo](https://motoboycampinas24h.com/motoboy-vinhedo/)
+- [Americana](https://motoboycampinas24h.com/motoboy-americana/): coletas no Brás e no Bom Retiro com entrega em Americana, Santa Bárbara d’Oeste e Nova Odessa.
+- [Piracicaba](https://motoboycampinas24h.com/motoboy-piracicaba/): distritos industriais, Centro e bairros, com rotas para Limeira, Campinas e São Paulo.
 
 ## Conteúdo
 
