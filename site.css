@@ -81,7 +81,7 @@ h3{font-family:var(--sans);letter-spacing:-.01em;line-height:1.2}
 .stat strong{display:block;font:800 2.5rem/1 var(--display);color:var(--primary);text-transform:uppercase}
 .stat span{display:block;margin-top:.5rem;font-size:.86rem;color:var(--muted-foreground);line-height:1.4}
 .fine{margin-top:1rem;font-size:.76rem;color:oklch(.72 .03 258/80%);max-width:52rem}
-@media(max-width:760px){.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--border)}.hero-body{padding-top:6.5rem}}
+@media(max-width:760px){.stats{grid-template-columns:1fr}.stat+.stat{border-left:0;border-top:1px solid var(--border)}.stat strong{font-size:clamp(1.7rem,8.6vw,2.5rem)}.hero-body{padding-top:6.5rem}}
 
 /* hero de paginas internas e de cidade */
 .page-hero{position:relative;isolation:isolate;padding:9rem 0 4rem;overflow:hidden}
